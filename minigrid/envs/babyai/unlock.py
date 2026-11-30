@@ -60,7 +60,9 @@ class Unlock(RoomGridLevel):
 
     ## Registered Configurations
 
-    - `BabyAI-Unlock-v0`
+    - `BabyAI-Unlock-v1`
+
+    In v1, the mission key and distractors are placed outside the locked room.
 
     """
 

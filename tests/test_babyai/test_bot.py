@@ -7,9 +7,9 @@ from minigrid.utils.baby_ai_bot import BabyAIBot
 
 # see discussion starting here: https://github.com/Farama-Foundation/Minigrid/pull/381#issuecomment-1646800992
 broken_bonus_envs = {
-    "BabyAI-PutNextS5N2Carrying-v0",
-    "BabyAI-PutNextS6N3Carrying-v0",
-    "BabyAI-PutNextS7N4Carrying-v0",
+    "BabyAI-PutNextS5N2Carrying-v1",
+    "BabyAI-PutNextS6N3Carrying-v1",
+    "BabyAI-PutNextS7N4Carrying-v1",
     "BabyAI-KeyInBox-v0",
 }
 

@@ -477,7 +477,10 @@ class GoToImpUnlock(RoomGridLevel):
 
     ## Registered Configurations
 
-    - `BabyAI-GoToImpUnlock-v0`
+    - `BabyAI-GoToImpUnlock-v1`
+
+    In v1, the mission key and distractors are placed outside the locked room.
+    The mission target is placed inside it.
 
     """
 

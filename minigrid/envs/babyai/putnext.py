@@ -136,9 +136,13 @@ class PutNext(RoomGridLevel):
     - `BabyAI-PutNextS5N1-v0`
     - `BabyAI-PutNextS6N3-v0`
     - `BabyAI-PutNextS7N4-v0`
-    - `BabyAI-PutNextS5N2Carrying-v0`
-    - `BabyAI-PutNextS6N3Carrying-v0`
-    - `BabyAI-PutNextS7N4Carrying-v0`
+    - `BabyAI-PutNextS5N2Carrying-v1`
+    - `BabyAI-PutNextS6N3Carrying-v1`
+    - `BabyAI-PutNextS7N4Carrying-v1`
+
+    In v1 of the carrying configurations, the initial observation shows the
+    object in the agent's inventory. A correct drop on the first step earns
+    the mission reward.
 
     ## Additional Notes
 

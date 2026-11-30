@@ -732,7 +732,7 @@ def register_minigrid_envs():
     )
 
     register(
-        id="BabyAI-GoToImpUnlock-v0",
+        id="BabyAI-GoToImpUnlock-v1",
         entry_point="minigrid.envs.babyai:GoToImpUnlock",
     )
 
@@ -832,13 +832,13 @@ def register_minigrid_envs():
     )
 
     register(
-        id="BabyAI-OpenDoorsOrderN2Debug-v0",
+        id="BabyAI-OpenDoorsOrderN2Debug-v1",
         entry_point="minigrid.envs.babyai:OpenDoorsOrder",
         kwargs={"debug": True, "num_doors": 2},
     )
 
     register(
-        id="BabyAI-OpenDoorsOrderN4Debug-v0",
+        id="BabyAI-OpenDoorsOrderN4Debug-v1",
         entry_point="minigrid.envs.babyai:OpenDoorsOrder",
         kwargs={"debug": True, "num_doors": 4},
     )
@@ -928,19 +928,19 @@ def register_minigrid_envs():
     )
 
     register(
-        id="BabyAI-PutNextS5N2Carrying-v0",
+        id="BabyAI-PutNextS5N2Carrying-v1",
         entry_point="minigrid.envs.babyai:PutNext",
         kwargs={"room_size": 5, "objs_per_room": 2, "start_carrying": True},
     )
 
     register(
-        id="BabyAI-PutNextS6N3Carrying-v0",
+        id="BabyAI-PutNextS6N3Carrying-v1",
         entry_point="minigrid.envs.babyai:PutNext",
         kwargs={"room_size": 6, "objs_per_room": 3, "start_carrying": True},
     )
 
     register(
-        id="BabyAI-PutNextS7N4Carrying-v0",
+        id="BabyAI-PutNextS7N4Carrying-v1",
         entry_point="minigrid.envs.babyai:PutNext",
         kwargs={"room_size": 7, "objs_per_room": 4, "start_carrying": True},
     )
@@ -949,7 +949,7 @@ def register_minigrid_envs():
     # ----------------------------------------
 
     register(
-        id="BabyAI-Unlock-v0",
+        id="BabyAI-Unlock-v1",
         entry_point="minigrid.envs.babyai:Unlock",
     )
 

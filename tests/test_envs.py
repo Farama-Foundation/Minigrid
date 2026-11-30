@@ -331,7 +331,7 @@ def test_mission_membership_in_environment_observations(env_id):
             observation, _, terminated, truncated, _ = env.step(0)
             assert not terminated and not truncated
 
-            
+
 @pytest.mark.parametrize("n", ["1", "11"])
 def test_mission_space_placeholders_overlapping_by_one_character(n):
     # Placeholder end ids are inclusive, so "1" at the last character of "11" overlaps it
@@ -402,6 +402,31 @@ def test_mission_space():
     assert mission_space.contains("go fetch the red ball and the green key.")
 
 
+@pytest.mark.parametrize("container", [False, True])
+@pytest.mark.parametrize("reverse", [False, True])
+def test_mission_space_different_placeholder_modes_compare_unequal(container, reverse):
+    left = MissionSpace(lambda color: f"get {color}", [["red", "green"]])
+    right = MissionSpace(lambda: "get red")
+    if container:
+        left = gym.spaces.Dict({"mission": left})
+        right = gym.spaces.Dict({"mission": right})
+    if reverse:
+        left, right = right, left
+    assert (left == right) is False
+    assert (left != right) is True
+
+
+@pytest.mark.parametrize("placeholders", [None, [["red", "green"]]])
+def test_equivalent_mission_spaces_compare_equal(placeholders):
+    mission = (
+        (lambda: "get red") if placeholders is None else (lambda color: f"get {color}")
+    )
+    left = MissionSpace(mission, placeholders)
+    right = MissionSpace(mission, placeholders)
+    assert left == right
+    assert left != object()
+
+
 # not reasonable to test for all environments, test for a few of them.
 @pytest.mark.parametrize(
     "env_id",
@@ -455,8 +480,8 @@ def test_render_tile_subdivisions(monkeypatch):
     np.testing.assert_array_equal(
         Grid.render_tile(None, agent_dir=0, tile_size=8, subdivs=1), aliased
     )
-    
-    
+
+
 @pytest.mark.parametrize(
     "env_id",
     [

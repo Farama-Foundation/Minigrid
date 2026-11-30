@@ -6,7 +6,7 @@ import pytest
 from minigrid.core.roomgrid import RoomGrid
 
 
-@pytest.mark.parametrize("env_id", ["BabyAI-GoToImpUnlock-v0", "BabyAI-Unlock-v0"])
+@pytest.mark.parametrize("env_id", ["BabyAI-GoToImpUnlock-v1", "BabyAI-Unlock-v1"])
 def test_locked_room_gets_no_key_and_no_distractors(env_id, monkeypatch):
     """The key and the distractors must be placed outside of the locked room.
 
