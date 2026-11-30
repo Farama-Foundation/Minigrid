@@ -479,9 +479,6 @@ class GoToImpUnlock(RoomGridLevel):
 
     - `BabyAI-GoToImpUnlock-v1`
 
-    In v1, the mission key and distractors are placed outside the locked room.
-    The mission target is placed inside it.
-
     """
 
     def gen_mission(self):

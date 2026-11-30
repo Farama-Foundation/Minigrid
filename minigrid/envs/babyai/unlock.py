@@ -62,8 +62,6 @@ class Unlock(RoomGridLevel):
 
     - `BabyAI-Unlock-v1`
 
-    In v1, the mission key and distractors are placed outside the locked room.
-
     """
 
     def gen_mission(self):

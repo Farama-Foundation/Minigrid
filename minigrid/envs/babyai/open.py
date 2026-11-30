@@ -383,9 +383,6 @@ class OpenDoorsOrder(RoomGridLevel):
     - `BabyAI-OpenDoorsOrderN4-v0`
     - `BabyAI-OpenDoorsOrderN2Debug-v1`
     - `BabyAI-OpenDoorsOrderN4Debug-v1`
-
-    In v1 of the debug configurations, opening the first requested door in a
-    two-door mission allows the agent to continue to the second door.
     """
 
     def __init__(self, num_doors, debug=False, max_steps: int | None = None, **kwargs):
