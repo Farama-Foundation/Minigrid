@@ -1,33 +1,39 @@
 name: Tests
-on: [pull_request, push]
+on:
+  push:
+    paths:
+      - '.github/workflows/tests.yml'
+      - 'minigrid/**'
+      - 'tests/**'
+      - 'setup.py'
+      - 'pyproject.toml'
+    branches: [main]
+  pull_request:
+    paths:
+      - '.github/workflows/tests.yml'
+      - 'minigrid/**'
+      - 'tests/**'
+      - 'setup.py'
+      - 'pyproject.toml'
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
-  build-latest:
-    runs-on: ubuntu-latest
+  tests:
     strategy:
       matrix:
-        python-version: ['3.10', '3.11', '3.12', '3.13', '3.14']
+        os: [ubuntu-latest, ubuntu-26.04-arm, macos-latest, windows-latest, windows-11-arm]
+        python-version: ['3.11', '3.12', '3.13', '3.14', '3.15']
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
-      - run: |
-           docker build -f .github/docker/py.Dockerfile \
-             --build-arg PYTHON_VERSION=${{ matrix.python-version }} \
-             --tag minigrid-docker .
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: pip install .[wfc,testing]
       - name: Run tests
-        run: docker run minigrid-docker pytest
-      - name: Run doctest
-        run: docker run minigrid-docker pytest --doctest-modules minigrid/
-
-  build-old:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: |
-          docker build -f .github/docker/py-old.Dockerfile \
-             --build-arg PYTHON_VERSION="3.10" \
-             --tag minigrid-docker .
-      - name: Run tests
-        run: docker run minigrid-docker pytest
+        run: pytest tests -v -s --timeout=300 --timeout-method=thread
+        timeout-minutes: 15

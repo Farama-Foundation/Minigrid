@@ -79,6 +79,9 @@ class MissionSpace(spaces.Space[str]):
 
     def contains(self, x: Any) -> bool:
         """Return boolean specifying if x is a valid member of this space."""
+        if not isinstance(x, str):
+            return False
+
         # Store a list of all the placeholders from self.ordered_placeholders that appear in x
         if self.ordered_placeholders is not None:
             check_placeholder_list = []
@@ -121,8 +124,9 @@ class MissionSpace(spaces.Space[str]):
                 for j, placeholder_2 in enumerate(
                     ordered_placeholder_list[starting_id:]
                 ):
-                    # Check if place holder ids overlap and keep the longest
-                    if max(placeholder_1[0], placeholder_2[0]) < min(
+                    # Check if place holder ids overlap and keep the longest. Both end ids
+                    # are inclusive, so spans that share a single character overlap too.
+                    if max(placeholder_1[0], placeholder_2[0]) <= min(
                         placeholder_1[1], placeholder_2[1]
                     ):
                         remove_placeholder = min(
@@ -132,7 +136,8 @@ class MissionSpace(spaces.Space[str]):
                             remove_placeholder_id.append(i)
                         else:
                             remove_placeholder_id.append(i + j + 1)
-            for id in remove_placeholder_id:
+            # Remove each index once, from the end, so earlier indices stay valid.
+            for id in sorted(set(remove_placeholder_id), reverse=True):
                 del ordered_placeholder_list[id]
 
             final_placeholders = [
@@ -171,6 +176,8 @@ class MissionSpace(spaces.Space[str]):
         if isinstance(other, MissionSpace):
             # Check that place holder lists are the same
             if self.ordered_placeholders is not None:
+                if other.ordered_placeholders is None:
+                    return False
                 # Check length
                 if (
                     len(self.ordered_placeholders) == len(other.ordered_placeholders)
