@@ -4,7 +4,7 @@ firstpage:
 lastpage:
 ---
 
-```{project-logo} _static/img/minigrid-text.png
+```{project-logo} _static/img/minigrid-text-transparent.png
 :alt: Minigrid Logo
 :class: farama-black-logo-invert
 ```
