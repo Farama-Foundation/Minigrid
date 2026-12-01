@@ -18,6 +18,7 @@ from minigrid.wrappers import (
     FlatObsWrapper,
     FullyObsWrapper,
     ImgObsWrapper,
+    MoveActionWrapper,
     NoDeath,
     OneHotPartialObsWrapper,
     PositionBonus,
@@ -328,6 +329,7 @@ def test_dict_observation_space_wrapper_custom_word_ids(word_ids, after_step):
         OneHotPartialObsWrapper,
         RGBImgPartialObsWrapper,
         FullyObsWrapper,
+        MoveActionWrapper,
     ],
 )
 @pytest.mark.parametrize(
@@ -702,6 +704,58 @@ def test_stochastic_action_wrapper_can_sample_every_action(env_id):
     env.close()
 
     assert sampled == set(range(env.action_space.n))
+
+
+@pytest.mark.parametrize(
+    "direction, expected_pos",
+    [(0, (3, 2)), (1, (2, 3)), (2, (1, 2)), (3, (2, 1))],
+    ids=["right", "down", "left", "up"],
+)
+def test_move_action_wrapper_takes_one_step(direction, expected_pos):
+    base = EmptyEnv(size=5, agent_start_pos=(2, 2), agent_start_dir=(direction + 2) % 4)
+    with MoveActionWrapper(gym.wrappers.TimeLimit(base, max_episode_steps=2)) as env:
+        env.reset(seed=0)
+        obs, _, terminated, truncated, _ = env.step(direction)
+        assert base.agent_pos == expected_pos
+        assert obs["direction"] == direction
+        assert base.step_count == 1
+        assert not terminated and not truncated
+
+        # A second move in the same direction hits the wall at the time limit.
+        _, _, terminated, truncated, _ = env.step(direction)
+        assert base.agent_pos == expected_pos
+        assert base.step_count == 2
+        assert not terminated and truncated
+
+
+@pytest.mark.parametrize(
+    "action, expected",
+    [(4, Actions.pickup), (5, Actions.drop), (6, Actions.toggle), (7, Actions.done)],
+)
+def test_move_action_wrapper_interactions(action, expected, mocker):
+    base = EmptyEnv(size=5, agent_start_dir=2)
+    with MoveActionWrapper(base) as env:
+        assert env.action_space == gym.spaces.Discrete(8)
+        env.reset(seed=0)
+        step = mocker.spy(base, "step")
+        obs, *_ = env.step(action)
+        step.assert_called_once_with(expected)
+        assert obs["direction"] == 2
+
+
+def test_move_action_wrapper_movement_only():
+    with MoveActionWrapper(gym.make("MiniGrid-Dynamic-Obstacles-5x5-v0")) as env:
+        assert env.action_space == gym.spaces.Discrete(4)
+        env.reset(seed=0)
+        for action in (-1, 4):
+            with pytest.raises(ValueError):
+                env.step(action)
+
+        # Facing left from the starting cell collides with the boundary wall.
+        obs, reward, terminated, truncated, _ = env.step(2)
+        assert obs["direction"] == 2
+        assert reward == -1 and terminated and not truncated
+        assert env.unwrapped.step_count == 1
 
 
 def test_dict_observation_space_doesnt_clash_with_one_hot():

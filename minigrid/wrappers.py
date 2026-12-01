@@ -8,7 +8,13 @@ import numpy as np
 from gymnasium import logger, spaces
 from gymnasium.core import ActionWrapper, ObservationWrapper, ObsType, Wrapper
 
-from minigrid.core.constants import COLOR_TO_IDX, OBJECT_TO_IDX, STATE_TO_IDX
+from minigrid.core.actions import Actions
+from minigrid.core.constants import (
+    COLOR_TO_IDX,
+    DIR_TO_VEC,
+    OBJECT_TO_IDX,
+    STATE_TO_IDX,
+)
 from minigrid.core.world_object import Goal
 
 
@@ -931,3 +937,33 @@ class NoDeath(Wrapper):
             reward += self.death_cost
 
         return obs, reward, terminated, truncated, info
+
+
+class MoveActionWrapper(Wrapper):
+    """Move in absolute grid directions, with each action taking one environment step.
+
+    Actions 0, 1, 2 and 3 move right, down, left and up, respectively. The
+    agent faces the chosen direction even if a wall or object blocks the move.
+    With the standard MiniGrid action space, actions 4, 5, 6 and 7 perform
+    pickup, drop, toggle and done without changing the agent's direction.
+    Movement-only environments such as Dynamic Obstacles expose just actions 0–3.
+
+    This wrapper is useful with :class:`FullyObsWrapper`. Partial observations
+    rotate with the agent, while the movement directions stay fixed on the grid.
+    """
+
+    def __init__(self, env):
+        super().__init__(env)
+        interactions = (Actions.pickup, Actions.drop, Actions.toggle, Actions.done)
+        self._actions = (Actions.forward,) * len(DIR_TO_VEC) + tuple(
+            action for action in interactions if env.action_space.contains(action)
+        )
+        self.action_space = spaces.Discrete(len(self._actions))
+
+    def step(self, action):
+        if not self.action_space.contains(action):
+            raise ValueError(f"Unknown action: {action}")
+        action = int(action)
+        if action < len(DIR_TO_VEC):
+            self.unwrapped.agent_dir = action
+        return self.env.step(self._actions[action])
