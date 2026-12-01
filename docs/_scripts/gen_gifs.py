@@ -8,6 +8,7 @@ from PIL import Image
 from tqdm import tqdm
 
 import minigrid
+from gen_memory_gif import generate_memory_gif
 
 gymnasium.register_envs(minigrid)
 
@@ -44,6 +45,10 @@ for env_spec in tqdm(gymnasium.registry.values()):
         os.makedirs(os.path.join(output_dir, env_type), exist_ok=True)
         path = os.path.join(output_dir, env_type, env_name + ".gif")
         envs_completed.append(env_name)
+
+        if env_name == "MemoryEnv":
+            generate_memory_gif(path)
+            continue
 
         # try catch in case missing some installs
         try:

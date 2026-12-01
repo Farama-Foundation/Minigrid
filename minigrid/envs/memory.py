@@ -19,6 +19,9 @@ class MemoryEnv(MiniGridEnv):
     as the object in the starting room. The agent has to remember the initial
     object, and go to the matching object at split.
 
+    The animation shows a Q-learning policy in MemoryS7. It remembers the
+    start-room object and takes opposite exits in two otherwise matching layouts.
+
     ## Mission Space
 
     "go to the matching object at the end of the hallway"
