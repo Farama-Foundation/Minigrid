@@ -37,8 +37,8 @@ def open_door(env, door, done_action=False):
 @pytest.mark.parametrize(
     "env_id, done_actions",
     [
-        ("BabyAI-OpenDoorsOrderN2Debug-v0", False),
-        ("BabyAI-OpenDoorsOrderN4Debug-v0", False),
+        ("BabyAI-OpenDoorsOrderN2Debug-v1", False),
+        ("BabyAI-OpenDoorsOrderN4Debug-v1", False),
         ("BabyAI-OpenDoorsOrderN2-v0", True),
     ],
 )

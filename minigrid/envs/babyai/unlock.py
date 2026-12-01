@@ -60,7 +60,7 @@ class Unlock(RoomGridLevel):
 
     ## Registered Configurations
 
-    - `BabyAI-Unlock-v0`
+    - `BabyAI-Unlock-v1`
 
     """
 

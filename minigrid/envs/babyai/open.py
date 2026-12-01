@@ -381,8 +381,8 @@ class OpenDoorsOrder(RoomGridLevel):
 
     - `BabyAI-OpenDoorsOrderN2-v0`
     - `BabyAI-OpenDoorsOrderN4-v0`
-    - `BabyAI-OpenDoorsOrderN2Debug-v0`
-    - `BabyAI-OpenDoorsOrderN4Debug-v0`
+    - `BabyAI-OpenDoorsOrderN2Debug-v1`
+    - `BabyAI-OpenDoorsOrderN4Debug-v1`
     """
 
     def __init__(self, num_doors, debug=False, max_steps: int | None = None, **kwargs):

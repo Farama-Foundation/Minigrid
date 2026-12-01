@@ -11,8 +11,8 @@ from minigrid.core.constants import OBJECT_TO_IDX
 @pytest.mark.parametrize("carrying", [False, True])
 @pytest.mark.parametrize("seed", [0, 1, 42])
 def test_reset_observation(size, objects, carrying, seed):
-    suffix = "Carrying" if carrying else ""
-    env = gym.make(f"BabyAI-PutNextS{size}N{objects}{suffix}-v0")
+    suffix = "Carrying-v1" if carrying else "-v0"
+    env = gym.make(f"BabyAI-PutNextS{size}N{objects}{suffix}")
     try:
         obs, info = env.reset(seed=seed)
         view_size = env.unwrapped.agent_view_size
@@ -44,7 +44,7 @@ def test_reset_observation(size, objects, carrying, seed):
 
 @pytest.mark.parametrize("size,objects,seed", [(5, 2, 2), (6, 3, 20), (7, 4, 33)])
 def test_first_action_drop_completes_mission(size, objects, seed):
-    env = gym.make(f"BabyAI-PutNextS{size}N{objects}Carrying-v0")
+    env = gym.make(f"BabyAI-PutNextS{size}N{objects}Carrying-v1")
     try:
         env.reset(seed=seed)
         u = env.unwrapped

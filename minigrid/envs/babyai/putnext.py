@@ -136,9 +136,9 @@ class PutNext(RoomGridLevel):
     - `BabyAI-PutNextS5N1-v0`
     - `BabyAI-PutNextS6N3-v0`
     - `BabyAI-PutNextS7N4-v0`
-    - `BabyAI-PutNextS5N2Carrying-v0`
-    - `BabyAI-PutNextS6N3Carrying-v0`
-    - `BabyAI-PutNextS7N4Carrying-v0`
+    - `BabyAI-PutNextS5N2Carrying-v1`
+    - `BabyAI-PutNextS6N3Carrying-v1`
+    - `BabyAI-PutNextS7N4Carrying-v1`
 
     ## Additional Notes
 

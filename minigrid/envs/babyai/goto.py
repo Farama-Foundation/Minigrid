@@ -477,7 +477,7 @@ class GoToImpUnlock(RoomGridLevel):
 
     ## Registered Configurations
 
-    - `BabyAI-GoToImpUnlock-v0`
+    - `BabyAI-GoToImpUnlock-v1`
 
     """
 
