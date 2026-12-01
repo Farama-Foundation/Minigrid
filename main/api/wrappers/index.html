@@ -227,6 +227,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#flatobs">FlatObs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#fully-obs">Fully Obs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#image-observation">Image Observation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#move-action">Move Action</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#no-death">No Death</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#observation">Observation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#one-hot-partial-obs">One Hot Partial Obs</a></li>
@@ -553,6 +554,22 @@ and combine these with observed images into one flat array.</p>
 <span class="go">(7, 7, 3)</span>
 </pre></div>
 </div>
+</dd></dl>
+
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="move-action">
+<h1>Move Action<a class="headerlink" href="#move-action" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="minigrid.wrappers.MoveActionWrapper">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">minigrid.wrappers.</span></span><span class="sig-name descname"><span class="pre">MoveActionWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">env</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/minigrid/wrappers/#MoveActionWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#minigrid.wrappers.MoveActionWrapper" title="Link to this definition">¶</a></dt>
+<dd><p>Move in absolute grid directions, with each action taking one environment step.</p>
+<p>Actions 0, 1, 2 and 3 move right, down, left and up, respectively. The
+agent faces the chosen direction even if a wall or object blocks the move.
+With the standard MiniGrid action space, actions 4, 5, 6 and 7 perform
+pickup, drop, toggle and done without changing the agent’s direction.
+Movement-only environments such as Dynamic Obstacles expose just actions 0–3.</p>
+<p>This wrapper is useful with <a class="reference internal" href="#minigrid.wrappers.FullyObsWrapper" title="minigrid.wrappers.FullyObsWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">FullyObsWrapper</span></code></a>. Partial observations
+rotate with the agent, while the movement directions stay fixed on the grid.</p>
 </dd></dl>
 
 </section>
@@ -910,6 +927,10 @@ This cannot be used with fully observable wrappers.</p>
 </li>
 <li><a class="reference internal" href="#image-observation">Image Observation</a><ul>
 <li><a class="reference internal" href="#minigrid.wrappers.ImgObsWrapper"><code class="docutils literal notranslate"><span class="pre">ImgObsWrapper</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#move-action">Move Action</a><ul>
+<li><a class="reference internal" href="#minigrid.wrappers.MoveActionWrapper"><code class="docutils literal notranslate"><span class="pre">MoveActionWrapper</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#no-death">No Death</a><ul>
