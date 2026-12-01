@@ -404,6 +404,8 @@
 <dd><p>Wrapper which adds an exploration bonus.
 This is a reward to encourage exploration of less
 visited (state, action) pairs.</p>
+<p>Counts use the agent’s position and direction before the action and persist
+across resets. The bonus is <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">sqrt(count)</span></code> including the current visit.</p>
 <p class="rubric">Example</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gym</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">minigrid.wrappers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActionBonus</span>
