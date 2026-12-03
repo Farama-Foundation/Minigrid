@@ -1,4 +1,7 @@
-"""Train a fully observed DoorKey policy and record it for the documentation.
+"""Train a DoorKey policy and record it for the documentation.
+
+The policy learns from fully observed grids (``FullyObsWrapper``). The animation
+shows the plain environment, which takes the same actions as the policy's copy.
 
 Run from the repository root with ``python docs/_scripts/gen_doorkey_gif.py``.
 Training uses tabular Q-learning with the environment's sparse reward; it takes
@@ -59,16 +62,17 @@ def train_policy(episodes=10_000, seed=73):
 
 def record_policy(values, output=OUTPUT, seed=123):
     """Record a greedy rollout, including the frame after reaching the goal."""
-    env = FullyObsWrapper(
-        gym.make(ENV_ID, render_mode="rgb_array", tile_size=64, highlight=False)
-    )
+    policy_env = FullyObsWrapper(gym.make(ENV_ID))
+    env = gym.make(ENV_ID, render_mode="rgb_array", tile_size=64)
     frames = []
     try:
-        obs, _ = env.reset(seed=seed)
+        obs, _ = policy_env.reset(seed=seed)
+        env.reset(seed=seed)
         frames.append(Image.fromarray(env.render()))
         while True:
             action = int(values[obs["image"].tobytes()].argmax())
-            obs, reward, terminated, truncated, _ = env.step(action)
+            obs, reward, terminated, truncated, _ = policy_env.step(action)
+            env.step(action)
             frames.append(Image.fromarray(env.render()))
             if terminated or truncated:
                 break
@@ -86,6 +90,7 @@ def record_policy(values, output=OUTPUT, seed=123):
         )
         print(f"Saved {output} ({len(frames) - 1} steps, reward {reward:.4f})")
     finally:
+        policy_env.close()
         env.close()
 
 
