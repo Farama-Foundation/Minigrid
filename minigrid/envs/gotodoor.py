@@ -17,6 +17,10 @@ class GoToDoorEnv(MiniGridEnv):
     the `done` action next to the correct door, as indicated in the mission
     string.
 
+    In the preview, a tabular Q-learning policy goes to the yellow and purple
+    doors from the same starting position in a 5x5 room. It uses the default
+    partial observation and the mission text.
+
     ## Mission Space
 
     "go to the {color} door"
