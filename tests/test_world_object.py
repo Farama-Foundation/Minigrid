@@ -36,3 +36,59 @@ def test_grid_encode_decode_preserves_goal_color(color, partially_visible):
         decoded.render(8, (1, 2), agent_dir=0),
         grid.render(8, (1, 2), agent_dir=0),
     )
+
+
+def test_grid_contains_stored_worldobj():
+    goal = Goal("green")
+    grid = Grid(3, 3)
+    grid.set(1, 1, goal)
+    assert goal in grid
+
+
+def test_grid_worldobj_membership_is_identity():
+    # A distinct object with equal attributes is not contained.
+    grid = Grid(3, 3)
+    grid.set(1, 1, Goal("green"))
+    assert Goal("green") not in grid
+
+
+@pytest.mark.parametrize(
+    "key",
+    [
+        ("green", "goal"),  # exact (color, type)
+        (None, "goal"),  # None color matches any color
+    ],
+)
+def test_grid_contains_matching_key(key):
+    grid = Grid(3, 3)
+    grid.set(1, 1, Goal("green"))
+    assert key in grid
+
+
+@pytest.mark.parametrize(
+    "key",
+    [
+        ("red", "goal"),  # wrong color
+        ("green", "wall"),  # wrong type
+        ("goal", "green"),  # order matters: (color, type)
+        (None, "wall"),  # wildcard color, but no wall present
+        (),  # malformed tuples
+        (None,),
+        ("green",),
+        ("green", "goal", "extra"),
+        (None, "goal", "extra"),
+        "goal",  # non-tuple / non-WorldObj keys
+        None,
+        123,
+    ],
+)
+def test_grid_does_not_contain_key(key):
+    grid = Grid(3, 3)
+    grid.set(1, 1, Goal("green"))
+    assert key not in grid
+
+
+def test_grid_empty_contains_nothing():
+    grid = Grid(3, 3)
+    assert Goal("green") not in grid
+    assert ("green", "goal") not in grid
