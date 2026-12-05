@@ -514,3 +514,24 @@ def test_hash_same_state_after_moving_back(env_id):
     assert tuple(int(x) for x in env.agent_pos) == start_pos
     assert env.agent_dir == start_dir
     assert env.hash() == start_hash
+
+
+@pytest.mark.parametrize("goal_pos", [None, (3, 5)], ids=["random-goal", "fixed-goal"])
+def test_fourrooms_goal_position(goal_pos):
+    """The goal should know where it is, also when its position is passed in"""
+    env = gym.make("MiniGrid-FourRooms-v0", goal_pos=goal_pos).unwrapped
+    env.reset(seed=0)
+
+    goals = [
+        (i, j)
+        for i in range(env.grid.width)
+        for j in range(env.grid.height)
+        if env.grid.get(i, j) is not None and env.grid.get(i, j).type == "goal"
+    ]
+    assert len(goals) == 1
+    goal = env.grid.get(*goals[0])
+
+    if goal_pos is not None:
+        assert goals[0] == goal_pos
+    assert tuple(goal.init_pos) == goals[0]
+    assert tuple(goal.cur_pos) == goals[0]

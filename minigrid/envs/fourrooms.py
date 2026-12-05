@@ -121,6 +121,5 @@ class FourRoomsEnv(MiniGridEnv):
         if self._goal_default_pos is not None:
             goal = Goal()
             self.put_obj(goal, *self._goal_default_pos)
-            goal.init_pos, goal.cur_pos = self._goal_default_pos
         else:
             self.place_obj(Goal())
