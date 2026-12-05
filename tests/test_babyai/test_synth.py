@@ -1,7 +1,11 @@
 from __future__ import annotations
 
 import gymnasium as gym
+import pytest
 
+from minigrid.core.mission import MissionSpace
+from minigrid.core.roomgrid import RoomGrid
+from minigrid.core.world_object import Ball
 from minigrid.envs.babyai import Synth
 
 
@@ -22,3 +26,24 @@ def test_synth_s5r2_layout():
             for cell in env.grid.grid
         )
         assert num_objs == 7 + (env.locked_room is not None)
+
+
+def test_place_agent_gives_up_when_every_free_cell_faces_an_object():
+    """`RoomGrid.place_agent` used to loop forever here, which made the crowded
+    SynthS5R2 level hang in CI for some seeds"""
+    env = RoomGrid(
+        room_size=5,
+        num_rows=1,
+        num_cols=1,
+        mission_space=MissionSpace(mission_func=lambda: "test"),
+    )
+    env.reset(seed=0)
+
+    # Fill the 3x3 room interior except its center, which then faces a ball in
+    # every direction
+    for x in range(1, 4):
+        for y in range(1, 4):
+            env.grid.set(x, y, None if (x, y) == (2, 2) else Ball())
+
+    with pytest.raises(RecursionError):
+        env.place_agent(0, 0)
