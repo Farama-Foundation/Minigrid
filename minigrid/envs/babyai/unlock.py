@@ -297,7 +297,7 @@ class UnlockPickup(RoomGridLevel):
     def __init__(self, distractors=False, max_steps: int | None = None, **kwargs):
         self.distractors = distractors
         room_size = 6
-        if max is None:
+        if max_steps is None:
             max_steps = 8 * room_size**2
 
         super().__init__(
