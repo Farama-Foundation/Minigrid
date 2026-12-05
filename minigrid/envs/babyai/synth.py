@@ -76,8 +76,7 @@ class Synth(LevelGen):
     ## Registered Configurations
 
     - `BabyAI-Synth-v0`
-    - `BabyAI-SynthS5R2-v0` (legacy, misconfigured with 2x3 rooms and 18 distractors)
-    - `BabyAI-SynthS5R2-v1` (fixed, 2x2 rooms and 7 distractors)
+    - `BabyAI-SynthS5R2-v0`
 
     """
 

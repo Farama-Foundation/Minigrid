@@ -5,10 +5,10 @@ import gymnasium as gym
 from minigrid.envs.babyai import Synth
 
 
-def test_synth_s5r2_v1_layout():
-    """SynthS5R2-v1 follows the original BabyAI level: a 2x2 grid of 5x5 rooms
+def test_synth_s5r2_layout():
+    """SynthS5R2 follows the original BabyAI level: a 2x2 grid of 5x5 rooms
     with 7 distractors"""
-    env = gym.make("BabyAI-SynthS5R2-v1").unwrapped
+    env = gym.make("BabyAI-SynthS5R2-v0").unwrapped
     assert isinstance(env, Synth)
     assert (env.num_rows, env.num_cols, env.room_size) == (2, 2, 5)
     assert env.num_dists == 7
