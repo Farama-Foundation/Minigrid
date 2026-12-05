@@ -1102,7 +1102,15 @@ def register_minigrid_envs():
     register(
         id="BabyAI-SynthS5R2-v0",
         entry_point="minigrid.envs.babyai:Synth",
+        # NOTE: kept for backwards compatibility; this legacy ID uses 2x3 rooms
+        # and 18 distractors instead of the original 2x2 rooms and 7 distractors.
         kwargs={"room_size": 5, "num_rows": 2},
+    )
+
+    register(
+        id="BabyAI-SynthS5R2-v1",
+        entry_point="minigrid.envs.babyai:Synth",
+        kwargs={"room_size": 5, "num_rows": 2, "num_cols": 2, "num_dists": 7},
     )
 
     register(
