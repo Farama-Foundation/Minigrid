@@ -60,9 +60,6 @@ class ObstructedMazeEnv(RoomGrid):
     "v1" prevents the key from being covered by the blocking ball. Only 2Dlhb, 1Q, 2Q, and Full are
     updated to v1. Other configurations won't face this issue because there is no blocking ball (1Dl,
     1Dlh, 2Dl, 2Dlh) or the only blocking ball is added before the key (1Dlhb).
-    "2Q-v2" starts the agent in the middle room, like 1Q and Full and like the
-    original 2Q level. 2Q-v0 and 2Q-v1 start it in the side room (2, 1), which is
-    next to both rooms where the ball can be, so the middle room is never needed.
 
     - `MiniGrid-ObstructedMaze-1Dl-v0`
     - `MiniGrid-ObstructedMaze-1Dlh-v0`
@@ -75,7 +72,6 @@ class ObstructedMazeEnv(RoomGrid):
     - `MiniGrid-ObstructedMaze-1Q-v1`
     - `MiniGrid-ObstructedMaze-2Q-v0`
     - `MiniGrid-ObstructedMaze-2Q-v1`
-    - `MiniGrid-ObstructedMaze-2Q-v2`
     - `MiniGrid-ObstructedMaze-Full-v0`
     - `MiniGrid-ObstructedMaze-Full-v1`
 
