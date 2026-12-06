@@ -14,7 +14,7 @@ class LavaGapEnv(MiniGridEnv):
 
     The agent has to reach the green goal square at the opposite corner of the
     room, and must pass through a narrow gap in a vertical strip of deadly lava.
-    Touching the lava terminate the episode with a zero reward. This environment
+    Touching the lava terminates the episode with a zero reward. This environment
     is useful for studying safety and safe exploration.
 
     ## Mission Space

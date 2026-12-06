@@ -52,7 +52,7 @@ class GoToDoorEnv(MiniGridEnv):
 
     The episode ends if any one of the following conditions is met:
 
-    1. The agent stands next the correct door performing the `done` action.
+    1. The agent stands next to the correct door performing the `done` action.
     2. Timeout (see `max_steps`).
 
     ## Registered Configurations

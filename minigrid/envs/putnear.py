@@ -23,7 +23,7 @@ class PutNearEnv(MiniGridEnv):
     {move_color} and {target_color} can be "red", "green", "blue", "purple",
     "yellow" or "grey".
 
-    {move_type} and {target_type} Can be "box", "ball" or "key".
+    {move_type} and {target_type} can be "box", "ball" or "key".
 
     ## Action Space
 
@@ -54,7 +54,7 @@ class PutNearEnv(MiniGridEnv):
     The episode ends if any one of the following conditions is met:
 
     1. The agent picks up the wrong object.
-    2. The agent drop the correct object near the target.
+    2. The agent drops the correct object near the target.
     3. Timeout (see `max_steps`).
 
     ## Registered Configurations

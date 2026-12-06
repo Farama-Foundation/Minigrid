@@ -21,7 +21,7 @@ The environment being run can be selected with the `--env-id` option, eg:
 
 ## Installation
 
-Minigrid call be installed via `pip`:
+Minigrid can be installed via `pip`:
 
 ```bash
 python3 -m pip install minigrid

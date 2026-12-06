@@ -68,13 +68,13 @@ def _gen_grid(self, width, height):
 
 ### Create World
 
-To create the environment, we first an empty grid using
+To create the environment, we first create an empty grid using
 
 ```python
 self.grid = Grid(width, height)
 ```
 
-Then, we create the walls that surrounds the grid
+Then, we create the walls that surround the grid
 
 ```python
 self.grid.wall_rect(0, 0, width, height)
@@ -89,7 +89,7 @@ else:
     self.place_agent()
 ```
 
-these lines of code is saying if we specified the agent starting position and direction the environment will follow what we specified, otherwise, it will randomly place the agent within the environment. If we render the environment right now, it would look like this:
+these lines of code are saying if we specified the agent starting position and direction the environment will follow what we specified, otherwise, it will randomly place the agent within the environment. If we render the environment right now, it would look like this:
 
 ```{figure} ../../figures/tutorial_imgs/first_step.png
 :alt: env after first step
@@ -150,7 +150,7 @@ Now the environment looks like:
 :width: 200px
 ```
 
-Even for creating more complicated environments, this is all you need know.
+Even for creating more complicated environments, this is all you need to know.
 
 ## Source Code
 

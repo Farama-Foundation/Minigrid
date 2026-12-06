@@ -236,7 +236,7 @@ class OpenTwoDoors(RoomGridLevel):
 
     Open door X, then open door Y
     The two doors are facing opposite directions, so that the agent
-    Can't see whether the door behind him is open.
+    can't see whether the door behind it is open.
     This task requires memory (recurrent policy) to be solved effectively.
 
     ## Mission Space
@@ -333,7 +333,7 @@ class OpenDoorsOrder(RoomGridLevel):
 
     ## Mission Space
 
-    "open the {color} door, the open the {color} door"
+    "open the {color} door, then open the {color} door"
 
     or
 
