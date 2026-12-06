@@ -1,0 +1,35 @@
+# Minigrid
+
+> Minigrid contains simple and easily configurable grid world environments for reinforcement learning research, including the Minigrid environments, the BabyAI language-instruction levels and procedurally generated Wave Function Collapse (WFC) levels. The environments follow the Gymnasium API. This library was previously known as gym-minigrid.
+
+Key points for using Minigrid:
+
+- Install with `pip install minigrid`. Import `minigrid` before calling `make` to register the environments: `import gymnasium as gym; import minigrid; gym.register_envs(minigrid)`.
+- Environment IDs: `MiniGrid-<Name>-v0` (e.g., `MiniGrid-Empty-8x8-v0`, `MiniGrid-DoorKey-16x16-v0`), `BabyAI-<Level>-v0` (e.g., `BabyAI-GoToRedBall-v0`, `BabyAI-BossLevel-v0`) and `MiniGrid-WFC-<Preset>-v0` (e.g., `MiniGrid-WFC-MazeSimple-v0`).
+- Observations are dictionaries with a partially observable `image` (a 7x7x3 grid encoding of object, color and state), the agent's `direction` and a text `mission`. The action space is `Discrete(7)` (turn left, turn right, move forward, pick up, drop, toggle, done).
+- Wrappers in `minigrid.wrappers` change the observations, e.g., `ImgObsWrapper` (image only), `FlatObsWrapper`, `FullyObsWrapper` and `RGBImgObsWrapper`.
+
+Every page is also available as markdown by replacing the trailing `/` of its URL with `.md` (e.g., https://minigrid.farama.org/content/basic_usage.md), as linked below. These URLs are for the latest release; the docs for the main branch and older releases are at `https://minigrid.farama.org/main/` and `https://minigrid.farama.org/v<version>/`.
+
+## Introduction
+
+- [Basic Usage](https://minigrid.farama.org/content/basic_usage.md): Installation and controlling an agent manually with `manual_control.py`
+- [Tutorial on Creating Environments](https://minigrid.farama.org/content/create_env_tutorial.md): Writing a new `MiniGridEnv`, generating the grid, and placing the agent, goal and objects
+- [Training Minigrid Environments](https://minigrid.farama.org/content/training.md): Training a PPO agent with Stable-Baselines3 using a custom feature extractor
+- [List of Publications](https://minigrid.farama.org/content/publications.md): Publications using Minigrid or BabyAI
+
+## Wrappers
+
+- [Wrapper](https://minigrid.farama.org/api/wrapper.md): The wrapper base class
+- [Minigrid wrappers](https://minigrid.farama.org/api/wrappers.md): `ActionBonus`, `DictObservationSpaceWrapper`, `DirectionObsWrapper`, `FlatObsWrapper`, `FullyObsWrapper`, `ImgObsWrapper`, `MoveActionWrapper`, `NoDeath`, `OneHotPartialObsWrapper`, `ReseedWrapper`, `RGBImgObsWrapper`, `RGBImgPartialObsWrapper`, `PositionBonus` and `StochasticActionWrapper`
+
+## Environments
+
+- [Minigrid Environments](https://minigrid.farama.org/environments/minigrid/index.md): [Blocked Unlock Pickup](https://minigrid.farama.org/environments/minigrid/BlockedUnlockPickupEnv.md), [Crossing](https://minigrid.farama.org/environments/minigrid/CrossingEnv.md), [Dist Shift](https://minigrid.farama.org/environments/minigrid/DistShiftEnv.md), [Door Key](https://minigrid.farama.org/environments/minigrid/DoorKeyEnv.md), [Dynamic Obstacles](https://minigrid.farama.org/environments/minigrid/DynamicObstaclesEnv.md), [Empty](https://minigrid.farama.org/environments/minigrid/EmptyEnv.md), [Fetch](https://minigrid.farama.org/environments/minigrid/FetchEnv.md), [Four Rooms](https://minigrid.farama.org/environments/minigrid/FourRoomsEnv.md), [Go To Door](https://minigrid.farama.org/environments/minigrid/GoToDoorEnv.md), [Go To Object](https://minigrid.farama.org/environments/minigrid/GoToObjectEnv.md), [Key Corridor](https://minigrid.farama.org/environments/minigrid/KeyCorridorEnv.md), [Lava Gap](https://minigrid.farama.org/environments/minigrid/LavaGapEnv.md), [Locked Room](https://minigrid.farama.org/environments/minigrid/LockedRoomEnv.md), [Memory](https://minigrid.farama.org/environments/minigrid/MemoryEnv.md), [Multi Room](https://minigrid.farama.org/environments/minigrid/MultiRoomEnv.md), [Obstructed Maze](https://minigrid.farama.org/environments/minigrid/ObstructedMaze_Full.md), [Playground](https://minigrid.farama.org/environments/minigrid/PlaygroundEnv.md), [Put Near](https://minigrid.farama.org/environments/minigrid/PutNearEnv.md), [Red Blue Door](https://minigrid.farama.org/environments/minigrid/RedBlueDoorEnv.md), [Unlock](https://minigrid.farama.org/environments/minigrid/UnlockEnv.md), [Unlock Pickup](https://minigrid.farama.org/environments/minigrid/UnlockPickupEnv.md)
+- [BabyAI Environments](https://minigrid.farama.org/environments/babyai/index.md): Levels from the BabyAI project, pairing a grid world with a natural-language instruction in the `mission` field, from `GoToRedBallGrey` up to `BossLevel` (e.g., [GoTo](https://minigrid.farama.org/environments/babyai/GoTo.md))
+- [WFC Environments](https://minigrid.farama.org/environments/wfc/index.md): Levels procedurally generated with the Wave Function Collapse algorithm, so that every `reset()` gives a new layout (e.g., [WFC Maze Simple](https://minigrid.farama.org/environments/wfc/WFCMazeSimpleEnv.md))
+
+## Optional
+
+- [Release notes](https://minigrid.farama.org/release_notes.md)
+- [Source code](https://github.com/Farama-Foundation/Minigrid)
