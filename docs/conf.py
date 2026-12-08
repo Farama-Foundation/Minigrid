@@ -158,3 +158,16 @@ def add_agent_links(app, pagename, templatename, context, doctree):
 def setup(app):
     app.connect("html-page-context", _add_constants_to_modules_index)
     app.connect("html-page-context", add_agent_links)
+
+
+# -- Link check (`python docs/_scripts/linkcheck.py`) ---------------------------
+
+linkcheck_timeout = 30
+linkcheck_retries = 2
+# GitHub renders line and heading anchors with JavaScript, so they can't be checked
+linkcheck_anchors_ignore_for_url = [r"https://github\.com/"]
+# These sites block automated requests (403 or dropped connections), though the pages exist
+linkcheck_ignore = [
+    r"https://openreview\.net/",
+    r"https://www\.sciencedirect\.com/",
+]
