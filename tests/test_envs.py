@@ -514,3 +514,36 @@ def test_hash_same_state_after_moving_back(env_id):
     assert tuple(int(x) for x in env.agent_pos) == start_pos
     assert env.agent_dir == start_dir
     assert env.hash() == start_hash
+
+
+def test_go_to_object_reward_follows_the_moved_target():
+    # The agent can pick the target up and drop it elsewhere: "done" must be
+    # rewarded next to where the target is now, not where it was placed.
+    env = gym.make("MiniGrid-GoToObject-8x8-N2-v0").unwrapped
+    env.reset(seed=1)
+    old = tuple(env.target_pos)
+    target = env.grid.get(*old)
+
+    def empty_neighbours(x, y):
+        cells = [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+        return [c for c in cells if env.grid.get(*c) is None]
+
+    # an empty cell at least 3 steps from the old position, as if dropped there
+    new = next(
+        (x, y)
+        for x in range(1, env.width - 1)
+        for y in range(1, env.height - 1)
+        if env.grid.get(x, y) is None
+        and abs(x - old[0]) + abs(y - old[1]) >= 3
+        and empty_neighbours(x, y)
+    )
+    env.grid.set(*old, None)
+    env.grid.set(*new, target)
+    target.cur_pos = np.array(new)
+
+    def done_reward(agent_pos):
+        env.agent_pos = np.array(agent_pos)
+        return env.step(env.actions.done)[1]
+
+    assert done_reward(empty_neighbours(*new)[0]) > 0
+    assert done_reward(empty_neighbours(*old)[0]) == 0
