@@ -844,8 +844,8 @@ class StochasticActionWrapper(ActionWrapper):
     """
     Add stochasticity to the actions
 
-    If a random action is provided, it is returned with probability `1 - prob`.
-    Else, a random action is sampled from the action space.
+    With probability `1 - prob`, replace the action with `random_action` if
+    provided, or sample a replacement from the full Discrete action space.
     """
 
     def __init__(self, env=None, prob=0.9, random_action=None):
@@ -858,7 +858,8 @@ class StochasticActionWrapper(ActionWrapper):
             return action
         else:
             if self.random_action is None:
-                return self.np_random.integers(self.env.action_space.n)
+                action_space = self.env.action_space
+                return action_space.start + self.np_random.integers(action_space.n)
             else:
                 return self.random_action
 

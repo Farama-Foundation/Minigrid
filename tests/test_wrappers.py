@@ -706,6 +706,22 @@ def test_stochastic_action_wrapper_can_sample_every_action(env_id):
     assert sampled == set(range(env.action_space.n))
 
 
+def test_stochastic_action_wrapper_respects_discrete_start():
+    class ShiftAction(gym.ActionWrapper):
+        def __init__(self, env):
+            super().__init__(env)
+            self.action_space = gym.spaces.Discrete(env.action_space.n, start=10)
+
+        def action(self, action):
+            return action - self.action_space.start
+
+    shifted = ShiftAction(gym.make("MiniGrid-Empty-16x16-v0"))
+    with StochasticActionWrapper(shifted, prob=0.0) as env:
+        env.reset(seed=1)
+        for _ in range(10):
+            env.step(10 + Actions.left)
+
+
 @pytest.mark.parametrize(
     "direction, expected_pos",
     [(0, (3, 2)), (1, (2, 3)), (2, (1, 2)), (3, (2, 1))],
