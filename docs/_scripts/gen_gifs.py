@@ -47,6 +47,12 @@ for env_spec in tqdm(gymnasium.registry.values()):
 
         # try catch in case missing some installs
         try:
+            if env_name == "GoToDoorEnv":
+                from gen_gotodoor_gif import generate_gotodoor_gif
+
+                generate_gotodoor_gif(path)
+                continue
+
             env = gymnasium.make(env_spec.id, render_mode="rgb_array")
             env.reset(seed=123)
             env.action_space.seed(123)
