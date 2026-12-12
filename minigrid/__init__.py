@@ -1102,7 +1102,7 @@ def register_minigrid_envs():
     register(
         id="BabyAI-SynthS5R2-v0",
         entry_point="minigrid.envs.babyai:Synth",
-        kwargs={"room_size": 5, "num_rows": 2},
+        kwargs={"room_size": 5, "num_rows": 2, "num_cols": 2, "num_dists": 7},
     )
 
     register(
