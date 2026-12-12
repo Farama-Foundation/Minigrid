@@ -7,13 +7,11 @@ from minigrid.core.constants import COLOR_NAMES
 from minigrid.core.world_object import Ball, Box
 
 TESTING_ENVS = [
-    "MiniGrid-ObstructedMaze-2Dlhb",
-    "MiniGrid-ObstructedMaze-1Q",
-    "MiniGrid-ObstructedMaze-2Q",
-    "MiniGrid-ObstructedMaze-Full",
-]
-SOLVABLE_ENVS = [f"{env_id}-v1" for env_id in TESTING_ENVS] + [
-    "MiniGrid-ObstructedMaze-2Q-v2"
+    "MiniGrid-ObstructedMaze-2Dlhb-v1",
+    "MiniGrid-ObstructedMaze-1Q-v1",
+    "MiniGrid-ObstructedMaze-2Q-v1",
+    "MiniGrid-ObstructedMaze-2Q-v2",
+    "MiniGrid-ObstructedMaze-Full-v1",
 ]
 
 
@@ -45,7 +43,7 @@ def env_test(env_id, repeats=10000):
     return (cnt / repeats) * 100
 
 
-@pytest.mark.parametrize("env_id", SOLVABLE_ENVS)
+@pytest.mark.parametrize("env_id", TESTING_ENVS)
 def test_solvable_env(env_id):
     assert env_test(env_id) == 0, f"{env_id} is unsolvable."
 
@@ -81,9 +79,13 @@ def main():
     - MiniGrid-ObstructedMaze-Full-v0: 0%
     """
 
-    for env_id in TESTING_ENVS:
-        print(f"{env_id}: {env_test(env_id + '-v0'):.2f}% unsolvable.")
-    for env_id in SOLVABLE_ENVS:
+    for env_id in (
+        "MiniGrid-ObstructedMaze-2Dlhb-v0",
+        "MiniGrid-ObstructedMaze-1Q-v0",
+        "MiniGrid-ObstructedMaze-2Q-v0",
+        "MiniGrid-ObstructedMaze-Full-v0",
+        *TESTING_ENVS,
+    ):
         print(f"{env_id}: {env_test(env_id):.2f}% unsolvable.")
 
 
