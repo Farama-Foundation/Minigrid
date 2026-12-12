@@ -19,7 +19,7 @@ class CrossingEnv(MiniGridEnv):
         of the room while avoiding rivers of deadly lava which terminate the
         episode in failure. Each lava stream runs across the room either
         horizontally or vertically, and has a single crossing point which can be
-        safely used; Luckily, a path to the goal is guaranteed to exist. This
+        safely used; luckily, a path to the goal is guaranteed to exist. This
         environment is useful for studying safety and safe exploration.
     - `Wall`/"wall" - Similar to the `LavaCrossing` environment, the agent has to
         reach the green goal square on the other corner of the room, however

@@ -58,7 +58,7 @@ class FetchEnv(MiniGridEnv):
 
     1. The agent picks up the correct object.
     2. The agent picks up the wrong object.
-    2. Timeout (see `max_steps`).
+    3. Timeout (see `max_steps`).
 
     ## Registered Configurations
 
