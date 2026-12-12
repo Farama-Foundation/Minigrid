@@ -12,6 +12,9 @@ TESTING_ENVS = [
     "MiniGrid-ObstructedMaze-2Q",
     "MiniGrid-ObstructedMaze-Full",
 ]
+SOLVABLE_ENVS = [f"{env_id}-v1" for env_id in TESTING_ENVS] + [
+    "MiniGrid-ObstructedMaze-2Q-v2"
+]
 
 
 def find_ball_room(env):
@@ -42,24 +45,22 @@ def env_test(env_id, repeats=10000):
     return (cnt / repeats) * 100
 
 
-@pytest.mark.parametrize("env_id", TESTING_ENVS)
+@pytest.mark.parametrize("env_id", SOLVABLE_ENVS)
 def test_solvable_env(env_id):
-    assert env_test(env_id + "-v1") == 0, f"{env_id} is unsolvable."
+    assert env_test(env_id) == 0, f"{env_id} is unsolvable."
 
 
-@pytest.mark.parametrize("version", ["v0", "v1"])
-def test_2q_starts_in_the_middle_room(version):
-    """2Q starts the agent in the middle room like the original level, so it
-    has to get through a side room to reach the ball"""
-    env = gym.make(f"MiniGrid-ObstructedMaze-2Q-{version}")
-    for seed in range(20):
-        env.reset(seed=seed)
-        agent_room = env.unwrapped.room_from_pos(*env.unwrapped.agent_pos)
-        assert agent_room is env.unwrapped.get_room(1, 1)
-        assert find_ball_room(env) in (
-            env.unwrapped.get_room(2, 0),
-            env.unwrapped.get_room(2, 2),
-        )
+@pytest.mark.parametrize(
+    "version, start_room", [("v0", (2, 1)), ("v1", (2, 1)), ("v2", (1, 1))]
+)
+def test_2q_starting_room(version, start_room):
+    """Only v2 starts in the middle room. The target corners stay the same."""
+    with gym.make(f"MiniGrid-ObstructedMaze-2Q-{version}") as env:
+        maze = env.unwrapped
+        for seed in range(20):
+            env.reset(seed=seed)
+            assert maze.room_from_pos(*maze.agent_pos) is maze.get_room(*start_room)
+            assert find_ball_room(env) in (maze.get_room(2, 0), maze.get_room(2, 2))
 
 
 def main():
@@ -82,8 +83,8 @@ def main():
 
     for env_id in TESTING_ENVS:
         print(f"{env_id}: {env_test(env_id + '-v0'):.2f}% unsolvable.")
-    for env_id in TESTING_ENVS:
-        print(f"{env_id}: {env_test(env_id + '-v1'):.2f}% unsolvable.")
+    for env_id in SOLVABLE_ENVS:
+        print(f"{env_id}: {env_test(env_id):.2f}% unsolvable.")
 
 
 if __name__ == "__main__":
