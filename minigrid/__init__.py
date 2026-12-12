@@ -456,7 +456,7 @@ def register_minigrid_envs():
         id="MiniGrid-ObstructedMaze-2Q-v0",
         entry_point="minigrid.envs:ObstructedMaze_Full",
         kwargs={
-            "agent_room": (1, 1),
+            "agent_room": (2, 1),
             "key_in_box": True,
             "blocked": True,
             "num_quarters": 2,
@@ -469,7 +469,7 @@ def register_minigrid_envs():
         entry_point="minigrid.envs:ObstructedMaze_Full",
     )
 
-    # ObstructedMaze-v1
+    # ObstructedMaze-v1 and v2
     # ----------------------------------------
 
     register(
@@ -498,6 +498,18 @@ def register_minigrid_envs():
 
     register(
         id="MiniGrid-ObstructedMaze-2Q-v1",
+        entry_point="minigrid.envs:ObstructedMaze_Full_V1",
+        kwargs={
+            "agent_room": (2, 1),
+            "key_in_box": True,
+            "blocked": True,
+            "num_quarters": 2,
+            "num_rooms_visited": 11,
+        },
+    )
+
+    register(
+        id="MiniGrid-ObstructedMaze-2Q-v2",
         entry_point="minigrid.envs:ObstructedMaze_Full_V1",
         kwargs={
             "agent_room": (1, 1),
