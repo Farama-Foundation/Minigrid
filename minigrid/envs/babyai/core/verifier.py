@@ -574,7 +574,7 @@ class AndInstr(SeqInstr):
         if self.b_done != "success":
             self.b_done = self.instr_b.verify(action)
 
-        if use_done_actions and action is self.env.actions.done:
+        if use_done_actions and action == self.env.actions.done:
             if self.a_done == "failure" and self.b_done == "failure":
                 return "failure"
 
