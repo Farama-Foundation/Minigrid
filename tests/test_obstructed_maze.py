@@ -47,6 +47,21 @@ def test_solvable_env(env_id):
     assert env_test(env_id + "-v1") == 0, f"{env_id} is unsolvable."
 
 
+@pytest.mark.parametrize("version", ["v0", "v1"])
+def test_2q_starts_in_the_middle_room(version):
+    """2Q starts the agent in the middle room like the original level, so it
+    has to get through a side room to reach the ball"""
+    env = gym.make(f"MiniGrid-ObstructedMaze-2Q-{version}")
+    for seed in range(20):
+        env.reset(seed=seed)
+        agent_room = env.unwrapped.room_from_pos(*env.unwrapped.agent_pos)
+        assert agent_room is env.unwrapped.get_room(1, 1)
+        assert find_ball_room(env) in (
+            env.unwrapped.get_room(2, 0),
+            env.unwrapped.get_room(2, 2),
+        )
+
+
 def main():
     """
     Test the frequency of unsolvable situation in this environment, including
