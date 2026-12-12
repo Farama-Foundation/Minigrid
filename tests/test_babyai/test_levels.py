@@ -1,9 +1,33 @@
 from __future__ import annotations
 
+import logging
+
 import gymnasium as gym
 import pytest
 
 from minigrid.core.roomgrid import RoomGrid
+from minigrid.envs.babyai.core.roomgrid_level import RejectSampling, RoomGridLevel
+
+
+@pytest.mark.parametrize("error", [RecursionError, RejectSampling])
+def test_mission_retry_logs_at_debug_level(error, monkeypatch, caplog, capsys):
+    with gym.make("BabyAI-GoToObj-v0") as env:
+        level = env.unwrapped
+        gen_mission = level.gen_mission
+
+        def reject_once():
+            monkeypatch.setattr(level, "gen_mission", gen_mission)
+            raise error("blocked placement")
+
+        monkeypatch.setattr(level, "gen_mission", reject_once)
+        with caplog.at_level(logging.DEBUG, logger=RoomGridLevel.__module__):
+            env.reset(seed=0)
+
+    assert capsys.readouterr().out == ""
+    assert any(
+        record.levelno == logging.DEBUG and "blocked placement" in record.getMessage()
+        for record in caplog.records
+    )
 
 
 @pytest.mark.parametrize("env_id", ["BabyAI-GoToImpUnlock-v1", "BabyAI-Unlock-v1"])
