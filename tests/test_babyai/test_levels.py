@@ -59,3 +59,18 @@ def test_locked_room_gets_no_key_and_no_distractors(env_id, monkeypatch):
             assert (i, j) != locked_room
         elif kind == "distractors" and num_distractors != 1:
             assert (i, j) != locked_room
+
+
+@pytest.mark.parametrize(
+    "env_id", ["BabyAI-UnlockPickup-v0", "BabyAI-UnlockPickupDist-v0"]
+)
+def test_unlock_pickup_default_max_steps(env_id):
+    """UnlockPickup should default to 8 * room_size**2 steps, like the
+    MiniGrid version of the task, and keep a max_steps passed by the user"""
+    env = gym.make(env_id).unwrapped
+    env.reset(seed=0)
+    assert env.max_steps == 8 * 6**2
+
+    env = gym.make(env_id, max_steps=50).unwrapped
+    env.reset(seed=0)
+    assert env.max_steps == 50
