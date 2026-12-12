@@ -60,7 +60,7 @@ class Unlock(RoomGridLevel):
 
     ## Registered Configurations
 
-    - `BabyAI-Unlock-v0`
+    - `BabyAI-Unlock-v1`
 
     """
 
@@ -75,7 +75,7 @@ class Unlock(RoomGridLevel):
         while True:
             ik = self._rand_int(0, self.num_cols)
             jk = self._rand_int(0, self.num_rows)
-            if ik is id and jk is jd:
+            if ik == id and jk == jd:
                 continue
             self.add_object(ik, jk, "key", door.color)
             break
@@ -94,7 +94,7 @@ class Unlock(RoomGridLevel):
         # objects in the locked room.
         for i in range(self.num_cols):
             for j in range(self.num_rows):
-                if i is not id or j is not jd:
+                if i != id or j != jd:
                     self.add_distractors(i, j, num_distractors=3, all_unique=False)
 
         # The agent must be placed after all the object to respect constraints
@@ -297,7 +297,7 @@ class UnlockPickup(RoomGridLevel):
     def __init__(self, distractors=False, max_steps: int | None = None, **kwargs):
         self.distractors = distractors
         room_size = 6
-        if max is None:
+        if max_steps is None:
             max_steps = 8 * room_size**2
 
         super().__init__(

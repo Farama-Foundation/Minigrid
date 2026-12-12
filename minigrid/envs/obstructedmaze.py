@@ -72,6 +72,7 @@ class ObstructedMazeEnv(RoomGrid):
     - `MiniGrid-ObstructedMaze-1Q-v1`
     - `MiniGrid-ObstructedMaze-2Q-v0`
     - `MiniGrid-ObstructedMaze-2Q-v1`
+    - `MiniGrid-ObstructedMaze-2Q-v2`
     - `MiniGrid-ObstructedMaze-Full-v0`
     - `MiniGrid-ObstructedMaze-Full-v1`
 

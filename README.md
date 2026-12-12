@@ -5,7 +5,11 @@
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
 <p align="center">
-    <a href = "https://minigrid.farama.org/" target = "_blank" > <img src="https://raw.githubusercontent.com/Farama-Foundation/Minigrid/main/minigrid-text.png" width="500px"/> </a>
+    <a href = "https://minigrid.farama.org/" target = "_blank" > <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/_static/img/minigrid-text-transparent-white.png">
+      <source media="(prefers-color-scheme: light)" srcset="docs/_static/img/minigrid-text-transparent.png">
+      <img alt="Minigrid" src="https://raw.githubusercontent.com/Farama-Foundation/Minigrid/main/docs/_static/img/minigrid-text-transparent.png" width="500px">
+    </picture> </a>
 </p>
 
 <p align="center">
@@ -23,8 +27,6 @@ See the [Project Roadmap](https://github.com/Farama-Foundation/Minigrid/issues/3
 # Installation
 
 To install the Minigrid library use `pip install minigrid`.
-
-We support Python 3.11+ on Linux and macOS. We will accept PRs related to Windows, but do not officially support it.
 
 # Environments
 The included environments can be divided in two groups. The original `Minigrid` environments and the `BabyAI` environments.
