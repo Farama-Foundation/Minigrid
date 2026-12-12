@@ -296,22 +296,14 @@ class UnlockPickup(RoomGridLevel):
 
     """
 
-    def __init__(
-        self,
-        distractors=False,
-        max_steps: int | None = None,
-        *,
-        use_legacy_step_limit: bool = False,
-        **kwargs,
-    ):
+    def __init__(self, distractors=False, max_steps: int | None = None, **kwargs):
         self.distractors = distractors
         room_size = 6
-        # In v0, RoomGridLevel computes the limit from the mission at reset.
-        if max_steps is None and not use_legacy_step_limit:
+        if max_steps is None:
             max_steps = 8 * room_size**2
 
         super().__init__(
-            num_rows=1, num_cols=2, room_size=room_size, max_steps=max_steps, **kwargs
+            num_rows=1, num_cols=2, room_size=6, max_steps=max_steps, **kwargs
         )
 
     def gen_mission(self):

@@ -984,7 +984,7 @@ def register_minigrid_envs():
     register(
         id="BabyAI-UnlockPickup-v0",
         entry_point="minigrid.envs.babyai:UnlockPickup",
-        kwargs={"use_legacy_step_limit": True},
+        kwargs={"max_steps": 72},
     )
 
     register(
@@ -995,7 +995,7 @@ def register_minigrid_envs():
     register(
         id="BabyAI-UnlockPickupDist-v0",
         entry_point="minigrid.envs.babyai:UnlockPickup",
-        kwargs={"distractors": True, "use_legacy_step_limit": True},
+        kwargs={"distractors": True, "max_steps": 72},
     )
 
     register(
