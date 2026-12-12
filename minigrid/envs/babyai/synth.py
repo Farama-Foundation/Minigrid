@@ -76,7 +76,8 @@ class Synth(LevelGen):
     ## Registered Configurations
 
     - `BabyAI-Synth-v0`
-    - `BabyAI-SynthS5R2-v0`
+    - `BabyAI-SynthS5R2-v0` preserves MiniGrid's 2×3 layout of 5×5 rooms with 18 distractors.
+    - `BabyAI-SynthS5R2-v1` matches the original BabyAI 2×2 layout of 5×5 rooms with 7 distractors.
 
     """
 
