@@ -431,7 +431,7 @@
 </section>
 <section id="train-a-ppo-agent">
 <h2>Train a PPO Agent<a class="headerlink" href="#train-a-ppo-agent" title="Link to this heading">¶</a></h2>
-<p>The using the custom feature extractor, we can train a PPO agent on the <code class="docutils literal notranslate"><span class="pre">MiniGrid-Empty-16x16-v0</span></code> environment. The following code snippet shows how this can be done.</p>
+<p>Using the custom feature extractor, we can train a PPO agent on the <code class="docutils literal notranslate"><span class="pre">MiniGrid-Empty-16x16-v0</span></code> environment. The following code snippet shows how this can be done.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">minigrid</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">minigrid.wrappers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImgObsWrapper</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">stable_baselines3</span><span class="w"> </span><span class="kn">import</span> <span class="n">PPO</span>
@@ -449,7 +449,7 @@
 <span class="n">model</span><span class="o">.</span><span class="n">learn</span><span class="p">(</span><span class="mf">2e5</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>By default the observation of Minigrid environments are dictionaries. Since the <code class="docutils literal notranslate"><span class="pre">CnnPolicy</span></code> from StableBaseline3 by default takes in image observations, we need to wrap the environment using the <code class="docutils literal notranslate"><span class="pre">ImgObsWrapper</span></code> from the Minigrid library. This wrapper converts the dictionary observation to an image observation.</p>
+<p>By default the observations of Minigrid environments are dictionaries. Since the <code class="docutils literal notranslate"><span class="pre">CnnPolicy</span></code> from StableBaseline3 by default takes in image observations, we need to wrap the environment using the <code class="docutils literal notranslate"><span class="pre">ImgObsWrapper</span></code> from the Minigrid library. This wrapper converts the dictionary observation to an image observation.</p>
 </section>
 <section id="further-reading">
 <h2>Further Reading<a class="headerlink" href="#further-reading" title="Link to this heading">¶</a></h2>

@@ -406,7 +406,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">Discrete(7)</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Observation Space</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Dict('direction':</span> <span class="pre">Discrete(4),</span> <span class="pre">'image':</span> <span class="pre">Box(0,</span> <span class="pre">255,</span> <span class="pre">(7,</span> <span class="pre">7,</span> <span class="pre">3),</span> <span class="pre">uint8),</span> <span class="pre">'mission':</span> <span class="pre">MissionSpace(&lt;function</span> <span class="pre">PutNearEnv._gen_mission</span> <span class="pre">at</span> <span class="pre">0x71b981a4a980&gt;,</span> <span class="pre">[['blue',</span> <span class="pre">'green',</span> <span class="pre">'grey',</span> <span class="pre">'purple',</span> <span class="pre">'red',</span> <span class="pre">'yellow'],</span> <span class="pre">['key',</span> <span class="pre">'ball',</span> <span class="pre">'box'],</span> <span class="pre">['blue',</span> <span class="pre">'green',</span> <span class="pre">'grey',</span> <span class="pre">'purple',</span> <span class="pre">'red',</span> <span class="pre">'yellow'],</span> <span class="pre">['key',</span> <span class="pre">'ball',</span> <span class="pre">'box']]))</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Dict('direction':</span> <span class="pre">Discrete(4),</span> <span class="pre">'image':</span> <span class="pre">Box(0,</span> <span class="pre">255,</span> <span class="pre">(7,</span> <span class="pre">7,</span> <span class="pre">3),</span> <span class="pre">uint8),</span> <span class="pre">'mission':</span> <span class="pre">MissionSpace(&lt;function</span> <span class="pre">PutNearEnv._gen_mission</span> <span class="pre">at</span> <span class="pre">0x7a1db884a980&gt;,</span> <span class="pre">[['blue',</span> <span class="pre">'green',</span> <span class="pre">'grey',</span> <span class="pre">'purple',</span> <span class="pre">'red',</span> <span class="pre">'yellow'],</span> <span class="pre">['key',</span> <span class="pre">'ball',</span> <span class="pre">'box'],</span> <span class="pre">['blue',</span> <span class="pre">'green',</span> <span class="pre">'grey',</span> <span class="pre">'purple',</span> <span class="pre">'red',</span> <span class="pre">'yellow'],</span> <span class="pre">['key',</span> <span class="pre">'ball',</span> <span class="pre">'box']]))</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Creation</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">gymnasium.make(&quot;MiniGrid-PutNear-8x8-N3-v0&quot;)</span></code></p></td>
@@ -426,7 +426,7 @@ understanding and spatial reasoning involving multiple objects.</p>
 <p>“put the {move_color} {move_type} near the {target_color} {target_type}”</p>
 <p>{move_color} and {target_color} can be “red”, “green”, “blue”, “purple”,
 “yellow” or “grey”.</p>
-<p>{move_type} and {target_type} Can be “box”, “ball” or “key”.</p>
+<p>{move_type} and {target_type} can be “box”, “ball” or “key”.</p>
 </section>
 <section id="action-space">
 <h2>Action Space<a class="headerlink" href="#action-space" title="Link to this heading">¶</a></h2>
@@ -490,7 +490,7 @@ understanding and spatial reasoning involving multiple objects.</p>
 <p>The episode ends if any one of the following conditions is met:</p>
 <ol class="arabic simple">
 <li><p>The agent picks up the wrong object.</p></li>
-<li><p>The agent drop the correct object near the target.</p></li>
+<li><p>The agent drops the correct object near the target.</p></li>
 <li><p>Timeout (see <code class="docutils literal notranslate"><span class="pre">max_steps</span></code>).</p></li>
 </ol>
 </section>

@@ -452,11 +452,11 @@
 <p><code class="docutils literal notranslate"><span class="pre">_gen_grid</span></code> takes in two inputs <code class="docutils literal notranslate"><span class="pre">width</span></code> and <code class="docutils literal notranslate"><span class="pre">height</span></code>, which are used to specify the size of the environment.</p>
 <section id="create-world">
 <h3>Create World<a class="headerlink" href="#create-world" title="Link to this heading">¶</a></h3>
-<p>To create the environment, we first an empty grid using</p>
+<p>To create the environment, we first create an empty grid using</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Then, we create the walls that surrounds the grid</p>
+<p>Then, we create the walls that surround the grid</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">wall_rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -468,7 +468,7 @@
     <span class="bp">self</span><span class="o">.</span><span class="n">place_agent</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>these lines of code is saying if we specified the agent starting position and direction the environment will follow what we specified, otherwise, it will randomly place the agent within the environment. If we render the environment right now, it would look like this:</p>
+<p>these lines of code are saying if we specified the agent starting position and direction the environment will follow what we specified, otherwise, it will randomly place the agent within the environment. If we render the environment right now, it would look like this:</p>
 <figure class="align-default">
 <a class="reference internal image-reference" href="../../_images/first_step.png"><img alt="env after first step" src="../../_images/first_step.png" style="width: 200px;" />
 </a>
@@ -516,7 +516,7 @@
 <a class="reference internal image-reference" href="../../_images/fourth_step.png"><img alt="env after fourth step" src="../../_images/fourth_step.png" style="width: 200px;" />
 </a>
 </figure>
-<p>Even for creating more complicated environments, this is all you need know.</p>
+<p>Even for creating more complicated environments, this is all you need to know.</p>
 </section>
 </section>
 <section id="source-code">
