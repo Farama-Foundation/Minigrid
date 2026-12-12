@@ -201,11 +201,6 @@ class ObstructedMaze_Full(ObstructedMazeEnv):
     A blue ball is hidden in one of the 4 corners of a 3x3 maze. Doors
     are locked, doors are obstructed by a ball and keys are hidden in
     boxes.
-
-    In the two-quarter maze, `MiniGrid-ObstructedMaze-2Q-v0` and
-    `MiniGrid-ObstructedMaze-2Q-v1` start the agent in the right side room
-    (2, 1). `MiniGrid-ObstructedMaze-2Q-v2` starts the agent in the middle
-    room (1, 1) and retains v1's key placement fix.
     """
 
     def __init__(
