@@ -375,7 +375,7 @@ def register_minigrid_envs():
     )
 
     register(
-        id="MiniGrid-MultiRoom-N4-S5-v0",
+        id="MiniGrid-MultiRoom-N4-S5-v0",  # (deprecated)
         entry_point="minigrid.envs:MultiRoomEnv",
         # NOTE: kept for backwards compatibility; this legacy ID is configured for 6 rooms.
         kwargs={"minNumRooms": 6, "maxNumRooms": 6, "maxRoomSize": 5},
@@ -438,7 +438,7 @@ def register_minigrid_envs():
     )
 
     register(
-        id="MiniGrid-ObstructedMaze-2Dlhb-v0",
+        id="MiniGrid-ObstructedMaze-2Dlhb-v0",  # (deprecated)
         entry_point="minigrid.envs:ObstructedMaze_Full",
         kwargs={
             "agent_room": (2, 1),
@@ -450,7 +450,7 @@ def register_minigrid_envs():
     )
 
     register(
-        id="MiniGrid-ObstructedMaze-1Q-v0",
+        id="MiniGrid-ObstructedMaze-1Q-v0",  # (deprecated)
         entry_point="minigrid.envs:ObstructedMaze_Full",
         kwargs={
             "agent_room": (1, 1),
@@ -462,7 +462,7 @@ def register_minigrid_envs():
     )
 
     register(
-        id="MiniGrid-ObstructedMaze-2Q-v0",
+        id="MiniGrid-ObstructedMaze-2Q-v0",  # (deprecated)
         entry_point="minigrid.envs:ObstructedMaze_Full",
         kwargs={
             "agent_room": (2, 1),
@@ -474,7 +474,7 @@ def register_minigrid_envs():
     )
 
     register(
-        id="MiniGrid-ObstructedMaze-Full-v0",
+        id="MiniGrid-ObstructedMaze-Full-v0",  # (deprecated)
         entry_point="minigrid.envs:ObstructedMaze_Full",
     )
 
@@ -506,7 +506,7 @@ def register_minigrid_envs():
     )
 
     register(
-        id="MiniGrid-ObstructedMaze-2Q-v1",
+        id="MiniGrid-ObstructedMaze-2Q-v1",  # (deprecated)
         entry_point="minigrid.envs:ObstructedMaze_Full_V1",
         kwargs={
             "agent_room": (2, 1),
@@ -991,7 +991,7 @@ def register_minigrid_envs():
     )
 
     register(
-        id="BabyAI-UnlockPickup-v0",
+        id="BabyAI-UnlockPickup-v0",  # (deprecated)
         entry_point="minigrid.envs.babyai:UnlockPickup",
         kwargs={"max_steps": 72},
     )
@@ -1002,7 +1002,7 @@ def register_minigrid_envs():
     )
 
     register(
-        id="BabyAI-UnlockPickupDist-v0",
+        id="BabyAI-UnlockPickupDist-v0",  # (deprecated)
         entry_point="minigrid.envs.babyai:UnlockPickup",
         kwargs={"distractors": True, "max_steps": 72},
     )
@@ -1133,7 +1133,7 @@ def register_minigrid_envs():
     )
 
     register(
-        id="BabyAI-SynthS5R2-v0",
+        id="BabyAI-SynthS5R2-v0",  # (deprecated)
         entry_point="minigrid.envs.babyai:Synth",
         kwargs={"room_size": 5, "num_rows": 2, "num_cols": 3, "num_dists": 18},
     )
