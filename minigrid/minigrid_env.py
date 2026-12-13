@@ -611,7 +611,11 @@ class MiniGridEnv(gym.Env):
 
         grid = self.grid.slice(topX, topY, agent_view_size, agent_view_size)
 
-        for i in range(self.agent_dir + 1):
+        # The slice is a fresh grid, so a half turn can reverse it in place.
+        turns = (self.agent_dir + 1) % 4
+        if turns >= 2:
+            grid.grid.reverse()
+        if turns % 2:
             grid = grid.rotate_left()
 
         # Process occluders and visibility

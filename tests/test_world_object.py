@@ -5,7 +5,34 @@ import pytest
 
 from minigrid.core.constants import COLOR_NAMES
 from minigrid.core.grid import Grid
-from minigrid.core.world_object import Goal, WorldObj
+from minigrid.core.world_object import Goal, Wall, WorldObj
+
+
+def test_rectangular_grid_slice_and_rotation():
+    grid = Grid(5, 4)
+    goal = Goal()
+    grid.set(2, 1, goal)
+
+    view = grid.slice(-1, 1, 5, 3)
+    assert view.get(3, 0) is goal
+    assert isinstance(view.get(0, 0), Wall)
+    assert view.get(0, 0) is not view.get(0, 1)
+
+    rotated = view.rotate_left()
+    assert (rotated.width, rotated.height) == (3, 5)
+    assert rotated.get(0, 1) is goal
+    assert rotated.get(1, 4) is view.get(0, 1)
+    rotated.set(0, 1, None)
+    assert view.get(3, 0) is goal
+
+
+def test_visibility_checks_each_coordinate_before_clearing_cells():
+    grid = Grid(5, 4)
+    goal = Goal()
+    grid.set(0, 0, goal)
+    with pytest.raises(IndexError):
+        grid.process_vis((grid.width, 1))
+    assert grid.get(0, 0) is goal
 
 
 @pytest.mark.parametrize("color", COLOR_NAMES)
