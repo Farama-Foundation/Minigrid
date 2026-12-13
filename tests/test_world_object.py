@@ -35,6 +35,40 @@ def test_visibility_checks_each_coordinate_before_clearing_cells():
     assert grid.get(0, 0) is goal
 
 
+def test_visibility_respects_custom_accessors(monkeypatch):
+    grid = Grid(5, 4)
+    get, set_cell = grid.get, grid.set
+    cleared = []
+
+    def get_with_wall(x, y):
+        return Wall() if y == 2 else get(x, y)
+
+    def record_set(x, y, cell):
+        cleared.append((x, y, cell))
+        set_cell(x, y, cell)
+
+    monkeypatch.setattr(grid, "get", get_with_wall)
+    monkeypatch.setattr(grid, "set", record_set)
+    assert isinstance(grid.rotate_left().get(2, 0), Wall)
+    mask = grid.process_vis((2, 3))
+    assert mask[:, 2:].all()
+    assert not mask[:, :2].any()
+    assert cleared == [(x, y, None) for y in range(2) for x in range(5)]
+
+
+def test_grid_transforms_respect_patched_set(monkeypatch):
+    grid = Grid(5, 4)
+    grid.set(2, 1, Goal())
+    original_set = Grid.set
+
+    def hide_goal(self, x, y, cell):
+        original_set(self, x, y, None if isinstance(cell, Goal) else cell)
+
+    monkeypatch.setattr(Grid, "set", hide_goal)
+    assert grid.slice(1, 0, 3, 3).get(1, 1) is None
+    assert grid.rotate_left().get(1, 2) is None
+
+
 @pytest.mark.parametrize("color", COLOR_NAMES)
 def test_goal_encode_decode_preserves_color(color):
     goal = Goal(color)

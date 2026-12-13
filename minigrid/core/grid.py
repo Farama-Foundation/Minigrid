@@ -114,6 +114,12 @@ class Grid:
 
         grid = Grid(self.height, self.width)
 
+        if not can_access_cells_directly(self):
+            for x in range(self.width):
+                for y in range(self.height):
+                    grid.set(y, self.width - 1 - x, self.get(x, y))
+            return grid
+
         # Read columns from right to left to form the rows of the rotated grid.
         cells = []
         for x in reversed(range(self.width)):
@@ -128,6 +134,17 @@ class Grid:
         """
 
         grid = Grid(width, height)
+        if not can_access_cells_directly(self):
+            for j in range(height):
+                for i in range(width):
+                    x, y = topX + i, topY + j
+                    if 0 <= x < self.width and 0 <= y < self.height:
+                        cell = self.get(x, y)
+                    else:
+                        cell = Wall()
+                    grid.set(i, j, cell)
+            return grid
+
         topX, topY = int(topX), int(topY)
         left, right = max(0, topX), min(self.width, topX + width)
         left_pad = range(left - topX)
@@ -262,6 +279,15 @@ class Grid:
             vis_mask = vis_mask[: self.width, : self.height].astype(bool, copy=False)
             array[:, :, 0][vis_mask] = OBJECT_TO_IDX["empty"]
 
+        if not can_access_cells_directly(self):
+            for i in range(self.width):
+                for j in range(self.height):
+                    if vis_mask is None or vis_mask[i, j]:
+                        cell = self.get(i, j)
+                        if cell is not None:
+                            array[i, j] = cell.encode()
+            return array
+
         for i in range(self.width):
             for j, cell in enumerate(self.grid[i :: self.width]):
                 if cell is not None and (vis_mask is None or vis_mask[i, j]):
@@ -293,7 +319,7 @@ class Grid:
     def process_vis(self, agent_pos: tuple[int, int]) -> np.ndarray:
         # Use the same flat row-major indices for the mask and the grid.
         width = self.width
-        cells = self.grid
+        cells = self.grid if can_access_cells_directly(self) else None
         mask = [False] * (width * self.height)
         # Check each axis before flattening, preserving NumPy's negative indices.
         agent_x = range(width)[agent_pos[0]]
@@ -309,7 +335,10 @@ class Grid:
                 for i in indices:
                     if not mask[i]:
                         continue
-                    cell = cells[i]
+                    if cells is None:
+                        cell = self.get(i % width, i // width)
+                    else:
+                        cell = cells[i]
                     if cell and not cell.see_behind():
                         continue
 
@@ -322,7 +351,26 @@ class Grid:
 
         for i, visible in enumerate(mask):
             if not visible:
-                cells[i] = None
+                if cells is None:
+                    self.set(i % width, i // width, None)
+                else:
+                    cells[i] = None
 
         # Public masks are indexed by (x, y).
         return np.array(mask, dtype=bool).reshape(self.height, width).T.copy()
+
+
+# Keep the originals so class-wide patches are detected too.
+_DEFAULT_GET = Grid.get
+_DEFAULT_SET = Grid.set
+
+
+def can_access_cells_directly(grid: Grid) -> bool:
+    """Only bypass get/set on an unmodified Grid. Wrappers can patch either at runtime."""
+    return (
+        type(grid) is Grid
+        and Grid.get is _DEFAULT_GET
+        and Grid.set is _DEFAULT_SET
+        and "get" not in grid.__dict__
+        and "set" not in grid.__dict__
+    )
