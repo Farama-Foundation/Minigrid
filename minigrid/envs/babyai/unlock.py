@@ -289,10 +289,10 @@ class UnlockPickup(RoomGridLevel):
 
     ## Registered Configurations
 
-    - `BabyAI-UnlockPickup-v0` (72 steps)
-    - `BabyAI-UnlockPickup-v1` (288 steps)
-    - `BabyAI-UnlockPickupDist-v0` (72 steps)
-    - `BabyAI-UnlockPickupDist-v1` (288 steps)
+    - `BabyAI-UnlockPickup-v0`
+    - `BabyAI-UnlockPickup-v1`
+    - `BabyAI-UnlockPickupDist-v0`
+    - `BabyAI-UnlockPickupDist-v1`
 
     """
 
