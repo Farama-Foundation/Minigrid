@@ -63,7 +63,7 @@ class MultiRoomEnv(MiniGridEnv):
     ## Registered Configurations
 
     - `MiniGrid-MultiRoom-N2-S4-v0` (two small rooms)
-    - `MiniGrid-MultiRoom-N4-S5-v0` (deprecated) generates six rooms instead of four
+    - `MiniGrid-MultiRoom-N4-S5-v0` (deprecated, misconfigured for six rooms instead of four)
     - `MiniGrid-MultiRoom-N4-S5-v1` (fixed, four rooms)
     - `MiniGrid-MultiRoom-N6-v0` (six rooms)
 
