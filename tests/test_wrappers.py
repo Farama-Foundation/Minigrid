@@ -19,6 +19,7 @@ from minigrid.wrappers import (
     FlatObsWrapper,
     FullyObsWrapper,
     ImgObsWrapper,
+    MoveActionWrapper,
     NoDeath,
     OneHotPartialObsWrapper,
     PositionBonus,
@@ -165,6 +166,48 @@ def test_action_bonus_wrapper(env_id):
     assert expected_bonus_reward == wrapped_rew
 
 
+def test_action_bonus_distinguishes_move_from_blocked_action():
+    """Moving into a cell and hitting its wall are different state-action pairs."""
+    env = ActionBonus(EmptyEnv(size=5))
+    env.reset(seed=0)
+    rewards = [env.step(Actions.forward)[1] for _ in range(4)]
+    assert rewards == pytest.approx([1.0, 1.0, 1.0, 1 / math.sqrt(2)])
+    assert env.counts == {
+        ((1, 1), 0, Actions.forward): 1,
+        ((2, 1), 0, Actions.forward): 1,
+        ((3, 1), 0, Actions.forward): 2,
+    }
+    env.close()
+
+
+@pytest.mark.parametrize("action", [Actions.left, Actions.right, Actions.forward])
+def test_action_bonus_counts_source_state_across_resets(action):
+    """The count belongs to the position and direction before the action."""
+    env = ActionBonus(EmptyEnv(size=5))
+    for count in range(1, 4):
+        env.reset(seed=0)
+        assert env.step(action)[1] == pytest.approx(1 / math.sqrt(count))
+        assert env.counts == {((1, 1), 0, action): count}
+    env.close()
+
+
+@pytest.mark.parametrize("max_steps", [1, 100])
+def test_action_bonus_preserves_terminal_transition(max_steps):
+    """Add the bonus without changing the underlying reward or episode flags."""
+    plain = EmptyEnv(size=5, agent_start_pos=(2, 3), max_steps=max_steps)
+    env = ActionBonus(EmptyEnv(size=5, agent_start_pos=(2, 3), max_steps=max_steps))
+    plain.reset(seed=0)
+    env.reset(seed=0)
+    expected = plain.step(Actions.forward)
+    actual = env.step(Actions.forward)
+    assert_equals(actual[0], expected[0])
+    assert actual[1] == expected[1] + 1.0
+    assert actual[2:] == expected[2:]
+    assert env.counts == {((2, 3), 0, Actions.forward): 1}
+    plain.close()
+    env.close()
+
+
 @pytest.mark.parametrize(
     "env_spec",
     minigrid_testing_env_specs,
@@ -183,6 +226,62 @@ def test_dict_observation_space_wrapper(env_spec):
     env.close()
 
 
+@pytest.mark.parametrize("max_words_in_mission", [6, 7])
+@pytest.mark.parametrize("operation", ["reset", "step"])
+def test_dict_observation_space_wrapper_mission_length(max_words_in_mission, operation):
+    env = DictObservationSpaceWrapper(
+        gym.make("MiniGrid-Empty-5x5-v0"),
+        max_words_in_mission=max_words_in_mission,
+    )
+    try:
+        if operation == "reset":
+            obs, _ = env.reset(seed=0)
+        else:
+            env.env.reset(seed=0)
+            obs, _, _, _, _ = env.step(Actions.left)
+
+        # The six-word mission fits exactly or leaves one slot for padding.
+        assert env.unwrapped.mission == "get to the green goal square"
+        expected = env.string_to_indices(env.unwrapped.mission)
+        assert obs["mission"] == expected + [0] * (max_words_in_mission - 6)
+        assert env.observation_space.contains(obs)
+    finally:
+        env.close()
+
+
+def test_dict_observation_space_wrapper_empty_mission():
+    env = DictObservationSpaceWrapper(
+        gym.make("MiniGrid-Playground-v0"), max_words_in_mission=1
+    )
+    try:
+        obs, _ = env.reset(seed=0)
+        assert env.unwrapped.mission == ""
+        assert obs["mission"] == [0]
+        assert env.observation_space.contains(obs)
+        obs, _, _, _, _ = env.step(Actions.left)
+        assert obs["mission"] == [0]
+        assert env.observation_space.contains(obs)
+    finally:
+        env.close()
+
+
+@pytest.mark.parametrize("operation", ["reset", "step"])
+def test_dict_observation_space_wrapper_mission_too_long(operation):
+    env = DictObservationSpaceWrapper(
+        gym.make("MiniGrid-Empty-5x5-v0"), max_words_in_mission=5
+    )
+    try:
+        if operation == "reset":
+            with pytest.raises(AssertionError):
+                env.reset(seed=0)
+        else:
+            env.env.reset(seed=0)
+            with pytest.raises(AssertionError):
+                env.step(Actions.left)
+    finally:
+        env.close()
+
+
 def test_dict_observation_space_wrapper_mission_space_bounds():
     """
     Every word in the vocabulary must encode to a value inside the declared
@@ -197,6 +296,29 @@ def test_dict_observation_space_wrapper_mission_space_bounds():
     env.close()
 
 
+@pytest.mark.parametrize("after_step", [False, True], ids=["reset", "step"])
+@pytest.mark.parametrize(
+    "word_ids",
+    [(0, 1, 2, 3, 4, 5), (1, 2, 3, 4, 5, 6), (1, 3, 7, 9, 12, 15)],
+    ids=["zero-based", "one-based", "sparse"],
+)
+def test_dict_observation_space_wrapper_custom_word_ids(word_ids, after_step):
+    words = ("get", "to", "the", "green", "goal", "square")
+    env = DictObservationSpaceWrapper(
+        gym.make("MiniGrid-Empty-5x5-v0"),
+        max_words_in_mission=16,
+        word_dict=dict(zip(words, word_ids)),
+    )
+    try:
+        obs, _ = env.reset(seed=0)
+        if after_step:
+            obs, _, _, _, _ = env.step(Actions.left)
+        assert obs["mission"] == [idx + 1 for idx in word_ids] + [0] * 10
+        assert env.observation_space.contains(obs)
+    finally:
+        env.close()
+
+
 @pytest.mark.parametrize(
     "wrapper",
     [
@@ -208,6 +330,7 @@ def test_dict_observation_space_wrapper_mission_space_bounds():
         OneHotPartialObsWrapper,
         RGBImgPartialObsWrapper,
         FullyObsWrapper,
+        MoveActionWrapper,
     ],
 )
 @pytest.mark.parametrize(
@@ -582,6 +705,58 @@ def test_stochastic_action_wrapper_can_sample_every_action(env_id):
     env.close()
 
     assert sampled == set(range(env.action_space.n))
+
+
+@pytest.mark.parametrize(
+    "direction, expected_pos",
+    [(0, (3, 2)), (1, (2, 3)), (2, (1, 2)), (3, (2, 1))],
+    ids=["right", "down", "left", "up"],
+)
+def test_move_action_wrapper_takes_one_step(direction, expected_pos):
+    base = EmptyEnv(size=5, agent_start_pos=(2, 2), agent_start_dir=(direction + 2) % 4)
+    with MoveActionWrapper(gym.wrappers.TimeLimit(base, max_episode_steps=2)) as env:
+        env.reset(seed=0)
+        obs, _, terminated, truncated, _ = env.step(direction)
+        assert base.agent_pos == expected_pos
+        assert obs["direction"] == direction
+        assert base.step_count == 1
+        assert not terminated and not truncated
+
+        # A second move in the same direction hits the wall at the time limit.
+        _, _, terminated, truncated, _ = env.step(direction)
+        assert base.agent_pos == expected_pos
+        assert base.step_count == 2
+        assert not terminated and truncated
+
+
+@pytest.mark.parametrize(
+    "action, expected",
+    [(4, Actions.pickup), (5, Actions.drop), (6, Actions.toggle), (7, Actions.done)],
+)
+def test_move_action_wrapper_interactions(action, expected, mocker):
+    base = EmptyEnv(size=5, agent_start_dir=2)
+    with MoveActionWrapper(base) as env:
+        assert env.action_space == gym.spaces.Discrete(8)
+        env.reset(seed=0)
+        step = mocker.spy(base, "step")
+        obs, *_ = env.step(action)
+        step.assert_called_once_with(expected)
+        assert obs["direction"] == 2
+
+
+def test_move_action_wrapper_movement_only():
+    with MoveActionWrapper(gym.make("MiniGrid-Dynamic-Obstacles-5x5-v0")) as env:
+        assert env.action_space == gym.spaces.Discrete(4)
+        env.reset(seed=0)
+        for action in (-1, 4):
+            with pytest.raises(ValueError):
+                env.step(action)
+
+        # Facing left from the starting cell collides with the boundary wall.
+        obs, reward, terminated, truncated, _ = env.step(2)
+        assert obs["direction"] == 2
+        assert reward == -1 and terminated and not truncated
+        assert env.unwrapped.step_count == 1
 
 
 def test_dict_observation_space_doesnt_clash_with_one_hot():

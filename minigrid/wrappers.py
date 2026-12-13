@@ -8,7 +8,13 @@ import numpy as np
 from gymnasium import logger, spaces
 from gymnasium.core import ActionWrapper, ObservationWrapper, ObsType, Wrapper
 
-from minigrid.core.constants import COLOR_TO_IDX, OBJECT_TO_IDX, STATE_TO_IDX
+from minigrid.core.actions import Actions
+from minigrid.core.constants import (
+    COLOR_TO_IDX,
+    DIR_TO_VEC,
+    OBJECT_TO_IDX,
+    STATE_TO_IDX,
+)
 from minigrid.core.world_object import Goal
 
 
@@ -71,6 +77,9 @@ class ActionBonus(gym.Wrapper):
     This is a reward to encourage exploration of less
     visited (state, action) pairs.
 
+    Counts use the agent's position and direction before the action and persist
+    across resets. The bonus is ``1 / sqrt(count)`` including the current visit.
+
     Example:
         >>> import gymnasium as gym
         >>> from minigrid.wrappers import ActionBonus
@@ -103,10 +112,10 @@ class ActionBonus(gym.Wrapper):
 
     def step(self, action):
         """Steps through the environment with `action`."""
-        obs, reward, terminated, truncated, info = self.env.step(action)
-
         env = self.unwrapped
         tup = (tuple(env.agent_pos), env.agent_dir, action)
+
+        obs, reward, terminated, truncated, info = self.env.step(action)
 
         # Get the count for this (s, a) pair
         pre_count = 0
@@ -476,14 +485,18 @@ class DictObservationSpaceWrapper(ObservationWrapper):
         self.max_words_in_mission = max_words_in_mission
         self.word_dict = word_dict
 
+        # Word IDs shift by one for zero padding. Retain the existing width
+        # for dense vocabularies, and expand it for larger custom IDs.
+        num_mission_values = max(
+            len(word_dict) + 1, max(word_dict.values(), default=-1) + 2
+        )
+
         self.observation_space = spaces.Dict(
             {
                 "image": env.observation_space["image"],
                 "direction": spaces.Discrete(4),
-                # Word indices are offset by 1 (0 is padding), so the highest
-                # value emitted by `string_to_indices` is len(word_dict)
                 "mission": spaces.MultiDiscrete(
-                    [len(self.word_dict.keys()) + 1] * max_words_in_mission
+                    [num_mission_values] * max_words_in_mission
                 ),
             }
         )
@@ -938,3 +951,33 @@ class NoDeath(Wrapper):
             reward += self.death_cost
 
         return obs, reward, terminated, truncated, info
+
+
+class MoveActionWrapper(Wrapper):
+    """Move in absolute grid directions, with each action taking one environment step.
+
+    Actions 0, 1, 2 and 3 move right, down, left and up, respectively. The
+    agent faces the chosen direction even if a wall or object blocks the move.
+    With the standard MiniGrid action space, actions 4, 5, 6 and 7 perform
+    pickup, drop, toggle and done without changing the agent's direction.
+    Movement-only environments such as Dynamic Obstacles expose just actions 0–3.
+
+    This wrapper is useful with :class:`FullyObsWrapper`. Partial observations
+    rotate with the agent, while the movement directions stay fixed on the grid.
+    """
+
+    def __init__(self, env):
+        super().__init__(env)
+        interactions = (Actions.pickup, Actions.drop, Actions.toggle, Actions.done)
+        self._actions = (Actions.forward,) * len(DIR_TO_VEC) + tuple(
+            action for action in interactions if env.action_space.contains(action)
+        )
+        self.action_space = spaces.Discrete(len(self._actions))
+
+    def step(self, action):
+        if not self.action_space.contains(action):
+            raise ValueError(f"Unknown action: {action}")
+        action = int(action)
+        if action < len(DIR_TO_VEC):
+            self.unwrapped.agent_dir = action
+        return self.env.step(self._actions[action])

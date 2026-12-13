@@ -564,9 +564,9 @@ class BabyAIBot:
     * The bot can solve all BabyAI levels from the original paper. It can also solve
     most of the bonus levels from the original BabyAI repository, but fails to solve the
     following:
-      - "BabyAI-PutNextS5N2Carrying-v0",
-      - "BabyAI-PutNextS6N3Carrying-v0",
-      - "BabyAI-PutNextS7N4Carrying-v0",
+      - "BabyAI-PutNextS5N2Carrying-v1",
+      - "BabyAI-PutNextS6N3Carrying-v1",
+      - "BabyAI-PutNextS7N4Carrying-v1",
       - "BabyAI-KeyInBox-v0".
 
     Args:

@@ -7,7 +7,7 @@ from minigrid.core import roomgrid
 from minigrid.core.world_object import Wall
 from minigrid.envs.wfc.config import WFC_PRESETS, register_wfc_presets
 
-__version__ = "3.2.0"
+__version__ = "3.3.0"
 
 
 def register_minigrid_envs():
@@ -18,6 +18,15 @@ def register_minigrid_envs():
         id="MiniGrid-BlockedUnlockPickup-v0",
         entry_point="minigrid.envs:BlockedUnlockPickupEnv",
     )
+
+    # Perfect mazes
+    for size in (9, 11, 15):
+        for name, obstacle_type in (("Maze", "wall"), ("MazeLava", "lava")):
+            register(
+                id=f"MiniGrid-{name}S{size}-v0",
+                entry_point="minigrid.envs:MazeEnv",
+                kwargs={"size": size, "obstacle_type": obstacle_type},
+            )
 
     # LavaCrossing
     # ----------------------------------------
@@ -469,7 +478,7 @@ def register_minigrid_envs():
         entry_point="minigrid.envs:ObstructedMaze_Full",
     )
 
-    # ObstructedMaze-v1
+    # ObstructedMaze-v1 and v2
     # ----------------------------------------
 
     register(
@@ -501,6 +510,18 @@ def register_minigrid_envs():
         entry_point="minigrid.envs:ObstructedMaze_Full_V1",
         kwargs={
             "agent_room": (2, 1),
+            "key_in_box": True,
+            "blocked": True,
+            "num_quarters": 2,
+            "num_rooms_visited": 11,
+        },
+    )
+
+    register(
+        id="MiniGrid-ObstructedMaze-2Q-v2",
+        entry_point="minigrid.envs:ObstructedMaze_Full_V1",
+        kwargs={
+            "agent_room": (1, 1),
             "key_in_box": True,
             "blocked": True,
             "num_quarters": 2,
@@ -732,7 +753,7 @@ def register_minigrid_envs():
     )
 
     register(
-        id="BabyAI-GoToImpUnlock-v0",
+        id="BabyAI-GoToImpUnlock-v1",
         entry_point="minigrid.envs.babyai:GoToImpUnlock",
     )
 
@@ -832,13 +853,13 @@ def register_minigrid_envs():
     )
 
     register(
-        id="BabyAI-OpenDoorsOrderN2Debug-v0",
+        id="BabyAI-OpenDoorsOrderN2Debug-v1",
         entry_point="minigrid.envs.babyai:OpenDoorsOrder",
         kwargs={"debug": True, "num_doors": 2},
     )
 
     register(
-        id="BabyAI-OpenDoorsOrderN4Debug-v0",
+        id="BabyAI-OpenDoorsOrderN4Debug-v1",
         entry_point="minigrid.envs.babyai:OpenDoorsOrder",
         kwargs={"debug": True, "num_doors": 4},
     )
@@ -928,19 +949,19 @@ def register_minigrid_envs():
     )
 
     register(
-        id="BabyAI-PutNextS5N2Carrying-v0",
+        id="BabyAI-PutNextS5N2Carrying-v1",
         entry_point="minigrid.envs.babyai:PutNext",
         kwargs={"room_size": 5, "objs_per_room": 2, "start_carrying": True},
     )
 
     register(
-        id="BabyAI-PutNextS6N3Carrying-v0",
+        id="BabyAI-PutNextS6N3Carrying-v1",
         entry_point="minigrid.envs.babyai:PutNext",
         kwargs={"room_size": 6, "objs_per_room": 3, "start_carrying": True},
     )
 
     register(
-        id="BabyAI-PutNextS7N4Carrying-v0",
+        id="BabyAI-PutNextS7N4Carrying-v1",
         entry_point="minigrid.envs.babyai:PutNext",
         kwargs={"room_size": 7, "objs_per_room": 4, "start_carrying": True},
     )
@@ -949,7 +970,7 @@ def register_minigrid_envs():
     # ----------------------------------------
 
     register(
-        id="BabyAI-Unlock-v0",
+        id="BabyAI-Unlock-v1",
         entry_point="minigrid.envs.babyai:Unlock",
     )
 
@@ -972,10 +993,22 @@ def register_minigrid_envs():
     register(
         id="BabyAI-UnlockPickup-v0",
         entry_point="minigrid.envs.babyai:UnlockPickup",
+        kwargs={"max_steps": 72},
+    )
+
+    register(
+        id="BabyAI-UnlockPickup-v1",
+        entry_point="minigrid.envs.babyai:UnlockPickup",
     )
 
     register(
         id="BabyAI-UnlockPickupDist-v0",
+        entry_point="minigrid.envs.babyai:UnlockPickup",
+        kwargs={"distractors": True, "max_steps": 72},
+    )
+
+    register(
+        id="BabyAI-UnlockPickupDist-v1",
         entry_point="minigrid.envs.babyai:UnlockPickup",
         kwargs={"distractors": True},
     )
@@ -1102,7 +1135,13 @@ def register_minigrid_envs():
     register(
         id="BabyAI-SynthS5R2-v0",
         entry_point="minigrid.envs.babyai:Synth",
-        kwargs={"room_size": 5, "num_rows": 2},
+        kwargs={"room_size": 5, "num_rows": 2, "num_cols": 3, "num_dists": 18},
+    )
+
+    register(
+        id="BabyAI-SynthS5R2-v1",
+        entry_point="minigrid.envs.babyai:Synth",
+        kwargs={"room_size": 5, "num_rows": 2, "num_cols": 2, "num_dists": 7},
     )
 
     register(

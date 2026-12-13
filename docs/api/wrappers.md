@@ -39,6 +39,12 @@ lastpage:
 .. autoclass:: minigrid.wrappers.ImgObsWrapper
 ```
 
+# Move Action
+
+```{eval-rst}
+.. autoclass:: minigrid.wrappers.MoveActionWrapper
+```
+
 # No Death
 
 ```{eval-rst}
