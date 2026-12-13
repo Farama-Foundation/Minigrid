@@ -61,16 +61,23 @@ def test_locked_room_gets_no_key_and_no_distractors(env_id, monkeypatch):
             assert (i, j) != locked_room
 
 
+@pytest.mark.parametrize("name", ["BabyAI-UnlockPickup", "BabyAI-UnlockPickupDist"])
+@pytest.mark.parametrize("version, default_limit", [("v0", 72), ("v1", 288)])
 @pytest.mark.parametrize(
-    "env_id", ["BabyAI-UnlockPickup-v0", "BabyAI-UnlockPickupDist-v0"]
+    "kwargs",
+    [{}, {"max_steps": None}, {"max_steps": 50}],
+    ids=["default", "none", "override"],
 )
-def test_unlock_pickup_default_max_steps(env_id):
-    """UnlockPickup should default to 8 * room_size**2 steps, like the
-    MiniGrid version of the task, and keep a max_steps passed by the user"""
-    env = gym.make(env_id).unwrapped
-    env.reset(seed=0)
-    assert env.max_steps == 8 * 6**2
-
-    env = gym.make(env_id, max_steps=50).unwrapped
-    env.reset(seed=0)
-    assert env.max_steps == 50
+def test_unlock_pickup_max_steps(name, version, default_limit, kwargs):
+    """Both versions accept an explicit step limit and truncate at the limit."""
+    # Passing None overrides the registration and uses the constructor default.
+    expected = kwargs.get("max_steps", default_limit)
+    if expected is None:
+        expected = 288
+    with gym.make(f"{name}-{version}", **kwargs) as env:
+        env.reset(seed=0)
+        assert env.unwrapped.max_steps == expected
+        for step in range(1, expected + 1):
+            _, _, terminated, truncated, _ = env.step(env.unwrapped.actions.left)
+            assert not terminated
+            assert truncated == (step == expected)
