@@ -653,18 +653,20 @@ class MiniGridEnv(gym.Env):
         return obs
 
     def get_pov_render(self, tile_size, agent_view_size=None):
-        """
-        Render an agent's POV observation for visualization
-        if agent_view_size is None, self.agent_view_size is used
-        """
-        agent_view_size = agent_view_size or self.agent_view_size
+        """Render the agent's view as an RGB image.
 
-        grid, vis_mask = self.gen_obs_grid(agent_view_size)
+        The view size is measured in tiles and defaults to the environment's
+        own view size. An override applies only to this frame.
+        """
+        if agent_view_size is None:
+            grid, vis_mask = self.gen_obs_grid()
+        else:
+            grid, vis_mask = self.gen_obs_grid(agent_view_size)
 
         # Render the whole grid
         img = grid.render(
             tile_size,
-            agent_pos=(agent_view_size // 2, agent_view_size - 1),
+            agent_pos=(grid.width // 2, grid.height - 1),
             agent_dir=3,
             highlight_mask=vis_mask,
         )

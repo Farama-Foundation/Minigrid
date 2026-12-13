@@ -874,3 +874,67 @@ def test_rgb_img_partial_obs_wrapper_default_view_size_unchanged():
     assert np.array_equal(obs["image"], expected)
     assert env.observation_space["image"].shape == obs["image"].shape
     env.close()
+
+
+@pytest.mark.parametrize("env_id", ["MiniGrid-DoorKey-8x8-v0", "BabyAI-GoToRedBall-v0"])
+@pytest.mark.parametrize("view_size, tile_size", [(5, 8), (7, 4), (9, 6)])
+def test_partial_rgb_view_size_both_orders(env_id, view_size, tile_size):
+    """Both wrapper orders must render the same pixels as a native view (#468)."""
+    rgb_first = ViewSizeWrapper(
+        RGBImgPartialObsWrapper(gym.make(env_id), tile_size), view_size
+    )
+    view_first = RGBImgPartialObsWrapper(
+        ViewSizeWrapper(gym.make(env_id), view_size), tile_size
+    )
+    reference = gym.make(env_id, agent_view_size=view_size)
+
+    def observe(env, action):
+        if action is None:
+            return env.reset(seed=123)[0]
+        return env.step(action)[0]
+
+    with rgb_first, view_first, reference:
+        side = view_size * tile_size
+        for action in (None, Actions.left, Actions.forward):
+            observe(reference, action)
+            expected = reference.unwrapped.get_frame(
+                tile_size=tile_size, agent_pov=True
+            )
+            for env in (rgb_first, view_first):
+                obs = observe(env, action)
+                assert env.observation_space.contains(obs)
+                assert obs["image"].shape == (side, side, 3)
+                np.testing.assert_array_equal(obs["image"], expected)
+
+
+def test_view_size_preserves_partial_rgb_and_extra_fields():
+    rgb = RGBImgPartialObsWrapper(EmptyEnvWithExtraObs())
+    with ViewSizeWrapper(ActionBonus(rgb), 5) as env:
+        obs, _ = env.reset(seed=0)
+        assert obs["image"].shape == (40, 40, 3)
+        np.testing.assert_array_equal(obs["size"], [5, 5])
+        assert env.unwrapped.agent_view_size == 7
+        assert rgb.observation_space["image"].shape == (56, 56, 3)
+
+
+def test_nested_partial_rgb_view_sizes_use_tiles():
+    rgb = RGBImgPartialObsWrapper(gym.make("MiniGrid-Empty-5x5-v0"))
+    resized = ViewSizeWrapper(ViewSizeWrapper(rgb, 5), 3)
+    with RGBImgPartialObsWrapper(resized, tile_size=6) as env:
+        obs, _ = env.reset(seed=0)
+        assert resized.observation_space["image"].shape == (24, 24, 3)
+        assert obs["image"].shape == (18, 18, 3)
+        assert env.observation_space.contains(obs)
+
+
+def test_partial_rgb_default_supports_custom_pov_render():
+    class CustomEnv(EmptyEnv):
+        def gen_obs_grid(self):
+            return super().gen_obs_grid()
+
+        def get_pov_render(self, tile_size):
+            return super().get_pov_render(tile_size)
+
+    with RGBImgPartialObsWrapper(CustomEnv()) as env:
+        obs, _ = env.reset(seed=0)
+        assert env.observation_space.contains(obs)
