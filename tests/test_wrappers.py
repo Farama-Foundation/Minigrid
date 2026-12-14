@@ -35,6 +35,23 @@ SEEDS = [100, 243, 500]
 NUM_STEPS = 100
 
 
+@pytest.mark.parametrize("time_limit", [False, True])
+def test_one_hot_full_observation_encodes_all_agent_directions(time_limit):
+    env = FullyObsWrapper(gym.make("MiniGrid-Empty-5x5-v0"))
+    if time_limit:
+        env = gym.wrappers.TimeLimit(env, max_episode_steps=10)
+
+    with OneHotPartialObsWrapper(env) as wrapped:
+        obs, _ = wrapped.reset(seed=0)
+        for direction in (3, 2, 1, 0):
+            obs, _, _, _, _ = wrapped.step(Actions.left)
+            assert wrapped.observation_space.contains(obs)
+            assert obs["direction"] == direction
+            tile = obs["image"][1, 1]
+            assert tile[OBJECT_TO_IDX["agent"]] == 1
+            np.testing.assert_array_equal(tile[-4:], np.eye(4)[direction])
+
+
 @pytest.mark.parametrize(
     "env_spec", all_testing_env_specs, ids=[spec.id for spec in all_testing_env_specs]
 )
