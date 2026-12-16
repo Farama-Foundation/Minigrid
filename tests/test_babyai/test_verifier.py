@@ -7,10 +7,12 @@ from minigrid.core.constants import DIR_TO_VEC
 from minigrid.envs.babyai.core import verifier
 from minigrid.envs.babyai.core.verifier import (
     AfterInstr,
+    AndInstr,
     BeforeInstr,
     GoToInstr,
     ObjDesc,
     OpenInstr,
+    PickupInstr,
     SeqInstr,
 )
 
@@ -105,5 +107,25 @@ def test_action_completes_both_instrs(seq_instr):
 
     _, reward, terminated, _, _ = open_door(env, door)
     assert reward > 0 and terminated
+
+    env.close()
+
+
+@pytest.mark.parametrize("as_int", [True, False])
+def test_and_instr_done_action_without_completing(as_int, monkeypatch):
+    """
+    With done actions, taking done before completing either instruction of an
+    "and" fails the mission, whether the action is an int or an Actions member.
+    """
+    monkeypatch.setattr(verifier, "use_done_actions", True)
+    env = gym.make("BabyAI-GoToLocal-v0")
+    env.reset(seed=0)
+
+    base_env = env.unwrapped
+    instrs = AndInstr(GoToInstr(ObjDesc("ball")), PickupInstr(ObjDesc("key")))
+    instrs.reset_verifier(base_env)
+
+    done = base_env.actions.done
+    assert instrs.verify(int(done) if as_int else done) == "failure"
 
     env.close()
