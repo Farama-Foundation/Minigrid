@@ -289,9 +289,9 @@ class UnlockPickup(RoomGridLevel):
 
     ## Registered Configurations
 
-    - `BabyAI-UnlockPickup-v0`
+    - `BabyAI-UnlockPickup-v0` (deprecated)
     - `BabyAI-UnlockPickup-v1`
-    - `BabyAI-UnlockPickupDist-v0`
+    - `BabyAI-UnlockPickupDist-v0` (deprecated)
     - `BabyAI-UnlockPickupDist-v1`
 
     """
