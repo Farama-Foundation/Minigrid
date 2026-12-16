@@ -5,7 +5,7 @@
 |                   |                                                                                                                                                                       |
 |-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                                         |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function BabyAIMissionSpace._gen_mission at 0x7cfa7e8abce0>, None))` |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function BabyAIMissionSpace._gen_mission at 0x7415bbaffce0>, None))` |
 | Creation          | `gymnasium.make("BabyAI-SynthS5R2-v1")`                                                                                                                               |
 
 ## Description
@@ -72,5 +72,5 @@ The episode ends if any one of the following conditions is met:
 ## Registered Configurations
 
 - `BabyAI-Synth-v0`
-- `BabyAI-SynthS5R2-v0` preserves MiniGrid’s 2×3 layout of 5×5 rooms with 18 distractors.
-- `BabyAI-SynthS5R2-v1` matches the original BabyAI 2×2 layout of 5×5 rooms with 7 distractors.
+- `BabyAI-SynthS5R2-v0` (deprecated, preserves MiniGrid’s 2×3 layout of 5×5 rooms with 18 distractors)
+- `BabyAI-SynthS5R2-v1` (matches the original BabyAI 2×2 layout of 5×5 rooms with 7 distractors)

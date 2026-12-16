@@ -5,7 +5,7 @@
 |                   |                                                                                                                                                           |
 |-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                             |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function WFCEnv._gen_mission at 0x7cfa7e8aa840>, None))` |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function WFCEnv._gen_mission at 0x7415bbafe840>, None))` |
 | Creation          | `gymnasium.make("MiniGrid-WFC-ObstaclesHogs2-v0")`                                                                                                        |
 
 ## Description

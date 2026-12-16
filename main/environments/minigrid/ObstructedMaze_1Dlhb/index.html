@@ -192,7 +192,7 @@
           <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
         </button>
       </div>
-      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
         <div class="visually-hidden">Toggle table of contents sidebar</div>
         <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
       </label>
@@ -381,7 +381,7 @@
                 </svg>
               </button>
             </div>
-            <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <label class="toc-overlay-icon toc-content-icon" for="__toc">
               <div class="visually-hidden">Toggle table of contents sidebar</div>
               <i class="icon"><svg>
                   <use href="#svg-toc"></use>
@@ -408,7 +408,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">Discrete(7)</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Observation Space</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Dict('direction':</span> <span class="pre">Discrete(4),</span> <span class="pre">'image':</span> <span class="pre">Box(0,</span> <span class="pre">255,</span> <span class="pre">(7,</span> <span class="pre">7,</span> <span class="pre">3),</span> <span class="pre">uint8),</span> <span class="pre">'mission':</span> <span class="pre">MissionSpace(&lt;function</span> <span class="pre">ObstructedMazeEnv._gen_mission</span> <span class="pre">at</span> <span class="pre">0x7cfa80009c60&gt;,</span> <span class="pre">[['blue']]))</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Dict('direction':</span> <span class="pre">Discrete(4),</span> <span class="pre">'image':</span> <span class="pre">Box(0,</span> <span class="pre">255,</span> <span class="pre">(7,</span> <span class="pre">7,</span> <span class="pre">3),</span> <span class="pre">uint8),</span> <span class="pre">'mission':</span> <span class="pre">MissionSpace(&lt;function</span> <span class="pre">ObstructedMazeEnv._gen_mission</span> <span class="pre">at</span> <span class="pre">0x7415bd249c60&gt;,</span> <span class="pre">[['blue']]))</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Creation</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">gymnasium.make(&quot;MiniGrid-ObstructedMaze-1Dlhb-v0&quot;)</span></code></p></td>
@@ -418,6 +418,34 @@
 </div>
 <p>A blue ball is hidden in a 2x1 maze. A locked door separates
 rooms. Doors are obstructed by a ball and keys are hidden in boxes.</p>
+<section id="registered-configurations">
+<h2>Registered Configurations<a class="headerlink" href="#registered-configurations" title="Link to this heading">¶</a></h2>
+<p>“NDl” are the number of doors locked.
+“h” if the key is hidden in a box.
+“b” if the door is obstructed by a ball.
+“Q” number of quarters that will have doors and keys out of the 9 that the
+map already has.
+“Full” 3x3 maze with “h” and “b” options.
+“v1” prevents the key from being covered by the blocking ball. Only 2Dlhb, 1Q, 2Q, and Full are
+updated to v1. Other configurations won’t face this issue because there is no blocking ball (1Dl,
+1Dlh, 2Dl, 2Dlh) or the only blocking ball is added before the key (1Dlhb).</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-ObstructedMaze-1Dl-v0</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-ObstructedMaze-1Dlh-v0</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-ObstructedMaze-1Dlhb-v0</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-ObstructedMaze-2Dl-v0</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-ObstructedMaze-2Dlh-v0</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-ObstructedMaze-2Dlhb-v0</span></code> (deprecated)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-ObstructedMaze-2Dlhb-v1</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-ObstructedMaze-1Q-v0</span></code> (deprecated)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-ObstructedMaze-1Q-v1</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-ObstructedMaze-2Q-v0</span></code> (deprecated)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-ObstructedMaze-2Q-v1</span></code> (deprecated)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-ObstructedMaze-2Q-v2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-ObstructedMaze-Full-v0</span></code> (deprecated)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-ObstructedMaze-Full-v1</span></code></p></li>
+</ul>
+</section>
 </section>
 
           </article>
@@ -478,8 +506,27 @@ rooms. Doors are obstructed by a ball and keys are hidden in boxes.</p>
           
         </footer>
       </div>
-      <aside class="toc-drawer no-toc">
+      <aside class="toc-drawer">
         
+        
+        <div class="toc-sticky toc-scroll">
+          <div class="toc-title-container">
+            <span class="toc-title">
+              On this page
+            </span>
+          </div>
+          <div class="toc-tree-container">
+            <div class="toc-tree">
+              <ul>
+<li><a class="reference internal" href="#">Obstructed Maze Dlhb</a><ul>
+<li><a class="reference internal" href="#registered-configurations">Registered Configurations</a></li>
+</ul>
+</li>
+</ul>
+
+            </div>
+          </div>
+        </div>
         
         
       </aside>

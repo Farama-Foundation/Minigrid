@@ -5,7 +5,7 @@
 |                   |                                                                                                                                                                 |
 |-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                                   |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function MultiRoomEnv._gen_mission at 0x7cfa800096c0>, None))` |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function MultiRoomEnv._gen_mission at 0x7415bd2496c0>, None))` |
 | Creation          | `gymnasium.make("MiniGrid-MultiRoom-N6-v0")`                                                                                                                    |
 
 ## Description
@@ -54,7 +54,7 @@ The episode ends if any one of the following conditions is met:
 ## Registered Configurations
 
 - `MiniGrid-MultiRoom-N2-S4-v0` (two small rooms)
-- `MiniGrid-MultiRoom-N4-S5-v0` (legacy, misconfigured for 6 rooms)
+- `MiniGrid-MultiRoom-N4-S5-v0` (deprecated, misconfigured for six rooms instead of four)
 - `MiniGrid-MultiRoom-N4-S5-v1` (fixed, four rooms)
 - `MiniGrid-MultiRoom-N6-v0` (six rooms)
 

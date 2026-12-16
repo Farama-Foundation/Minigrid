@@ -5,7 +5,7 @@
 |                   |                                                                                                                                                              |
 |-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                                |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function UnlockEnv._gen_mission at 0x7cfa8000b380>, None))` |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function UnlockEnv._gen_mission at 0x7415bd24b380>, None))` |
 | Creation          | `gymnasium.make("MiniGrid-Unlock-v0")`                                                                                                                       |
 
 ## Description
