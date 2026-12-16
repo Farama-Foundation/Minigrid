@@ -11,8 +11,11 @@ import pytest
 from gymnasium.envs.registration import EnvSpec
 from gymnasium.utils.env_checker import check_env, data_equivalence
 
+from minigrid.core.actions import Actions
+from minigrid.core.constants import OBJECT_TO_IDX
 from minigrid.core.grid import Grid
 from minigrid.core.mission import MissionSpace
+from minigrid.core.world_object import Ball, Door, Goal, Key, Wall
 from tests.utils import all_testing_env_specs, assert_equals
 
 CHECK_ENV_IGNORE_WARNINGS = [
@@ -127,6 +130,58 @@ def test_render_modes(spec):
 def test_spec_json_serialization(spec):
     serialized = spec.to_json()
     assert json.loads(serialized)["id"] == spec.id
+
+
+def test_observation_rotations_and_padding():
+    """Project world coordinates into each view, including off-grid padding."""
+    with gym.make("MiniGrid-Empty-5x5-v0", agent_view_size=7) as env:
+        env.reset(seed=0)
+        base = env.unwrapped
+        base.grid.set(2, 3, Ball("blue"))
+        base.carrying = Key("yellow")
+        for _ in range(4):
+            obs, *_ = env.step(Actions.right)
+            assert env.observation_space.contains(obs)
+            expected = np.full((7, 7, 3), Wall().encode(), dtype=np.uint8)
+            for x in range(base.width):
+                for y in range(base.height):
+                    pos = base.relative_coords(x, y)
+                    if pos is not None:
+                        cell = base.grid.get(x, y)
+                        expected[pos] = (
+                            cell.encode() if cell else (OBJECT_TO_IDX["empty"], 0, 0)
+                        )
+            expected[3, 6] = base.carrying.encode()
+            np.testing.assert_array_equal(obs["image"], expected)
+
+
+def test_observation_visibility_through_door():
+    """An in-place door toggle must immediately reveal or hide the goal."""
+    with gym.make("MiniGrid-DoorKey-8x8-v0", agent_view_size=5) as env:
+        env.reset(seed=0)
+        base = env.unwrapped
+        base.agent_pos = (4, 5)
+        base.agent_dir = 3
+        base.carrying = Key("yellow")
+        base.grid = Grid(8, 8)
+        base.grid.horz_wall(0, 4)
+        door = Door("yellow", is_locked=True)
+        goal = Goal()
+        base.grid.set(4, 4, door)
+        base.grid.set(4, 3, goal)
+
+        for action, visible in [
+            (Actions.done, False),
+            (Actions.toggle, True),
+            (Actions.toggle, False),
+        ]:
+            obs, *_ = env.step(action)
+            assert env.observation_space.contains(obs)
+            np.testing.assert_array_equal(obs["image"][2, 3], door.encode())
+            np.testing.assert_array_equal(
+                obs["image"][2, 2], goal.encode() if visible else (0, 0, 0)
+            )
+            assert base.grid.get(4, 3) is goal
 
 
 @pytest.mark.parametrize("env_id", ["MiniGrid-DoorKey-6x6-v0"])
