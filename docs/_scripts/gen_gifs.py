@@ -4,11 +4,11 @@ import os
 import re
 
 import gymnasium
+from gen_memory_gif import generate_memory_gif
 from PIL import Image
 from tqdm import tqdm
 
 import minigrid
-from gen_memory_gif import generate_memory_gif
 
 gymnasium.register_envs(minigrid)
 
