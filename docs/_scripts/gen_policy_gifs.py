@@ -1,4 +1,8 @@
-"""Train tabular Q-learning policies and record successful documentation previews."""
+"""Record successful DoorKey, Memory, and GoToDoor episodes for the documentation.
+
+Train a tabular Q-learning policy from scratch for each selected task, then
+record it on fixed seeds. Save the GIF only if every recorded episode succeeds.
+"""
 
 from __future__ import annotations
 
@@ -197,7 +201,11 @@ GENERATORS = {
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "environment", nargs="?", choices=[*GENERATORS, "all"], default="all"
+        "environment",
+        nargs="?",
+        choices=[*GENERATORS, "all"],
+        default="all",
+        help="Choose one environment or omit this argument to regenerate all three GIFs.",
     )
     args = parser.parse_args()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

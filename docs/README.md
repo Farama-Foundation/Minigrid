@@ -21,17 +21,6 @@ python docs/_scripts/gen_env_docs.py
 python docs/_scripts/gen_envs_display.py
 ```
 
-To regenerate all three learned-policy GIFs, run the following command from the
-repository root. Each preview trains a tabular Q-learning policy from scratch.
-
-```sh
-python docs/_scripts/gen_policy_gifs.py
-```
-
-To regenerate just one preview, append `DoorKeyEnv`, `GoToDoorEnv`, or `MemoryEnv`.
-The batch script `gen_gifs.py` also regenerates Memory and GoToDoor, but skips
-the longer DoorKey training run.
-
 To build the documentation once:
 
 ```
@@ -44,6 +33,42 @@ To rebuild the documentation automatically every time a change is made:
 ```
 cd docs
 sphinx-autobuild -b dirhtml . _build
+```
+
+## Regenerate environment GIFs
+
+The documentation uses the GIFs checked into `docs/_static/videos/`. Run these
+commands from the repository root only when you want to replace the previews.
+
+### Batch previews with `gen_gifs.py`
+
+[`gen_gifs.py`](_scripts/gen_gifs.py) reads the Gymnasium registry and records
+one example per environment class, with a separate GIF for each WFC preset.
+Most previews show an agent taking seeded random actions. For Memory and
+GoToDoor, the script calls `gen_policy_gifs.py` to show the agent solving the
+task. It leaves the DoorKey GIF untouched because training takes longer.
+
+To refresh the full set, run the batch first and then generate just DoorKey.
+This avoids training Memory and GoToDoor twice.
+
+```sh
+python -m pip install -e '.[wfc]' pillow tqdm
+python docs/_scripts/gen_gifs.py
+python docs/_scripts/gen_policy_gifs.py DoorKeyEnv
+```
+
+### Successful episodes with `gen_policy_gifs.py`
+
+[`gen_policy_gifs.py`](_scripts/gen_policy_gifs.py) trains a separate tabular
+Q-learning policy from scratch for each selected task. It records episodes
+with fixed seeds, choosing the highest-valued action at each step. It replaces
+a task's GIF only if the agent succeeds in every recorded episode.
+
+Run the script without arguments for all three tasks, or pass one of
+`DoorKeyEnv`, `MemoryEnv`, or `GoToDoorEnv` to update a single preview.
+
+```sh
+python docs/_scripts/gen_policy_gifs.py
 ```
 
 ## Agent and LLM support

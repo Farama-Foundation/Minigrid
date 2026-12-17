@@ -1,3 +1,11 @@
+"""Generate documentation GIFs in batches from the Gymnasium registry.
+
+Record one example per environment class or WFC preset using seeded random
+actions. Memory and GoToDoor use trained policies from gen_policy_gifs.py.
+Skip the longer DoorKey training run to preserve its existing GIF. To refresh
+it separately, run ``python docs/_scripts/gen_policy_gifs.py DoorKeyEnv``.
+"""
+
 from __future__ import annotations
 
 import os
@@ -21,10 +29,7 @@ LENGTH = 300
 output_dir = os.path.join(os.path.dirname(__file__), "..", "_static", "videos")
 os.makedirs(output_dir, exist_ok=True)
 
-# Some environments have multiple versions
-# For example, KeyCorridorEnv -> KeyCorridorS3R1, KeyCorridorS3R2, KeyCorridorS3R3, etc
-# We only want one as an example. Skip the longer DoorKey training run here.
-# Regenerate it separately with gen_policy_gifs.py DoorKeyEnv.
+# Use the first registered variant of each class and leave DoorKey untouched.
 envs_completed = ["DoorKeyEnv"]
 
 # iterate through all envspecs
