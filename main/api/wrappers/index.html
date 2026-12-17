@@ -795,8 +795,8 @@ are visited on the grid.</p>
 <dt class="sig sig-object py" id="minigrid.wrappers.StochasticActionWrapper">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">minigrid.wrappers.</span></span><span class="sig-name descname"><span class="pre">StochasticActionWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">env</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prob</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_action</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/minigrid/wrappers/#StochasticActionWrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#minigrid.wrappers.StochasticActionWrapper" title="Link to this definition">¶</a></dt>
 <dd><p>Add stochasticity to the actions</p>
-<p>If a random action is provided, it is returned with probability <cite>1 - prob</cite>.
-Else, a random action is sampled from the action space.</p>
+<p>With probability <cite>1 - prob</cite>, replace the action with <cite>random_action</cite> if
+provided, or sample a replacement from the full Discrete action space.</p>
 </dd></dl>
 
 </section>

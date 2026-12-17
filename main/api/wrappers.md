@@ -383,8 +383,8 @@ This wrapper was previously called `StateBonus`.
 
 Add stochasticity to the actions
 
-If a random action is provided, it is returned with probability 1 - prob.
-Else, a random action is sampled from the action space.
+With probability 1 - prob, replace the action with random_action if
+provided, or sample a replacement from the full Discrete action space.
 
 # Symbolic Obs
 
