@@ -21,6 +21,17 @@ python docs/_scripts/gen_env_docs.py
 python docs/_scripts/gen_envs_display.py
 ```
 
+To regenerate all three learned-policy GIFs, run the following command from the
+repository root. Each preview trains a tabular Q-learning policy from scratch.
+
+```sh
+python docs/_scripts/gen_policy_gifs.py
+```
+
+To regenerate just one preview, append `DoorKeyEnv`, `GoToDoorEnv`, or `MemoryEnv`.
+The batch script `gen_gifs.py` also regenerates Memory and GoToDoor, but skips
+the longer DoorKey training run.
+
 To build the documentation once:
 
 ```

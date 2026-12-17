@@ -4,7 +4,7 @@ import os
 import re
 
 import gymnasium
-from gen_memory_gif import generate_memory_gif
+from gen_policy_gifs import generate_gotodoor_gif, generate_memory_gif
 from PIL import Image
 from tqdm import tqdm
 
@@ -23,8 +23,8 @@ os.makedirs(output_dir, exist_ok=True)
 
 # Some environments have multiple versions
 # For example, KeyCorridorEnv -> KeyCorridorS3R1, KeyCorridorS3R2, KeyCorridorS3R3, etc
-# We only want one as an example. DoorKey's learned-policy animation is generated
-# separately by gen_doorkey_gif.py; keep it when regenerating the random policies.
+# We only want one as an example. Skip the longer DoorKey training run here.
+# Regenerate it separately with gen_policy_gifs.py DoorKeyEnv.
 envs_completed = ["DoorKeyEnv"]
 
 # iterate through all envspecs
@@ -54,8 +54,6 @@ for env_spec in tqdm(gymnasium.registry.values()):
         # try catch in case missing some installs
         try:
             if env_name == "GoToDoorEnv":
-                from gen_gotodoor_gif import generate_gotodoor_gif
-
                 generate_gotodoor_gif(path)
                 continue
 
