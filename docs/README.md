@@ -37,27 +37,23 @@ sphinx-autobuild -b dirhtml . _build
 
 ## Regenerate environment GIFs
 
-The documentation uses the GIFs checked into `docs/_static/videos/`. Run these
-commands from the repository root only when you want to replace the previews.
+The documentation uses the GIFs checked into `docs/_static/videos/`. Run either
+script from the repository root to update its previews, or run both in any
+order. Both scripts preserve the separately recorded Maze solution.
 
-### Batch previews with `gen_gifs.py`
+### Random policies
 
-[`gen_gifs.py`](_scripts/gen_gifs.py) reads the Gymnasium registry and records
-one example per environment class, with a separate GIF for each WFC preset.
-Most previews show an agent taking seeded random actions. For Memory and
-GoToDoor, the script calls `gen_policy_gifs.py` to show the agent solving the
-task. It leaves the DoorKey GIF untouched because training takes longer.
-
-To refresh the full set, run the batch first and then generate just DoorKey.
-This avoids training Memory and GoToDoor twice.
+[`gen_random_policy_gifs.py`](_scripts/gen_random_policy_gifs.py) records an
+agent taking seeded random actions. It uses the first registered variant of
+each environment class and records a separate GIF for each registered WFC
+preset. It skips the trained previews for DoorKey, Memory, and GoToDoor.
 
 ```sh
 python -m pip install -e '.[wfc]' pillow tqdm
-python docs/_scripts/gen_gifs.py
-python docs/_scripts/gen_policy_gifs.py DoorKeyEnv
+python docs/_scripts/gen_random_policy_gifs.py
 ```
 
-### Successful episodes with `gen_policy_gifs.py`
+### Trained policies
 
 [`gen_policy_gifs.py`](_scripts/gen_policy_gifs.py) trains a separate tabular
 Q-learning policy from scratch for each selected task. It records episodes

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import gymnasium as gym
 import numpy as np
 import pygame
@@ -9,6 +11,26 @@ from pytest_mock import MockerFixture
 from minigrid.benchmark import benchmark
 from minigrid.manual_control import ManualControl
 from minigrid.minigrid_env import MiniGridEnv
+
+
+def test_random_policy_previews(monkeypatch):
+    """Keep trained previews and the Maze solution out of the random batch."""
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "docs" / "_scripts"))
+    from gen_random_policy_gifs import random_policy_envs
+
+    specs = [
+        gym.spec("MiniGrid-DoorKey-5x5-v0"),
+        gym.spec("MiniGrid-MemoryS7-v0"),
+        gym.spec("MiniGrid-GoToDoor-5x5-v0"),
+        gym.spec("MiniGrid-MazeS9-v0"),
+        gym.spec("MiniGrid-Empty-5x5-v0"),
+        gym.spec("MiniGrid-Empty-8x8-v0"),
+        gym.spec("BabyAI-GoToDoor-v0"),
+    ]
+    assert list(random_policy_envs(specs)) == [
+        (gym.spec("MiniGrid-Empty-5x5-v0"), "minigrid", "EmptyEnv"),
+        (gym.spec("BabyAI-GoToDoor-v0"), "babyai", "GoToDoor"),
+    ]
 
 
 def test_benchmark():
