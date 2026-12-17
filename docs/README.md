@@ -38,8 +38,7 @@ sphinx-autobuild -b dirhtml . _build
 ## Regenerate environment GIFs
 
 The documentation uses the GIFs checked into `docs/_static/videos/`. Run either
-script from the repository root to update its previews, or run both in any
-order. Both scripts preserve the separately recorded Maze solution.
+script from the repository root to update its previews, or run both in any order.
 
 ### Random policies
 
