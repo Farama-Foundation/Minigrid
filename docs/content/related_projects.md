@@ -7,7 +7,11 @@ firstpage:
 # Related Projects
 
 These projects extend Minigrid, reimplement its environments, or provide tools and datasets for training agents.
-Each project has its own maintainers. Check its documentation for supported tasks and compatibility with your version of Minigrid.
+Each project has its own maintainers.
+
+```{warning}
+Before using any of these projects, always verify that it is compatible with your version of Minigrid and the environments and wrappers you use.
+```
 
 To suggest another project or update an entry, [open a pull request](https://github.com/Farama-Foundation/Minigrid/pulls).
 
