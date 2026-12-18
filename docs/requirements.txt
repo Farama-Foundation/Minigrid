@@ -5,3 +5,5 @@ celshast
 moviepy
 pygame
 sphinx_github_changelog
+sphinx-sitemap>=2.6
+sphinx-markdown-builder>=0.6

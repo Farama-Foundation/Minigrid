@@ -57,9 +57,10 @@ To cite this project please use:
 :caption: Introduction
 
 content/basic_usage
-content/publications
 content/create_env_tutorial
 content/training
+content/related_projects
+content/publications
 ```
 
 ```{toctree}

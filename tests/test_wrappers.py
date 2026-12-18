@@ -9,6 +9,7 @@ import pytest
 
 from minigrid.core.actions import Actions
 from minigrid.core.constants import OBJECT_TO_IDX
+from minigrid.core.grid import Grid
 from minigrid.core.world_object import Goal
 from minigrid.envs import EmptyEnv
 from minigrid.wrappers import (
@@ -430,6 +431,65 @@ def test_agent_sees_method(wrapper):
         assert np.array_equal(obs1[key], obs2[key])
 
 
+@pytest.mark.parametrize("wrapper", [None, FullyObsWrapper, ViewSizeWrapper])
+@pytest.mark.parametrize("override", ["subclass", "instance"])
+def test_observations_respect_custom_grid_get(wrapper, override):
+    """A wrapper can hide the goal without changing the stored grid cells."""
+
+    class HiddenGoalGrid(Grid):
+        def get(self, i, j):
+            cell = super().get(i, j)
+            return None if isinstance(cell, Goal) else cell
+
+    class HideGoalWrapper(gym.Wrapper):
+        def reset(self, **kwargs):
+            _, info = self.env.reset(**kwargs)
+            base = self.unwrapped
+            grid = HiddenGoalGrid(base.width, base.height)
+            grid.grid = base.grid.grid
+            if override == "subclass":
+                base.grid = grid
+            else:
+                base.grid.get = grid.get
+            return base.gen_obs(), info
+
+    env = HideGoalWrapper(gym.make("MiniGrid-Empty-5x5-v0"))
+    if wrapper is ViewSizeWrapper:
+        env = wrapper(env, agent_view_size=5)
+    elif wrapper is not None:
+        env = wrapper(env)
+    with env:
+        obs, _ = env.reset(seed=0)
+        assert isinstance(Grid.get(env.unwrapped.grid, 3, 3), Goal)
+        assert env.observation_space.contains(obs)
+        assert OBJECT_TO_IDX["goal"] not in obs["image"][:, :, 0]
+        obs, *_ = env.step(Actions.right)
+        assert OBJECT_TO_IDX["goal"] not in obs["image"][:, :, 0]
+
+
+def test_half_turn_respects_custom_view_get(monkeypatch):
+    """A slice can supply its own accessor even when the world grid is standard."""
+    with gym.make("MiniGrid-Empty-5x5-v0") as env:
+        env.reset(seed=0)
+        grid = env.unwrapped.grid
+        original_slice = grid.slice
+
+        def slice_without_goals(*args):
+            view = original_slice(*args)
+            get = view.get
+
+            def hide_goal(x, y):
+                cell = get(x, y)
+                return None if isinstance(cell, Goal) else cell
+
+            view.get = hide_goal
+            return view
+
+        monkeypatch.setattr(grid, "slice", slice_without_goals)
+        obs, *_ = env.step(Actions.right)
+        assert OBJECT_TO_IDX["goal"] not in obs["image"][:, :, 0]
+
+
 @pytest.mark.parametrize("view_size", [5, 7, 9])
 def test_viewsize_wrapper(view_size):
     env = gym.make("MiniGrid-Empty-5x5-v0")
@@ -704,6 +764,22 @@ def test_stochastic_action_wrapper_can_sample_every_action(env_id):
     env.close()
 
     assert sampled == set(range(env.action_space.n))
+
+
+def test_stochastic_action_wrapper_respects_discrete_start():
+    class ShiftAction(gym.ActionWrapper):
+        def __init__(self, env):
+            super().__init__(env)
+            self.action_space = gym.spaces.Discrete(env.action_space.n, start=10)
+
+        def action(self, action):
+            return action - self.action_space.start
+
+    shifted = ShiftAction(gym.make("MiniGrid-Empty-16x16-v0"))
+    with StochasticActionWrapper(shifted, prob=0.0) as env:
+        env.reset(seed=1)
+        for _ in range(10):
+            env.step(10 + Actions.left)
 
 
 @pytest.mark.parametrize(
