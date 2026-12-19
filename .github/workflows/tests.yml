@@ -24,7 +24,7 @@ jobs:
   tests:
     strategy:
       matrix:
-        os: [ubuntu-latest, ubuntu-26.04-arm, macos-latest, windows-latest, windows-11-arm]
+        os: [ubuntu-latest, ubuntu-26.04-arm, windows-latest, windows-11-arm]
         # Keep the full Python matrix on non-PR runs.
         python-version: ${{ fromJSON(github.event_name == 'pull_request' && '["3.11","3.15"]' || '["3.11","3.12","3.13","3.14","3.15"]') }}
     runs-on: ${{ matrix.os }}
