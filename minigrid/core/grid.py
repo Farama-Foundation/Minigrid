@@ -39,13 +39,12 @@ class Grid:
             for e in self.grid:
                 if e is key:
                     return True
-        elif isinstance(key, tuple):
+        elif isinstance(key, tuple) and len(key) == 2:
+            color, obj_type = key
             for e in self.grid:
                 if e is None:
                     continue
-                if (e.color, e.type) == key:
-                    return True
-                if key[0] is None and key[1] == e.type:
+                if e.type == obj_type and (color is None or e.color == color):
                     return True
         return False
 
