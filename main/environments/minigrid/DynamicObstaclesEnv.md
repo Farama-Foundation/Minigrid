@@ -5,7 +5,7 @@
 |                   |                                                                                                                                                                        |
 |-------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(3)`                                                                                                                                                          |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function DynamicObstaclesEnv._gen_mission at 0x7f548b02ba60>, None))` |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function DynamicObstaclesEnv._gen_mission at 0x7f9da7bb3a60>, None))` |
 | Creation          | `gymnasium.make("MiniGrid-Dynamic-Obstacles-16x16-v0")`                                                                                                                |
 
 ## Description
