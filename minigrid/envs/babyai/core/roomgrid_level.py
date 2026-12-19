@@ -4,6 +4,8 @@ Copied and adapted from https://github.com/mila-iqia/babyai
 
 from __future__ import annotations
 
+import logging
+
 from minigrid.core.roomgrid import RoomGrid
 from minigrid.envs.babyai.core.verifier import (
     ActionInstr,
@@ -14,6 +16,8 @@ from minigrid.envs.babyai.core.verifier import (
     SeqInstr,
 )
 from minigrid.minigrid_env import MissionSpace
+
+logger = logging.getLogger(__name__)
 
 
 class RejectSampling(Exception):
@@ -117,8 +121,7 @@ class RoomGridLevel(RoomGrid):
             instr.update_objs_poss()
 
     def _gen_grid(self, width, height):
-        # We catch RecursionError to deal with rare cases where
-        # rejection sampling gets stuck in an infinite loop
+        # Retry when placement exhausts its attempts or a mission is invalid.
         while True:
             try:
                 super()._gen_grid(width, height)
@@ -129,12 +132,10 @@ class RoomGridLevel(RoomGrid):
                 # Validate the instructions
                 self.validate_instrs(self.instrs)
 
-            except RecursionError as error:
-                print("Timeout during mission generation:", error)
-                continue
-
-            except RejectSampling as error:
-                print("Sampling rejected:", error)
+            except (RecursionError, RejectSampling) as error:
+                logger.debug(
+                    "Retrying %s mission generation: %s", type(self).__name__, error
+                )
                 continue
 
             break
