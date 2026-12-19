@@ -145,7 +145,6 @@ class GoToObjectEnv(MiniGridEnv):
         obs, reward, terminated, truncated, info = super().step(action)
 
         ax, ay = self.agent_pos
-        tx, ty = self.target_pos
 
         # Toggle/pickup action terminates the episode
         if action == self.actions.toggle:
@@ -153,8 +152,17 @@ class GoToObjectEnv(MiniGridEnv):
 
         # Reward performing the done action next to the target object
         if action == self.actions.done:
-            if (ax == tx and abs(ay - ty) == 1) or (ay == ty and abs(ax - tx) == 1):
-                reward = self._reward()
+            # Look at where the target is now, not where it was placed: the
+            # agent can pick it up and drop it elsewhere
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                cell = self.grid.get(ax + dx, ay + dy)
+                if (
+                    cell is not None
+                    and cell.type == self.targetType
+                    and cell.color == self.target_color
+                ):
+                    reward = self._reward()
+                    break
             terminated = True
 
         return obs, reward, terminated, truncated, info
