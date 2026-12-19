@@ -4,6 +4,8 @@ Copied and adapted from https://github.com/mila-iqia/babyai
 
 from __future__ import annotations
 
+from typing import Any
+
 from minigrid.core.roomgrid import RoomGrid
 from minigrid.envs.babyai.core.verifier import (
     ActionInstr,
@@ -39,8 +41,9 @@ class BabyAIMissionSpace(MissionSpace):
     def _gen_mission():
         return "go"
 
-    def contains(self, x: str):
-        return True
+    def contains(self, x: Any) -> bool:
+        """Return boolean specifying if x is a valid member of this space."""
+        return isinstance(x, str)
 
 
 class RoomGridLevel(RoomGrid):
