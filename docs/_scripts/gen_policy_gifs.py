@@ -1,4 +1,4 @@
-"""Record successful DoorKey, Memory, and GoToDoor episodes for the documentation.
+"""Record successful DoorKey, Memory, GoToDoor, and Fetch episodes for the documentation.
 
 Train a tabular Q-learning policy from scratch for each selected task, then
 record it on fixed seeds. Save the GIF only if every recorded episode succeeds.
@@ -161,21 +161,23 @@ def generate_memory_gif(path):
         policy.record(env, path, seeds=(120000, 120005), durations=(700, 200, 1000))
 
 
-def gotodoor_state(obs, _):
+def target_state(obs, _):
     image = obs["image"]
-    color = COLOR_TO_IDX[obs["mission"].split()[-2]]
-    doors = np.argwhere(
-        (image[:, :, 0] == OBJECT_TO_IDX["door"]) & (image[:, :, 1] == color)
+    # GoToDoor and Fetch missions both end with the target's color and type.
+    color, kind = obs["mission"].split()[-2:]
+    matches = np.argwhere(
+        (image[:, :, 0] == OBJECT_TO_IDX[kind])
+        & (image[:, :, 1] == COLOR_TO_IDX[color])
     )
-    target = tuple(doors[0]) if len(doors) else None
+    target = tuple(matches[0]) if len(matches) else None
     # The agent looks up from the bottom center of its partial view.
     front_is_empty = image[image.shape[0] // 2, -2, 0] == OBJECT_TO_IDX["empty"]
     return target, front_is_empty
 
 
-def generate_gotodoor_gif(path):
-    with gym.make("MiniGrid-GoToDoor-5x5-v0", render_mode="rgb_array") as env:
-        policy = TabularPolicy((*MOVES, Actions.done), gotodoor_state)
+def record_target_missions(path, env_id, final_action, seeds):
+    with gym.make(env_id, render_mode="rgb_array") as env:
+        policy = TabularPolicy((*MOVES, final_action), target_state)
         policy.train(
             env,
             episode_seeds=range(2500),
@@ -185,16 +187,28 @@ def generate_gotodoor_gif(path):
             discount=0.95,
             random_ties=False,
         )
-        # Same room and starting pose, different requested doors.
-        policy.record(
-            env, path, seeds=(10238, 10593), durations=(800, 400, 1200), caption=True
-        )
+        policy.record(env, path, seeds=seeds, durations=(800, 400, 1200), caption=True)
+
+
+def generate_gotodoor_gif(path):
+    # Same room and starting pose, different requested doors.
+    record_target_missions(
+        path, "MiniGrid-GoToDoor-5x5-v0", Actions.done, (10238, 10593)
+    )
+
+
+def generate_fetch_gif(path):
+    # Same room and starting pose, first request the green ball, then the green key.
+    record_target_missions(
+        path, "MiniGrid-Fetch-5x5-N2-v0", Actions.pickup, (12560, 14939)
+    )
 
 
 GENERATORS = {
     "DoorKeyEnv": generate_doorkey_gif,
     "MemoryEnv": generate_memory_gif,
     "GoToDoorEnv": generate_gotodoor_gif,
+    "FetchEnv": generate_fetch_gif,
 }
 
 
@@ -205,7 +219,7 @@ if __name__ == "__main__":
         nargs="?",
         choices=[*GENERATORS, "all"],
         default="all",
-        help="Choose one environment or omit this argument to regenerate all three GIFs.",
+        help="Choose one environment or omit this argument to regenerate all GIFs.",
     )
     args = parser.parse_args()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
