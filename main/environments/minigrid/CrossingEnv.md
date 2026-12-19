@@ -5,7 +5,7 @@
 |                   |                                                                                                                                                                     |
 |-------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                                       |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function CrossingEnv._gen_mission_wall at 0x7fa741ff3380>, None))` |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function CrossingEnv._gen_mission_wall at 0x7f4e17c87380>, None))` |
 | Creation          | `gymnasium.make("MiniGrid-SimpleCrossingS11N5-v0")`                                                                                                                 |
 
 ## Description
