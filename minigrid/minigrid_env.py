@@ -14,7 +14,7 @@ from gymnasium.core import ActType, ObsType
 
 from minigrid.core.actions import Actions
 from minigrid.core.constants import COLOR_NAMES, DIR_TO_VEC, TILE_PIXELS
-from minigrid.core.grid import Grid
+from minigrid.core.grid import Grid, can_access_cells_directly
 from minigrid.core.mission import MissionSpace
 from minigrid.core.world_object import Point, WorldObj
 
@@ -162,7 +162,10 @@ class MiniGridEnv(gym.Env):
         """
         sample_hash = hashlib.sha256()
 
-        to_encode = [self.grid.encode().tolist(), self.agent_pos, self.agent_dir]
+        # `agent_pos` can be a tuple of ints, a tuple of numpy ints or a numpy
+        # array, and each prints differently, so convert it to plain ints
+        agent_pos = tuple(int(x) for x in self.agent_pos)
+        to_encode = [self.grid.encode().tolist(), agent_pos, self.agent_dir]
         for item in to_encode:
             sample_hash.update(str(item).encode("utf8"))
 
@@ -608,7 +611,14 @@ class MiniGridEnv(gym.Env):
 
         grid = self.grid.slice(topX, topY, agent_view_size, agent_view_size)
 
-        for i in range(self.agent_dir + 1):
+        # Preserve every rotation when a custom view intercepts reads or writes.
+        turns = self.agent_dir + 1
+        if can_access_cells_directly(grid):
+            turns %= 4
+            if turns >= 2:
+                grid.grid.reverse()
+                turns -= 2
+        for _ in range(turns):
             grid = grid.rotate_left()
 
         # Process occluders and visibility

@@ -44,7 +44,7 @@ class Room:
     def rand_pos(self, env: MiniGridEnv) -> tuple[int, int]:
         topX, topY = self.top
         sizeX, sizeY = self.size
-        return env._randPos(topX + 1, topX + sizeX - 1, topY + 1, topY + sizeY - 1)
+        return env._rand_pos(topX + 1, topX + sizeX - 1, topY + 1, topY + sizeY - 1)
 
     def pos_inside(self, x: int, y: int) -> bool:
         """
@@ -324,8 +324,15 @@ class RoomGrid(MiniGridEnv):
 
         room = self.room_grid[j][i]
 
-        # Find a position that is not right in front of an object
+        # Find a position that is not right in front of an object. Give up if
+        # every free cell of the room faces an object, so that level generation
+        # can start over (it catches RecursionError) instead of looping forever
+        num_tries = 0
         while True:
+            if num_tries > 1000:
+                raise RecursionError("rejection sampling failed in place_agent")
+            num_tries += 1
+
             super().place_agent(room.top, room.size, rand_dir, max_tries=1000)
             front_cell = self.grid.get(*self.front_pos)
             if front_cell is None or front_cell.type == "wall":

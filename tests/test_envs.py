@@ -11,8 +11,11 @@ import pytest
 from gymnasium.envs.registration import EnvSpec
 from gymnasium.utils.env_checker import check_env, data_equivalence
 
+from minigrid.core.actions import Actions
+from minigrid.core.constants import OBJECT_TO_IDX
 from minigrid.core.grid import Grid
 from minigrid.core.mission import MissionSpace
+from minigrid.core.world_object import Ball, Door, Goal, Key, Wall
 from tests.utils import all_testing_env_specs, assert_equals
 
 CHECK_ENV_IGNORE_WARNINGS = [
@@ -127,6 +130,58 @@ def test_render_modes(spec):
 def test_spec_json_serialization(spec):
     serialized = spec.to_json()
     assert json.loads(serialized)["id"] == spec.id
+
+
+def test_observation_rotations_and_padding():
+    """Project world coordinates into each view, including off-grid padding."""
+    with gym.make("MiniGrid-Empty-5x5-v0", agent_view_size=7) as env:
+        env.reset(seed=0)
+        base = env.unwrapped
+        base.grid.set(2, 3, Ball("blue"))
+        base.carrying = Key("yellow")
+        for _ in range(4):
+            obs, *_ = env.step(Actions.right)
+            assert env.observation_space.contains(obs)
+            expected = np.full((7, 7, 3), Wall().encode(), dtype=np.uint8)
+            for x in range(base.width):
+                for y in range(base.height):
+                    pos = base.relative_coords(x, y)
+                    if pos is not None:
+                        cell = base.grid.get(x, y)
+                        expected[pos] = (
+                            cell.encode() if cell else (OBJECT_TO_IDX["empty"], 0, 0)
+                        )
+            expected[3, 6] = base.carrying.encode()
+            np.testing.assert_array_equal(obs["image"], expected)
+
+
+def test_observation_visibility_through_door():
+    """An in-place door toggle must immediately reveal or hide the goal."""
+    with gym.make("MiniGrid-DoorKey-8x8-v0", agent_view_size=5) as env:
+        env.reset(seed=0)
+        base = env.unwrapped
+        base.agent_pos = (4, 5)
+        base.agent_dir = 3
+        base.carrying = Key("yellow")
+        base.grid = Grid(8, 8)
+        base.grid.horz_wall(0, 4)
+        door = Door("yellow", is_locked=True)
+        goal = Goal()
+        base.grid.set(4, 4, door)
+        base.grid.set(4, 3, goal)
+
+        for action, visible in [
+            (Actions.done, False),
+            (Actions.toggle, True),
+            (Actions.toggle, False),
+        ]:
+            obs, *_ = env.step(action)
+            assert env.observation_space.contains(obs)
+            np.testing.assert_array_equal(obs["image"][2, 3], door.encode())
+            np.testing.assert_array_equal(
+                obs["image"][2, 2], goal.encode() if visible else (0, 0, 0)
+            )
+            assert base.grid.get(4, 3) is goal
 
 
 @pytest.mark.parametrize("env_id", ["MiniGrid-DoorKey-6x6-v0"])
@@ -291,6 +346,71 @@ def test_mission_space_multiple_overlapping_placeholders():
     assert not mission_space.contains("Get the darkgreen football football.")
 
 
+@pytest.mark.parametrize("with_placeholders", [False, True])
+@pytest.mark.parametrize(
+    "value",
+    [
+        None,
+        1,
+        0.5,
+        b"Get the red ball.",
+        ["red"],
+        {"red": 1},
+        np.array(["red", "blue"]),
+    ],
+)
+def test_mission_space_non_string_membership(with_placeholders, value):
+    mission_space = (
+        MissionSpace(lambda color: f"Get the {color} ball.", [["red", "blue"]])
+        if with_placeholders
+        else MissionSpace(lambda: "Get the red ball.")
+    )
+    assert not mission_space.contains(value)
+    assert value not in mission_space
+    assert mission_space.contains(mission_space.sample())
+    assert mission_space.contains(np.str_("Get the red ball."))
+
+
+@pytest.mark.parametrize(
+    "env_id", ["MiniGrid-Empty-5x5-v0", "MiniGrid-Fetch-5x5-N2-v0"]
+)
+def test_mission_membership_in_environment_observations(env_id):
+    with gym.make(env_id) as env:
+        observation, _ = env.reset(seed=0)
+        for _ in range(5):
+            assert env.observation_space.contains(observation)
+            for value in (None, 1, b"not a mission", np.array(["red", "blue"])):
+                assert not env.observation_space.contains(
+                    {**observation, "mission": value}
+                )
+            observation, _, terminated, truncated, _ = env.step(0)
+            assert not terminated and not truncated
+
+
+@pytest.mark.parametrize("n", ["1", "11"])
+def test_mission_space_placeholders_overlapping_by_one_character(n):
+    # Placeholder end ids are inclusive, so "1" at the last character of "11" overlaps it
+    # by exactly one character and must still be dropped in favour of the longer match.
+    mission_space = MissionSpace(
+        mission_func=lambda n: f"go {n} steps",
+        ordered_placeholders=[["1", "11"]],
+    )
+
+    assert mission_space.contains(f"go {n} steps")
+    assert not mission_space.contains("go 111 steps")
+
+
+def test_mission_space_placeholder_sharing_last_character():
+    # "d" shares only the final character of "red" and has to be discarded as nested in it.
+    mission_space = MissionSpace(
+        mission_func=lambda color, obj_type: f"Get the {color} {obj_type}.",
+        ordered_placeholders=[["d", "red"], ["ball", "key"]],
+    )
+
+    assert mission_space.contains("Get the red ball.")
+    assert mission_space.contains("Get the d key.")
+
+
 def test_mission_space():
     # Test placeholders
     mission_space = MissionSpace(
@@ -337,6 +457,31 @@ def test_mission_space():
     assert mission_space.contains("go fetch the red ball and the green key.")
 
 
+@pytest.mark.parametrize("container", [False, True])
+@pytest.mark.parametrize("reverse", [False, True])
+def test_mission_space_different_placeholder_modes_compare_unequal(container, reverse):
+    left = MissionSpace(lambda color: f"get {color}", [["red", "green"]])
+    right = MissionSpace(lambda: "get red")
+    if container:
+        left = gym.spaces.Dict({"mission": left})
+        right = gym.spaces.Dict({"mission": right})
+    if reverse:
+        left, right = right, left
+    assert (left == right) is False
+    assert (left != right) is True
+
+
+@pytest.mark.parametrize("placeholders", [None, [["red", "green"]]])
+def test_equivalent_mission_spaces_compare_equal(placeholders):
+    mission = (
+        (lambda: "get red") if placeholders is None else (lambda color: f"get {color}")
+    )
+    left = MissionSpace(mission, placeholders)
+    right = MissionSpace(mission, placeholders)
+    assert left == right
+    assert left != object()
+
+
 # not reasonable to test for all environments, test for a few of them.
 @pytest.mark.parametrize(
     "env_id",
@@ -380,3 +525,68 @@ def test_pprint_grid(env_id="MiniGrid-Empty-8x8-v0"):
 
     env.reset()
     assert isinstance(env.unwrapped.pprint_grid(), str)
+
+
+def test_render_tile_subdivisions(monkeypatch):
+    monkeypatch.setattr(Grid, "tile_cache", {})
+    aliased = Grid.render_tile(None, agent_dir=0, tile_size=8, subdivs=1)
+    antialiased = Grid.render_tile(None, agent_dir=0, tile_size=8, subdivs=3)
+    assert not np.array_equal(aliased, antialiased)
+    np.testing.assert_array_equal(
+        Grid.render_tile(None, agent_dir=0, tile_size=8, subdivs=1), aliased
+    )
+
+
+@pytest.mark.parametrize(
+    "env_id",
+    [
+        # The agent starts at a tuple of Python ints
+        "MiniGrid-Empty-5x5-v0",
+        # The agent starts at a numpy array
+        "MiniGrid-LavaGapS5-v0",
+        # The agent starts at a tuple of numpy ints
+        "MiniGrid-Empty-Random-6x6-v0",
+    ],
+)
+def test_hash_same_state_after_moving_back(env_id):
+    env = gym.make(env_id).unwrapped
+    env.reset(seed=0)
+
+    # Face a free cell, so the agent can step into it and back
+    for _ in range(4):
+        if env.grid.get(*env.front_pos) is None:
+            break
+        env.step(env.actions.left)
+    else:
+        pytest.fail("the agent has no free cell next to it")
+    start_pos, start_dir = tuple(int(x) for x in env.agent_pos), env.agent_dir
+    start_hash = env.hash()
+
+    for action in ["forward", "left", "left", "forward", "left", "left"]:
+        env.step(env.actions[action])
+
+    # Same position, direction and grid as before, so the same hash
+    assert tuple(int(x) for x in env.agent_pos) == start_pos
+    assert env.agent_dir == start_dir
+    assert env.hash() == start_hash
+
+
+@pytest.mark.parametrize("goal_pos", [None, (3, 5)], ids=["random-goal", "fixed-goal"])
+def test_fourrooms_goal_position(goal_pos):
+    """The goal should know where it is, also when its position is passed in"""
+    env = gym.make("MiniGrid-FourRooms-v0", goal_pos=goal_pos).unwrapped
+    env.reset(seed=0)
+
+    goals = [
+        (i, j)
+        for i in range(env.grid.width)
+        for j in range(env.grid.height)
+        if env.grid.get(i, j) is not None and env.grid.get(i, j).type == "goal"
+    ]
+    assert len(goals) == 1
+    goal = env.grid.get(*goals[0])
+
+    if goal_pos is not None:
+        assert goals[0] == goal_pos
+    assert tuple(goal.init_pos) == goals[0]
+    assert tuple(goal.cur_pos) == goals[0]

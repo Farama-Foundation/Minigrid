@@ -8,7 +8,13 @@ import numpy as np
 from gymnasium import logger, spaces
 from gymnasium.core import ActionWrapper, ObservationWrapper, ObsType, Wrapper
 
-from minigrid.core.constants import COLOR_TO_IDX, OBJECT_TO_IDX, STATE_TO_IDX
+from minigrid.core.actions import Actions
+from minigrid.core.constants import (
+    COLOR_TO_IDX,
+    DIR_TO_VEC,
+    OBJECT_TO_IDX,
+    STATE_TO_IDX,
+)
 from minigrid.core.world_object import Goal
 
 
@@ -69,7 +75,10 @@ class ActionBonus(gym.Wrapper):
     """
     Wrapper which adds an exploration bonus.
     This is a reward to encourage exploration of less
-    visited (state,action) pairs.
+    visited (state, action) pairs.
+
+    Counts use the agent's position and direction before the action and persist
+    across resets. The bonus is ``1 / sqrt(count)`` including the current visit.
 
     Example:
         >>> import gymnasium as gym
@@ -93,7 +102,7 @@ class ActionBonus(gym.Wrapper):
     """
 
     def __init__(self, env):
-        """A wrapper that adds an exploration bonus to less visited (state,action) pairs.
+        """A wrapper that adds an exploration bonus to less visited (state, action) pairs.
 
         Args:
             env: The environment to apply the wrapper
@@ -103,17 +112,17 @@ class ActionBonus(gym.Wrapper):
 
     def step(self, action):
         """Steps through the environment with `action`."""
-        obs, reward, terminated, truncated, info = self.env.step(action)
-
         env = self.unwrapped
         tup = (tuple(env.agent_pos), env.agent_dir, action)
 
-        # Get the count for this (s,a) pair
+        obs, reward, terminated, truncated, info = self.env.step(action)
+
+        # Get the count for this (s, a) pair
         pre_count = 0
         if tup in self.counts:
             pre_count = self.counts[tup]
 
-        # Update the count for this (s,a) pair
+        # Update the count for this (s, a) pair
         new_count = pre_count + 1
         self.counts[tup] = new_count
 
@@ -452,7 +461,7 @@ class DictObservationSpaceWrapper(ObservationWrapper):
         """
         max_words_in_mission is the length of the array to represent a mission, value 0 for missing words
         word_dict is a dictionary of words to use (keys=words, values=indices from 1 to < max_words_in_mission),
-                  if None, use the Minigrid language
+        if None, use the Minigrid language
         """
         super().__init__(env)
 
@@ -462,12 +471,18 @@ class DictObservationSpaceWrapper(ObservationWrapper):
         self.max_words_in_mission = max_words_in_mission
         self.word_dict = word_dict
 
+        # Word IDs shift by one for zero padding. Retain the existing width
+        # for dense vocabularies, and expand it for larger custom IDs.
+        num_mission_values = max(
+            len(word_dict) + 1, max(word_dict.values(), default=-1) + 2
+        )
+
         self.observation_space = spaces.Dict(
             {
                 "image": env.observation_space["image"],
                 "direction": spaces.Discrete(4),
                 "mission": spaces.MultiDiscrete(
-                    [len(self.word_dict.keys())] * max_words_in_mission
+                    [num_mission_values] * max_words_in_mission
                 ),
             }
         )
@@ -549,7 +564,7 @@ class DictObservationSpaceWrapper(ObservationWrapper):
 
     def observation(self, obs):
         obs["mission"] = self.string_to_indices(obs["mission"])
-        assert len(obs["mission"]) < self.max_words_in_mission
+        assert len(obs["mission"]) <= self.max_words_in_mission
         obs["mission"] += [0] * (self.max_words_in_mission - len(obs["mission"]))
 
         return obs
@@ -676,8 +691,24 @@ class ViewSizeWrapper(ObservationWrapper):
 
 class DirectionObsWrapper(ObservationWrapper):
     """
-    Provides the slope/angular direction to the goal with the observations as modeled by (y2 - y2 )/( x2 - x1)
-    type = {slope , angle}
+    Adds the direction from the agent to the goal as ``goal_direction``.
+
+    With ``type="slope"``, the value is ``dy / dx``, with signed infinity for
+    vertical directions. With ``type="angle"``, the legacy value is
+    ``atan(dy / dx)`` in radians, in the range ``[-pi/2, pi/2]``. These modes
+    do not distinguish all quadrants and generally give the same value for
+    opposite directions.
+
+    Use ``type="angle_atan2"`` for a direction that distinguishes all quadrants:
+    ``atan2(dy, dx)`` in radians, in the range ``[-pi, pi]``. Here ``dx`` and
+    ``dy`` are the goal's coordinates minus the agent's coordinates in the
+    grid's coordinate system, where x increases to the right and y increases
+    downward. All modes return a scalar float64 array and use zero when the
+    agent is at the goal.
+
+    Requires a ``Goal`` object in the grid after each reset; otherwise reset
+    raises ``ValueError``. If there are multiple goals, the first in row-major
+    order is used.
 
     Example:
         >>> import gymnasium as gym
@@ -692,8 +723,17 @@ class DirectionObsWrapper(ObservationWrapper):
 
     def __init__(self, env, type="slope"):
         super().__init__(env)
-        self.goal_position: tuple = None
+        self.goal_position: tuple[int, int] | None = None
         self.type = type
+        bound = {"angle": np.pi / 2, "angle_atan2": np.pi}.get(type, np.inf)
+        self.observation_space = spaces.Dict(
+            {
+                **env.observation_space.spaces,
+                "goal_direction": spaces.Box(
+                    low=-bound, high=bound, shape=(), dtype=np.float64
+                ),
+            }
+        )
 
     def reset(
         self, *, seed: int | None = None, options: dict[str, Any] | None = None
@@ -703,31 +743,38 @@ class DirectionObsWrapper(ObservationWrapper):
         # was not reproducible.
         obs, info = self.env.reset(seed=seed, options=options)
 
-        if not self.goal_position:
-            self.goal_position = [
-                x for x, y in enumerate(self.unwrapped.grid.grid) if isinstance(y, Goal)
-            ]
-            # in case there are multiple goals , needs to be handled for other env types
-            if len(self.goal_position) >= 1:
-                self.goal_position = (
-                    int(self.goal_position[0] / self.unwrapped.height),
-                    self.goal_position[0] % self.unwrapped.width,
-                )
+        # The goal can move between episodes, so look it up on every reset.
+        # Grid cells are stored row by row, so cell i is at (i % width, i // width).
+        width = self.unwrapped.grid.width
+        goals = [
+            (i % width, i // width)
+            for i, obj in enumerate(self.unwrapped.grid.grid)
+            if isinstance(obj, Goal)
+        ]
+        if not goals:
+            raise ValueError(
+                "DirectionObsWrapper requires an environment with a Goal object."
+            )
+        self.goal_position = goals[0]
 
         return self.observation(obs), info
 
     def observation(self, obs):
-        slope = np.divide(
-            self.goal_position[1] - self.unwrapped.agent_pos[1],
-            self.goal_position[0] - self.unwrapped.agent_pos[0],
-        )
+        dx = self.goal_position[0] - self.unwrapped.agent_pos[0]
+        dy = self.goal_position[1] - self.unwrapped.agent_pos[1]
+        if dx == 0 and dy == 0:
+            direction = 0.0
+        elif self.type == "angle_atan2":
+            direction = np.arctan2(dy, dx)
+        elif dx == 0:
+            direction = np.copysign(np.inf, dy)
+        else:
+            direction = dy / dx
 
         if self.type == "angle":
-            obs["goal_direction"] = np.arctan(slope)
-        else:
-            obs["goal_direction"] = slope
+            direction = np.arctan(direction)
 
-        return obs
+        return {**obs, "goal_direction": np.array(direction, dtype=np.float64)}
 
 
 SYMBOLIC_OBS_DTYPE = np.int64
@@ -797,8 +844,8 @@ class StochasticActionWrapper(ActionWrapper):
     """
     Add stochasticity to the actions
 
-    If a random action is provided, it is returned with probability `1 - prob`.
-    Else, a random action is sampled from the action space.
+    With probability `1 - prob`, replace the action with `random_action` if
+    provided, or sample a replacement from the full Discrete action space.
     """
 
     def __init__(self, env=None, prob=0.9, random_action=None):
@@ -807,12 +854,12 @@ class StochasticActionWrapper(ActionWrapper):
         self.random_action = random_action
 
     def action(self, action):
-        """ """
         if self.np_random.random() < self.prob:
             return action
         else:
             if self.random_action is None:
-                return self.np_random.integers(self.env.action_space.n)
+                action_space = self.env.action_space
+                return action_space.start + self.np_random.integers(action_space.n)
             else:
                 return self.random_action
 
@@ -891,3 +938,33 @@ class NoDeath(Wrapper):
             reward += self.death_cost
 
         return obs, reward, terminated, truncated, info
+
+
+class MoveActionWrapper(Wrapper):
+    """Move in absolute grid directions, with each action taking one environment step.
+
+    Actions 0, 1, 2 and 3 move right, down, left and up, respectively. The
+    agent faces the chosen direction even if a wall or object blocks the move.
+    With the standard MiniGrid action space, actions 4, 5, 6 and 7 perform
+    pickup, drop, toggle and done without changing the agent's direction.
+    Movement-only environments such as Dynamic Obstacles expose just actions 0–3.
+
+    This wrapper is useful with :class:`FullyObsWrapper`. Partial observations
+    rotate with the agent, while the movement directions stay fixed on the grid.
+    """
+
+    def __init__(self, env):
+        super().__init__(env)
+        interactions = (Actions.pickup, Actions.drop, Actions.toggle, Actions.done)
+        self._actions = (Actions.forward,) * len(DIR_TO_VEC) + tuple(
+            action for action in interactions if env.action_space.contains(action)
+        )
+        self.action_space = spaces.Discrete(len(self._actions))
+
+    def step(self, action):
+        if not self.action_space.contains(action):
+            raise ValueError(f"Unknown action: {action}")
+        action = int(action)
+        if action < len(DIR_TO_VEC):
+            self.unwrapped.agent_dir = action
+        return self.env.step(self._actions[action])

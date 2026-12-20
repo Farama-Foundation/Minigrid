@@ -9,6 +9,8 @@ import pytest
 
 from minigrid.core.actions import Actions
 from minigrid.core.constants import OBJECT_TO_IDX
+from minigrid.core.grid import Grid
+from minigrid.core.world_object import Goal
 from minigrid.envs import EmptyEnv
 from minigrid.wrappers import (
     ActionBonus,
@@ -17,6 +19,7 @@ from minigrid.wrappers import (
     FlatObsWrapper,
     FullyObsWrapper,
     ImgObsWrapper,
+    MoveActionWrapper,
     NoDeath,
     OneHotPartialObsWrapper,
     PositionBonus,
@@ -163,6 +166,48 @@ def test_action_bonus_wrapper(env_id):
     assert expected_bonus_reward == wrapped_rew
 
 
+def test_action_bonus_distinguishes_move_from_blocked_action():
+    """Moving into a cell and hitting its wall are different state-action pairs."""
+    env = ActionBonus(EmptyEnv(size=5))
+    env.reset(seed=0)
+    rewards = [env.step(Actions.forward)[1] for _ in range(4)]
+    assert rewards == pytest.approx([1.0, 1.0, 1.0, 1 / math.sqrt(2)])
+    assert env.counts == {
+        ((1, 1), 0, Actions.forward): 1,
+        ((2, 1), 0, Actions.forward): 1,
+        ((3, 1), 0, Actions.forward): 2,
+    }
+    env.close()
+
+
+@pytest.mark.parametrize("action", [Actions.left, Actions.right, Actions.forward])
+def test_action_bonus_counts_source_state_across_resets(action):
+    """The count belongs to the position and direction before the action."""
+    env = ActionBonus(EmptyEnv(size=5))
+    for count in range(1, 4):
+        env.reset(seed=0)
+        assert env.step(action)[1] == pytest.approx(1 / math.sqrt(count))
+        assert env.counts == {((1, 1), 0, action): count}
+    env.close()
+
+
+@pytest.mark.parametrize("max_steps", [1, 100])
+def test_action_bonus_preserves_terminal_transition(max_steps):
+    """Add the bonus without changing the underlying reward or episode flags."""
+    plain = EmptyEnv(size=5, agent_start_pos=(2, 3), max_steps=max_steps)
+    env = ActionBonus(EmptyEnv(size=5, agent_start_pos=(2, 3), max_steps=max_steps))
+    plain.reset(seed=0)
+    env.reset(seed=0)
+    expected = plain.step(Actions.forward)
+    actual = env.step(Actions.forward)
+    assert_equals(actual[0], expected[0])
+    assert actual[1] == expected[1] + 1.0
+    assert actual[2:] == expected[2:]
+    assert env.counts == {((2, 3), 0, Actions.forward): 1}
+    plain.close()
+    env.close()
+
+
 @pytest.mark.parametrize(
     "env_spec",
     minigrid_testing_env_specs,
@@ -177,7 +222,101 @@ def test_dict_observation_space_wrapper(env_spec):
     assert env.string_to_indices(mission) == [
         value for value in obs["mission"] if value != 0
     ]
+    assert env.observation_space.contains(obs)
     env.close()
+
+
+@pytest.mark.parametrize("max_words_in_mission", [6, 7])
+@pytest.mark.parametrize("operation", ["reset", "step"])
+def test_dict_observation_space_wrapper_mission_length(max_words_in_mission, operation):
+    env = DictObservationSpaceWrapper(
+        gym.make("MiniGrid-Empty-5x5-v0"),
+        max_words_in_mission=max_words_in_mission,
+    )
+    try:
+        if operation == "reset":
+            obs, _ = env.reset(seed=0)
+        else:
+            env.env.reset(seed=0)
+            obs, _, _, _, _ = env.step(Actions.left)
+
+        # The six-word mission fits exactly or leaves one slot for padding.
+        assert env.unwrapped.mission == "get to the green goal square"
+        expected = env.string_to_indices(env.unwrapped.mission)
+        assert obs["mission"] == expected + [0] * (max_words_in_mission - 6)
+        assert env.observation_space.contains(obs)
+    finally:
+        env.close()
+
+
+def test_dict_observation_space_wrapper_empty_mission():
+    env = DictObservationSpaceWrapper(
+        gym.make("MiniGrid-Playground-v0"), max_words_in_mission=1
+    )
+    try:
+        obs, _ = env.reset(seed=0)
+        assert env.unwrapped.mission == ""
+        assert obs["mission"] == [0]
+        assert env.observation_space.contains(obs)
+        obs, _, _, _, _ = env.step(Actions.left)
+        assert obs["mission"] == [0]
+        assert env.observation_space.contains(obs)
+    finally:
+        env.close()
+
+
+@pytest.mark.parametrize("operation", ["reset", "step"])
+def test_dict_observation_space_wrapper_mission_too_long(operation):
+    env = DictObservationSpaceWrapper(
+        gym.make("MiniGrid-Empty-5x5-v0"), max_words_in_mission=5
+    )
+    try:
+        if operation == "reset":
+            with pytest.raises(AssertionError):
+                env.reset(seed=0)
+        else:
+            env.env.reset(seed=0)
+            with pytest.raises(AssertionError):
+                env.step(Actions.left)
+    finally:
+        env.close()
+
+
+def test_dict_observation_space_wrapper_mission_space_bounds():
+    """
+    Every word in the vocabulary must encode to a value inside the declared
+    mission space (word indices are offset by 1, with 0 reserved for padding).
+    """
+    env = DictObservationSpaceWrapper(gym.make("MiniGrid-Empty-5x5-v0"))
+    mission_space = env.observation_space["mission"]
+    for word in env.word_dict:
+        indices = env.string_to_indices(word)
+        indices += [0] * (env.max_words_in_mission - len(indices))
+        assert mission_space.contains(indices), word
+    env.close()
+
+
+@pytest.mark.parametrize("after_step", [False, True], ids=["reset", "step"])
+@pytest.mark.parametrize(
+    "word_ids",
+    [(0, 1, 2, 3, 4, 5), (1, 2, 3, 4, 5, 6), (1, 3, 7, 9, 12, 15)],
+    ids=["zero-based", "one-based", "sparse"],
+)
+def test_dict_observation_space_wrapper_custom_word_ids(word_ids, after_step):
+    words = ("get", "to", "the", "green", "goal", "square")
+    env = DictObservationSpaceWrapper(
+        gym.make("MiniGrid-Empty-5x5-v0"),
+        max_words_in_mission=16,
+        word_dict=dict(zip(words, word_ids)),
+    )
+    try:
+        obs, _ = env.reset(seed=0)
+        if after_step:
+            obs, _, _, _, _ = env.step(Actions.left)
+        assert obs["mission"] == [idx + 1 for idx in word_ids] + [0] * 10
+        assert env.observation_space.contains(obs)
+    finally:
+        env.close()
 
 
 @pytest.mark.parametrize(
@@ -191,6 +330,7 @@ def test_dict_observation_space_wrapper(env_spec):
         OneHotPartialObsWrapper,
         RGBImgPartialObsWrapper,
         FullyObsWrapper,
+        MoveActionWrapper,
     ],
 )
 @pytest.mark.parametrize(
@@ -291,6 +431,65 @@ def test_agent_sees_method(wrapper):
         assert np.array_equal(obs1[key], obs2[key])
 
 
+@pytest.mark.parametrize("wrapper", [None, FullyObsWrapper, ViewSizeWrapper])
+@pytest.mark.parametrize("override", ["subclass", "instance"])
+def test_observations_respect_custom_grid_get(wrapper, override):
+    """A wrapper can hide the goal without changing the stored grid cells."""
+
+    class HiddenGoalGrid(Grid):
+        def get(self, i, j):
+            cell = super().get(i, j)
+            return None if isinstance(cell, Goal) else cell
+
+    class HideGoalWrapper(gym.Wrapper):
+        def reset(self, **kwargs):
+            _, info = self.env.reset(**kwargs)
+            base = self.unwrapped
+            grid = HiddenGoalGrid(base.width, base.height)
+            grid.grid = base.grid.grid
+            if override == "subclass":
+                base.grid = grid
+            else:
+                base.grid.get = grid.get
+            return base.gen_obs(), info
+
+    env = HideGoalWrapper(gym.make("MiniGrid-Empty-5x5-v0"))
+    if wrapper is ViewSizeWrapper:
+        env = wrapper(env, agent_view_size=5)
+    elif wrapper is not None:
+        env = wrapper(env)
+    with env:
+        obs, _ = env.reset(seed=0)
+        assert isinstance(Grid.get(env.unwrapped.grid, 3, 3), Goal)
+        assert env.observation_space.contains(obs)
+        assert OBJECT_TO_IDX["goal"] not in obs["image"][:, :, 0]
+        obs, *_ = env.step(Actions.right)
+        assert OBJECT_TO_IDX["goal"] not in obs["image"][:, :, 0]
+
+
+def test_half_turn_respects_custom_view_get(monkeypatch):
+    """A slice can supply its own accessor even when the world grid is standard."""
+    with gym.make("MiniGrid-Empty-5x5-v0") as env:
+        env.reset(seed=0)
+        grid = env.unwrapped.grid
+        original_slice = grid.slice
+
+        def slice_without_goals(*args):
+            view = original_slice(*args)
+            get = view.get
+
+            def hide_goal(x, y):
+                cell = get(x, y)
+                return None if isinstance(cell, Goal) else cell
+
+            view.get = hide_goal
+            return view
+
+        monkeypatch.setattr(grid, "slice", slice_without_goals)
+        obs, *_ = env.step(Actions.right)
+        assert OBJECT_TO_IDX["goal"] not in obs["image"][:, :, 0]
+
+
 @pytest.mark.parametrize("view_size", [5, 7, 9])
 def test_viewsize_wrapper(view_size):
     env = gym.make("MiniGrid-Empty-5x5-v0")
@@ -302,7 +501,7 @@ def test_viewsize_wrapper(view_size):
 
 
 @pytest.mark.parametrize("env_id", ["MiniGrid-LavaCrossingS11N5-v0"])
-@pytest.mark.parametrize("type", ["slope", "angle"])
+@pytest.mark.parametrize("type", ["slope", "angle", "angle_atan2"])
 def test_direction_obs_wrapper(env_id, type):
     env = gym.make(env_id)
     env = DirectionObsWrapper(env, type=type)
@@ -315,6 +514,12 @@ def test_direction_obs_wrapper(env_id, type):
         assert obs["goal_direction"] == slope
     elif type == "angle":
         assert obs["goal_direction"] == np.arctan(slope)
+    elif type == "angle_atan2":
+        assert obs["goal_direction"] == np.arctan2(
+            env.goal_position[1] - env.unwrapped.agent_pos[1],
+            env.goal_position[0] - env.unwrapped.agent_pos[0],
+        )
+    assert env.observation_space.contains(obs)
 
     obs, _, _, _, _ = env.step(0)
     slope = np.divide(
@@ -325,7 +530,112 @@ def test_direction_obs_wrapper(env_id, type):
         assert obs["goal_direction"] == slope
     elif type == "angle":
         assert obs["goal_direction"] == np.arctan(slope)
+    elif type == "angle_atan2":
+        assert obs["goal_direction"] == np.arctan2(
+            env.goal_position[1] - env.unwrapped.agent_pos[1],
+            env.goal_position[0] - env.unwrapped.agent_pos[0],
+        )
+    assert env.observation_space.contains(obs)
 
+    env.close()
+
+
+@pytest.mark.parametrize("type", ["slope", "angle", "angle_atan2"])
+@pytest.mark.parametrize(
+    "agent_pos, expected_angle, expected_angle_atan2, expected_slope",
+    [
+        ((2, 2), np.pi / 4, np.pi / 4, 1.0),
+        ((4, 2), -np.pi / 4, 3 * np.pi / 4, -1.0),
+        ((4, 4), np.pi / 4, -3 * np.pi / 4, 1.0),
+        ((2, 4), -np.pi / 4, -np.pi / 4, -1.0),
+        ((2, 3), 0.0, 0.0, 0.0),
+        ((3, 2), np.pi / 2, np.pi / 2, np.inf),
+        ((4, 3), 0.0, np.pi, 0.0),
+        ((3, 4), -np.pi / 2, -np.pi / 2, -np.inf),
+        ((3, 3), 0.0, 0.0, 0.0),
+    ],
+)
+def test_direction_obs_wrapper_directions(
+    type, agent_pos, expected_angle, expected_angle_atan2, expected_slope
+):
+    """Cover all quadrants, axis-aligned directions, and the goal itself."""
+    env = DirectionObsWrapper(
+        gym.make("MiniGrid-FourRooms-v0", agent_pos=agent_pos, goal_pos=(3, 3)),
+        type=type,
+    )
+    try:
+        with np.errstate(divide="raise", invalid="raise"):
+            obs, _ = env.reset(seed=0)
+        expected = {
+            "slope": expected_slope,
+            "angle": expected_angle,
+            "angle_atan2": expected_angle_atan2,
+        }[type]
+        assert obs["goal_direction"].item() == pytest.approx(expected)
+        assert obs["goal_direction"].shape == ()
+        assert obs["goal_direction"].dtype == np.float64
+        assert env.observation_space.contains(obs)
+    finally:
+        env.close()
+
+
+@pytest.mark.parametrize("type", ["slope", "angle", "angle_atan2"])
+def test_direction_obs_wrapper_reaches_goal(type):
+    env = DirectionObsWrapper(EmptyEnv(size=5, agent_start_pos=(2, 3)), type=type)
+    try:
+        env.reset(seed=0)
+        with np.errstate(divide="raise", invalid="raise"):
+            obs, reward, terminated, truncated, _ = env.step(Actions.forward)
+        assert terminated and not truncated and reward > 0
+        assert obs["goal_direction"].item() == 0.0
+        assert env.observation_space.contains(obs)
+    finally:
+        env.close()
+
+
+@pytest.mark.parametrize("type", ["slope", "angle", "angle_atan2"])
+def test_direction_obs_wrapper_preserves_extra_observations(type):
+    base = EmptyEnvWithExtraObs()
+    env = DirectionObsWrapper(base, type=type)
+    try:
+        assert "goal_direction" not in base.observation_space.spaces
+        assert env.observation_space["size"] is base.observation_space["size"]
+        obs, _ = env.reset(seed=0)
+        np.testing.assert_array_equal(obs["size"], [5, 5])
+        obs, *_ = env.step(Actions.left)
+        np.testing.assert_array_equal(obs["size"], [5, 5])
+    finally:
+        env.close()
+
+
+def test_direction_obs_wrapper_tracks_goal_across_resets():
+    """The goal is stored as (x, y) and looked up again on every reset.
+
+    FourRooms puts the goal somewhere else in each episode. The wrapper used to
+    keep the first goal it found, with x and y swapped.
+    """
+    env = DirectionObsWrapper(gym.make("MiniGrid-FourRooms-v0"), type="slope")
+    for seed in range(5):
+        obs, _ = env.reset(seed=seed)
+        grid = env.unwrapped.grid
+        goal = next(
+            (i, j)
+            for i in range(grid.width)
+            for j in range(grid.height)
+            if isinstance(grid.get(i, j), Goal)
+        )
+        assert env.goal_position == goal
+
+        agent_x, agent_y = env.unwrapped.agent_pos
+        expected = np.divide(goal[1] - agent_y, goal[0] - agent_x)
+        assert obs["goal_direction"] == expected
+    env.close()
+
+
+def test_direction_obs_wrapper_without_goal():
+    env = DirectionObsWrapper(gym.make("MiniGrid-GoToDoor-5x5-v0"))
+    with pytest.raises(ValueError, match="Goal"):
+        env.reset(seed=0)
     env.close()
 
 
@@ -454,6 +764,74 @@ def test_stochastic_action_wrapper_can_sample_every_action(env_id):
     env.close()
 
     assert sampled == set(range(env.action_space.n))
+
+
+def test_stochastic_action_wrapper_respects_discrete_start():
+    class ShiftAction(gym.ActionWrapper):
+        def __init__(self, env):
+            super().__init__(env)
+            self.action_space = gym.spaces.Discrete(env.action_space.n, start=10)
+
+        def action(self, action):
+            return action - self.action_space.start
+
+    shifted = ShiftAction(gym.make("MiniGrid-Empty-16x16-v0"))
+    with StochasticActionWrapper(shifted, prob=0.0) as env:
+        env.reset(seed=1)
+        for _ in range(10):
+            env.step(10 + Actions.left)
+
+
+@pytest.mark.parametrize(
+    "direction, expected_pos",
+    [(0, (3, 2)), (1, (2, 3)), (2, (1, 2)), (3, (2, 1))],
+    ids=["right", "down", "left", "up"],
+)
+def test_move_action_wrapper_takes_one_step(direction, expected_pos):
+    base = EmptyEnv(size=5, agent_start_pos=(2, 2), agent_start_dir=(direction + 2) % 4)
+    with MoveActionWrapper(gym.wrappers.TimeLimit(base, max_episode_steps=2)) as env:
+        env.reset(seed=0)
+        obs, _, terminated, truncated, _ = env.step(direction)
+        assert base.agent_pos == expected_pos
+        assert obs["direction"] == direction
+        assert base.step_count == 1
+        assert not terminated and not truncated
+
+        # A second move in the same direction hits the wall at the time limit.
+        _, _, terminated, truncated, _ = env.step(direction)
+        assert base.agent_pos == expected_pos
+        assert base.step_count == 2
+        assert not terminated and truncated
+
+
+@pytest.mark.parametrize(
+    "action, expected",
+    [(4, Actions.pickup), (5, Actions.drop), (6, Actions.toggle), (7, Actions.done)],
+)
+def test_move_action_wrapper_interactions(action, expected, mocker):
+    base = EmptyEnv(size=5, agent_start_dir=2)
+    with MoveActionWrapper(base) as env:
+        assert env.action_space == gym.spaces.Discrete(8)
+        env.reset(seed=0)
+        step = mocker.spy(base, "step")
+        obs, *_ = env.step(action)
+        step.assert_called_once_with(expected)
+        assert obs["direction"] == 2
+
+
+def test_move_action_wrapper_movement_only():
+    with MoveActionWrapper(gym.make("MiniGrid-Dynamic-Obstacles-5x5-v0")) as env:
+        assert env.action_space == gym.spaces.Discrete(4)
+        env.reset(seed=0)
+        for action in (-1, 4):
+            with pytest.raises(ValueError):
+                env.step(action)
+
+        # Facing left from the starting cell collides with the boundary wall.
+        obs, reward, terminated, truncated, _ = env.step(2)
+        assert obs["direction"] == 2
+        assert reward == -1 and terminated and not truncated
+        assert env.unwrapped.step_count == 1
 
 
 def test_dict_observation_space_doesnt_clash_with_one_hot():
