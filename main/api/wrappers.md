@@ -309,11 +309,11 @@ This can be used to have the agent to solve the gridworld in pixel space.
 >>> from minigrid.wrappers import RGBImgObsWrapper
 >>> env = gym.make("MiniGrid-Empty-5x5-v0")
 >>> obs, _ = env.reset()
->>> plt.imshow(obs['image'])  
+>>> plt.imshow(obs['image'])
 ![NoWrapper](../figures/lavacrossing_NoWrapper.png)
 >>> env = RGBImgObsWrapper(env)
 >>> obs, _ = env.reset()
->>> plt.imshow(obs['image'])  
+>>> plt.imshow(obs['image'])
 ![RGBImgObsWrapper](../figures/lavacrossing_RGBImgObsWrapper.png)
 ```
 
@@ -332,15 +332,15 @@ This can be used to have the agent to solve the gridworld in pixel space.
 >>> from minigrid.wrappers import RGBImgObsWrapper, RGBImgPartialObsWrapper
 >>> env = gym.make("MiniGrid-LavaCrossingS11N5-v0")
 >>> obs, _ = env.reset()
->>> plt.imshow(obs["image"])  
+>>> plt.imshow(obs["image"])
 ![NoWrapper](../figures/lavacrossing_NoWrapper.png)
 >>> env_obs = RGBImgObsWrapper(env)
 >>> obs, _ = env_obs.reset()
->>> plt.imshow(obs["image"])  
+>>> plt.imshow(obs["image"])
 ![RGBImgObsWrapper](../figures/lavacrossing_RGBImgObsWrapper.png)
 >>> env_obs = RGBImgPartialObsWrapper(env)
 >>> obs, _ = env_obs.reset()
->>> plt.imshow(obs["image"])  
+>>> plt.imshow(obs["image"])
 ![RGBImgPartialObsWrapper](../figures/lavacrossing_RGBImgPartialObsWrapper.png)
 ```
 

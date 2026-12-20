@@ -1,6 +1,6 @@
 # BabyAI Environments
 
-The environments listed below are implemented in the [minigrid/envs/babyai]()
+The environments listed below are implemented in the [minigrid/envs/babyai](/minigrid/envs/babyai)
 directory. They were imported from the [BabyAI](https://github.com/mila-iqia/babyai) project and
 are the levels described in its ICLR 2019 paper. Each level is a Minigrid grid-world paired with an
 instruction drawn from the *Baby Language* grammar - “go to the red ball”, “pick up the grey box

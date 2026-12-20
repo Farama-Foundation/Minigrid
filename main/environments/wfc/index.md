@@ -1,6 +1,6 @@
 # WFC Environments
 
-The environments listed below are implemented in the [minigrid/envs/wfc]()
+The environments listed below are implemented in the [minigrid/envs/wfc](/minigrid/envs/wfc)
 directory. Instead of laying out a level from fixed rules, each one generates it with the
 [Wave Function Collapse algorithm](https://github.com/mxgmn/WaveFunctionCollapse) - adapted from the
 [Python implementation by Isaac Karth](https://github.com/ikarth/wfc_2019f) - which samples a new

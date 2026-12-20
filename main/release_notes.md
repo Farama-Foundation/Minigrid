@@ -1,417 +1,435 @@
 # Release Notes
 
-## v3.3.0: Minigrid 3.3.0
+## Minigrid 3.3.0
 
-*Released on 2026-12-01 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v3.3.0) - [PyPI](https://pypi.org/project/minigrid/v3.3.0/)*
+*Released on 2026-12-01 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v3.3.0) - [PyPI](https://pypi.org/project/minigrid/3.3.0/)*
 
-<h1>Minigrid 3.3.0 Release Notes</h1>
-<p>This release includes official support for Python 3.15, a new MoveActionWrapper, and multiple bug fixes, mainly for BabyAI , where multiple environments received new versions (<code>BabyAI-GoToImpUnlock</code>, <code>BabyAI-Unlock</code>, <code>BabyAI-PutNextS5N2Carrying</code>, <code>BabyAI-PutNextS6N3Carrying</code>, <code>BabyAI-PutNextS7N4Carrying</code>, <code>BabyAI-OpenDoorsOrderN2Debug</code>, <code>BabyAI-OpenDoorsOrderN4Debug</code>).</p>
-<h2>Wrappers changes</h2>
-<ul>
-<li>Count ActionBonus visits from the source state by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jadenfix/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jadenfix">@jadenfix</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5775282216" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/529" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/529/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/529">#529</a></li>
-<li>Add MoveActionWrapper for single-step cardinal movement by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/yunyv/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/yunyv">@yunyv</a> and <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6709146711" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/569" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/569/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/569">#569</a></li>
-</ul>
-<h2>Bug fixes</h2>
-<ul>
-<li>Fix Hilbert location heuristic hanging on grids larger than 16x16 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Sivadheeraj5356/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Sivadheeraj5356">@Sivadheeraj5356</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6176786962" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/548" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/548/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/548">#548</a></li>
-<li>Fix max words check by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mrp5623/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mrp5623">@mrp5623</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6168488712" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/547" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/547/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/547">#547</a></li>
-<li>Preserve goal colors when decoding observations by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/yunyv/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/yunyv">@yunyv</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5937674162" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/542" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/542/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/542">#542</a></li>
-<li>Give the same state the same hash in MiniGridEnv.hash() by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/matthewalberto/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/matthewalberto">@matthewalberto</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6640393199" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/562" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/562/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/562">#562</a></li>
-<li>Fix initial observations and first-drop rewards in PutNext carrying tasks by <a class="user-mention notranslate" data-hovercard-type="organization" data-hovercard-url="/orgs/antonsoo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/antonsoo">@antonsoo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5783097888" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/531" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/531/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/531">#531</a></li>
-<li>Fix BabyAI sequence instructions failing when the first one is completed by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/plox-sumit/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/plox-sumit">@plox-sumit</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5792302754" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/533" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/533/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/533">#533</a></li>
-<li>Fix strict PutNext rejecting the requested object by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Yushu-Li/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Yushu-Li">@Yushu-Li</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6144380655" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/545" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/545/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/545">#545</a></li>
-<li>Compare room indices by value in the BabyAI Unlock levels by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/harshaa765/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/harshaa765">@harshaa765</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5939285767" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/543" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/543/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/543">#543</a></li>
-<li>Fix MissionSpace rejecting placeholders that overlap by one character by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/abhishekcpp007/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/abhishekcpp007">@abhishekcpp007</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6195866394" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/551" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/551/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/551">#551</a></li>
-<li>Handle mixed placeholder modes in MissionSpace equality by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/DebuG6290/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/DebuG6290">@DebuG6290</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6061194300" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/544" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/544/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/544">#544</a></li>
-<li>Fix MiniGrid mission space bounds for custom vocabulary IDs by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/DebuG6290/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/DebuG6290">@DebuG6290</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6644044193" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/563" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/563/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/563">#563</a></li>
-<li>Cache rendered tiles separately for each supersampling factor by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/justavibedev/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/justavibedev">@justavibedev</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6238709316" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/552" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/552/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/552">#552</a></li>
-<li>Return False for non-string mission membership queries by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jadenfix/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jadenfix">@jadenfix</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5908448402" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/541" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/541/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/541">#541</a></li>
-<li>Fix inclusive mission capacity in DictObservationSpaceWrapper by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/yunyv/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/yunyv">@yunyv</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5901468619" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/540" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/540/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/540">#540</a></li>
-<li>Bump BabyAI environment versions by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6708224836" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/568" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/568/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/568">#568</a></li>
-</ul>
-<h2>CI/CD</h2>
-<ul>
-<li>Read README.md as UTF-8 in setup.py (fixes pip install -e . on Windows) by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Sivadheeraj5356/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Sivadheeraj5356">@Sivadheeraj5356</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6156917892" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/546" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/546/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/546">#546</a></li>
-<li>Bump pyupgrade version to v3.21.2 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Trenza1ore/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Trenza1ore">@Trenza1ore</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6271218748" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/555" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/555/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/555">#555</a></li>
-<li>Add Python 3.15 to workflows, tests workflow without Docker for Linux, macOS, and Windows by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6383608881" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/557" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/557/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/557">#557</a> and <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6654680087" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/564" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/564/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/564">#564</a></li>
-<li>Reorganize babyai tests by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6656980266" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/565" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/565/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/565">#565</a></li>
-<li>Add tests timeout by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6657027848" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/566" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/566/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/566">#566</a></li>
-<li>Consolidate tests by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6708224836" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/568" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/568/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/568">#568</a></li>
-</ul>
-<h2>Documentation</h2>
-<ul>
-<li>Add GridWM-Judge paper to publications list by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Lucas-Jin-Qh/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Lucas-Jin-Qh">@Lucas-Jin-Qh</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6341145759" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/556" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/556/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/556">#556</a></li>
-<li>Introduce the BabyAI and WFC environment pages by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/qwist1233-cpu/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/qwist1233-cpu">@qwist1233-cpu</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6269075157" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/554" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/554/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/554">#554</a></li>
-<li>Fix homepage logo visibility in dark mode by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jyotirmaypaliwal/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jyotirmaypaliwal">@jyotirmaypaliwal</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6538786188" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/560" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/560/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/560">#560</a></li>
-<li>Use SVG favicon so it stays sharp on high-DPI screens by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/BolunDai0216/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/BolunDai0216">@BolunDai0216</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6535404717" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/559" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/559/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/559">#559</a></li>
-<li>Remove the black box around the homepage logo by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jyotirmaypaliwal/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jyotirmaypaliwal">@jyotirmaypaliwal</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6694414328" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/567" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/567/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/567">#567</a></li>
-</ul>
-<h2>New Contributors</h2>
-<ul>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Sivadheeraj5356/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Sivadheeraj5356">@Sivadheeraj5356</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6176786962" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/548" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/548/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/548">#548</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mrp5623/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mrp5623">@mrp5623</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6168488712" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/547" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/547/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/547">#547</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Lucas-Jin-Qh/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Lucas-Jin-Qh">@Lucas-Jin-Qh</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6341145759" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/556" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/556/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/556">#556</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/qwist1233-cpu/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/qwist1233-cpu">@qwist1233-cpu</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6269075157" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/554" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/554/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/554">#554</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/yunyv/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/yunyv">@yunyv</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5937674162" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/542" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/542/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/542">#542</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/matthewalberto/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/matthewalberto">@matthewalberto</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6640393199" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/562" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/562/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/562">#562</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="organization" data-hovercard-url="/orgs/antonsoo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/antonsoo">@antonsoo</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5783097888" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/531" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/531/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/531">#531</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/plox-sumit/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/plox-sumit">@plox-sumit</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5792302754" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/533" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/533/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/533">#533</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Yushu-Li/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Yushu-Li">@Yushu-Li</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6144380655" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/545" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/545/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/545">#545</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/harshaa765/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/harshaa765">@harshaa765</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5939285767" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/543" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/543/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/543">#543</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/abhishekcpp007/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/abhishekcpp007">@abhishekcpp007</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6195866394" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/551" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/551/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/551">#551</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/DebuG6290/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/DebuG6290">@DebuG6290</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6061194300" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/544" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/544/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/544">#544</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/justavibedev/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/justavibedev">@justavibedev</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6238709316" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/552" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/552/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/552">#552</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/Minigrid/compare/v3.2.0...v3.3.0"><tt>v3.2.0...v3.3.0</tt></a></p>
+### Minigrid 3.3.0 Release Notes
 
-## v3.2.0: Minigrid 3.2.0
+This release includes official support for Python 3.15, a new MoveActionWrapper, and multiple bug fixes, mainly for BabyAI , where multiple environments received new versions (`BabyAI-GoToImpUnlock`, `BabyAI-Unlock`, `BabyAI-PutNextS5N2Carrying`, `BabyAI-PutNextS6N3Carrying`, `BabyAI-PutNextS7N4Carrying`, `BabyAI-OpenDoorsOrderN2Debug`, `BabyAI-OpenDoorsOrderN4Debug`).
 
-*Released on 2026-10-15 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v3.2.0) - [PyPI](https://pypi.org/project/minigrid/v3.2.0/)*
+#### Wrappers changes
 
-<h1>Minigrid 3.2.0 Release Notes</h1>
-<p>This release includes minor improvements and multiple bug fixes.</p>
-<h2>Improvements</h2>
-<ul>
-<li>Avoid full pygame.init() when rendering in human mode by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/RewardGuard/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/RewardGuard">@RewardGuard</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4821300929" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/504" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/504/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/504">#504</a></li>
-<li>Add angle_atan2 mode and observation_space to DirectionObsWrapper  by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5873218548" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/539" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/539/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/539">#539</a></li>
-</ul>
-<h2>Bug fixes</h2>
-<ul>
-<li>Fix doc "Create Custom Feature Extractor", normalized_images by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/riiswa/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/riiswa">@riiswa</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1900750717" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/401" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/401/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/401">#401</a></li>
-<li>Fix doc site title casing and non-deterministic seeded reset in BabyAI LevelGen envs by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/BolunDai0216/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/BolunDai0216">@BolunDai0216</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4762675155" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/503" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/503/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/503">#503</a></li>
-<li>Pass seed and options through DirectionObsWrapper.reset by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/DenisDrobyshev/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/DenisDrobyshev">@DenisDrobyshev</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5172685098" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/509" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/509/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/509">#509</a></li>
-<li>Fix PositionBonus wrapper ignoring the <code>scale</code> parameter (issue <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2898073970" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/473" data-hovercard-type="issue" data-hovercard-url="/Farama-Foundation/Minigrid/issues/473/hovercard" href="https://github.com/Farama-Foundation/Minigrid/issues/473">#473</a>) by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/teddytennant/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/teddytennant">@teddytennant</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4839661769" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/505" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/505/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/505">#505</a></li>
-<li>Declare the space SymbolicObsWrapper actually returns by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/DenisDrobyshev/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/DenisDrobyshev">@DenisDrobyshev</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5173018142" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/510" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/510/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/510">#510</a></li>
-<li>Fix MissionSpace validation with overlapping placeholders by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jadenfix/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jadenfix">@jadenfix</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5722203683" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/525" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/525/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/525">#525</a></li>
-<li>Draw the substituted action from the env RNG, over the whole action space by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/DenisDrobyshev/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/DenisDrobyshev">@DenisDrobyshev</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5428640821" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/519" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/519/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/519">#519</a></li>
-<li>Fix WFC generation stopping after the first failed attempt by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jyotirmaypaliwal/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jyotirmaypaliwal">@jyotirmaypaliwal</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5787760991" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/532" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/532/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/532">#532</a></li>
-<li>Fix DictObservationSpaceWrapper mission space upper bound by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/yurekami/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/yurekami">@yurekami</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5343834007" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/512" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/512/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/512">#512</a></li>
-<li>Fix the goal position DirectionObsWrapper uses for its direction by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/raashish1601/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/raashish1601">@raashish1601</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5729999623" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/526" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/526/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/526">#526</a></li>
-</ul>
-<h2>Documentation updates</h2>
-<ul>
-<li>Change master branch references to main by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4554431718" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/499" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/499/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/499">#499</a></li>
-<li>Add Python version badge to README by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Trenza1ore/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Trenza1ore">@Trenza1ore</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4735433868" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/502" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/502/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/502">#502</a></li>
-<li>Update docs theme to use celshast by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Trenza1ore/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Trenza1ore">@Trenza1ore</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4921181725" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/506" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/506/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/506">#506</a></li>
-<li>Add WFC algorithm and implementation citation links by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/quinnarnold/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/quinnarnold">@quinnarnold</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5544277418" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/522" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/522/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/522">#522</a></li>
-</ul>
-<h2>Other</h2>
-<ul>
-<li>Drop Python 3.10 support by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jyotirmaypaliwal/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jyotirmaypaliwal">@jyotirmaypaliwal</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5773202018" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/528" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/528/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/528">#528</a></li>
-</ul>
-<h2>New Contributors</h2>
-<ul>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Trenza1ore/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Trenza1ore">@Trenza1ore</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4735433868" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/502" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/502/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/502">#502</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/RewardGuard/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/RewardGuard">@RewardGuard</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4821300929" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/504" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/504/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/504">#504</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/riiswa/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/riiswa">@riiswa</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1900750717" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/401" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/401/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/401">#401</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/DenisDrobyshev/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/DenisDrobyshev">@DenisDrobyshev</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5172685098" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/509" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/509/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/509">#509</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/teddytennant/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/teddytennant">@teddytennant</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4839661769" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/505" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/505/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/505">#505</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jadenfix/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jadenfix">@jadenfix</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5722203683" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/525" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/525/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/525">#525</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jyotirmaypaliwal/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jyotirmaypaliwal">@jyotirmaypaliwal</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5773202018" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/528" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/528/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/528">#528</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/quinnarnold/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/quinnarnold">@quinnarnold</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5544277418" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/522" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/522/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/522">#522</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/yurekami/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/yurekami">@yurekami</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5343834007" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/512" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/512/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/512">#512</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/raashish1601/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/raashish1601">@raashish1601</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5729999623" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/526" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/526/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/526">#526</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/Minigrid/compare/v3.1.0...v3.2.0"><tt>v3.1.0...v3.2.0</tt></a></p>
+* Count ActionBonus visits from the source state by @jadenfix in [https://github.com/Farama-Foundation/Minigrid/pull/529](https://github.com/Farama-Foundation/Minigrid/pull/529)
+* Add MoveActionWrapper for single-step cardinal movement by @yunyv and @mwydmuch in [https://github.com/Farama-Foundation/Minigrid/pull/569](https://github.com/Farama-Foundation/Minigrid/pull/569)
 
-## v3.1.0: Minigrid 3.1.0
+#### Bug fixes
 
-*Released on 2026-05-11 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v3.1.0) - [PyPI](https://pypi.org/project/minigrid/v3.1.0/)*
+* Fix Hilbert location heuristic hanging on grids larger than 16x16 by @Sivadheeraj5356 in [https://github.com/Farama-Foundation/Minigrid/pull/548](https://github.com/Farama-Foundation/Minigrid/pull/548)
+* Fix max words check by @mrp5623 in [https://github.com/Farama-Foundation/Minigrid/pull/547](https://github.com/Farama-Foundation/Minigrid/pull/547)
+* Preserve goal colors when decoding observations by @yunyv in [https://github.com/Farama-Foundation/Minigrid/pull/542](https://github.com/Farama-Foundation/Minigrid/pull/542)
+* Give the same state the same hash in MiniGridEnv.hash() by @matthewalberto in [https://github.com/Farama-Foundation/Minigrid/pull/562](https://github.com/Farama-Foundation/Minigrid/pull/562)
+* Fix initial observations and first-drop rewards in PutNext carrying tasks by @antonsoo in [https://github.com/Farama-Foundation/Minigrid/pull/531](https://github.com/Farama-Foundation/Minigrid/pull/531)
+* Fix BabyAI sequence instructions failing when the first one is completed by @plox-sumit in [https://github.com/Farama-Foundation/Minigrid/pull/533](https://github.com/Farama-Foundation/Minigrid/pull/533)
+* Fix strict PutNext rejecting the requested object by @Yushu-Li in [https://github.com/Farama-Foundation/Minigrid/pull/545](https://github.com/Farama-Foundation/Minigrid/pull/545)
+* Compare room indices by value in the BabyAI Unlock levels by @harshaa765 in [https://github.com/Farama-Foundation/Minigrid/pull/543](https://github.com/Farama-Foundation/Minigrid/pull/543)
+* Fix MissionSpace rejecting placeholders that overlap by one character by @abhishekcpp007 in [https://github.com/Farama-Foundation/Minigrid/pull/551](https://github.com/Farama-Foundation/Minigrid/pull/551)
+* Handle mixed placeholder modes in MissionSpace equality by @DebuG6290 in [https://github.com/Farama-Foundation/Minigrid/pull/544](https://github.com/Farama-Foundation/Minigrid/pull/544)
+* Fix MiniGrid mission space bounds for custom vocabulary IDs by @DebuG6290 in [https://github.com/Farama-Foundation/Minigrid/pull/563](https://github.com/Farama-Foundation/Minigrid/pull/563)
+* Cache rendered tiles separately for each supersampling factor by @justavibedev in [https://github.com/Farama-Foundation/Minigrid/pull/552](https://github.com/Farama-Foundation/Minigrid/pull/552)
+* Return False for non-string mission membership queries by @jadenfix in [https://github.com/Farama-Foundation/Minigrid/pull/541](https://github.com/Farama-Foundation/Minigrid/pull/541)
+* Fix inclusive mission capacity in DictObservationSpaceWrapper by @yunyv in [https://github.com/Farama-Foundation/Minigrid/pull/540](https://github.com/Farama-Foundation/Minigrid/pull/540)
+* Bump BabyAI environment versions by @mwydmuch in [https://github.com/Farama-Foundation/Minigrid/pull/568](https://github.com/Farama-Foundation/Minigrid/pull/568)
 
-<h1>Minigrid 3.1.0 Release Notes</h1>
-<p>This is a maintenance release aiming to introduce official support for Python 3.13 and 3.14 versions.</p>
-<h2>New features</h2>
-<ul>
-<li>Add Room Size Customization to MiniGrid MultiRoom Environment by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/BartekCupial/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/BartekCupial">@BartekCupial</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2706876199" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/457" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/457/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/457">#457</a></li>
-<li>Add scaling for PositionBonus by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Mahrkeenerh/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Mahrkeenerh">@Mahrkeenerh</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2308322491" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/433" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/433/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/433">#433</a></li>
-</ul>
-<h2>Bug fixes</h2>
-<ul>
-<li>Fix for spec.to_json() for CrossingEnv (issue <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1841529381" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/396" data-hovercard-type="issue" data-hovercard-url="/Farama-Foundation/Minigrid/issues/396/hovercard" href="https://github.com/Farama-Foundation/Minigrid/issues/396">#396</a>) by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3685167311" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/483" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/483/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/483">#483</a></li>
-<li>Fix MiniGrid-MultiRoom-N4-S5 (issue <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2823043521" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/471" data-hovercard-type="issue" data-hovercard-url="/Farama-Foundation/Minigrid/issues/471/hovercard" href="https://github.com/Farama-Foundation/Minigrid/issues/471">#471</a>) by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3960236094" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/487" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/487/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/487">#487</a></li>
-</ul>
-<h2>Documentation and examples</h2>
-<ul>
-<li>Updated action documentation for relevant environments by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Martin36/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Martin36">@Martin36</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2770632187" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/464" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/464/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/464">#464</a></li>
-<li>Add 'import minigrid' to example in docs/index.md. by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/carlosgmartin/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/carlosgmartin">@carlosgmartin</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2723928733" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/458" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/458/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/458">#458</a></li>
-<li>Update README.md by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Tanmay692004/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Tanmay692004">@Tanmay692004</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2768224772" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/463" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/463/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/463">#463</a>, and <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4414065591" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/494" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/494/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/494">#494</a></li>
-<li>Update publications.md by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Pascalson/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Pascalson">@Pascalson</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2821584412" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/470" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/470/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/470">#470</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/aklein1995/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/aklein1995">@aklein1995</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2835608203" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/472" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/472/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/472">#472</a>, and <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/MuvvalaKaran/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/MuvvalaKaran">@MuvvalaKaran</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3141829250" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/476" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/476/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/476">#476</a></li>
-<li>Fix incorrect links to Python modules in docs by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3950159384" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/486" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/486/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/486">#486</a></li>
-<li>Fix gen_env_docs when canonical_wfc_env_name is not in wfc_envs by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4208838852" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/492" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/492/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/492">#492</a></li>
-<li>Update WFC docs by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4416958670" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/495" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/495/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/495">#495</a></li>
-<li>Fix list.html generation by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4419136439" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/496" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/496/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/496">#496</a></li>
-</ul>
-<h2>Workflows and CI/CD</h2>
-<ul>
-<li>Update Minigrid with pre-commit, fix ci, and clean up by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/pseudo-rnd-thoughts/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/pseudo-rnd-thoughts">@pseudo-rnd-thoughts</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2781140653" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/465" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/465/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/465">#465</a></li>
-<li>Update workflows by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4156741709" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/490" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/490/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/490">#490</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4413907072" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/493" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/493/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/493">#493</a></li>
-</ul>
-<h2>New Contributors</h2>
-<ul>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/carlosgmartin/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/carlosgmartin">@carlosgmartin</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2723928733" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/458" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/458/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/458">#458</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Tanmay692004/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Tanmay692004">@Tanmay692004</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2768224772" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/463" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/463/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/463">#463</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/BartekCupial/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/BartekCupial">@BartekCupial</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2706876199" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/457" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/457/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/457">#457</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Martin36/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Martin36">@Martin36</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2770632187" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/464" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/464/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/464">#464</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Mahrkeenerh/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Mahrkeenerh">@Mahrkeenerh</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2308322491" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/433" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/433/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/433">#433</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Pascalson/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Pascalson">@Pascalson</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2821584412" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/470" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/470/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/470">#470</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/MuvvalaKaran/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/MuvvalaKaran">@MuvvalaKaran</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3141829250" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/476" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/476/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/476">#476</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3685167311" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/483" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/483/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/483">#483</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/Minigrid/compare/v2.5.0...v3.1.0"><tt>v2.5.0...v3.1.0</tt></a></p>
+#### CI/CD
 
-## v2.5.0: Minigrid 2.5.0 / 3.0.0
+* Read README.md as UTF-8 in setup.py (fixes pip install -e . on Windows) by @Sivadheeraj5356 in [https://github.com/Farama-Foundation/Minigrid/pull/546](https://github.com/Farama-Foundation/Minigrid/pull/546)
+* Bump pyupgrade version to v3.21.2 by @Trenza1ore in [https://github.com/Farama-Foundation/Minigrid/pull/555](https://github.com/Farama-Foundation/Minigrid/pull/555)
+* Add Python 3.15 to workflows, tests workflow without Docker for Linux, macOS, and Windows by @mwydmuch in [https://github.com/Farama-Foundation/Minigrid/pull/557](https://github.com/Farama-Foundation/Minigrid/pull/557) and [https://github.com/Farama-Foundation/Minigrid/pull/564](https://github.com/Farama-Foundation/Minigrid/pull/564)
+* Reorganize babyai tests by @mwydmuch in [https://github.com/Farama-Foundation/Minigrid/pull/565](https://github.com/Farama-Foundation/Minigrid/pull/565)
+* Add tests timeout by @mwydmuch in [https://github.com/Farama-Foundation/Minigrid/pull/566](https://github.com/Farama-Foundation/Minigrid/pull/566)
+* Consolidate tests by @mwydmuch in [https://github.com/Farama-Foundation/Minigrid/pull/568](https://github.com/Farama-Foundation/Minigrid/pull/568)
 
-*Released on 2024-11-17 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v2.5.0) - [PyPI](https://pypi.org/project/minigrid/v2.5.0/)*
+#### Documentation
 
-<h1>Minigrid 2.5.0 / 3.0.0 Release Notes</h1>
-<div class="markdown-alert markdown-alert-warning"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-alert mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Warning</p><p>Due to mistake v.2.5.0 and v3.0.0 on PyPI are exactly the same version.</p>
-</div>
-<p>In this release, we added support for Gymnasium 1.0.0 and NumPy 2.0.0+ and made many bug fixes.</p>
-<h2>New Features</h2>
-<ul>
-<li>Allow custom goal colors by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/m-barker/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/m-barker">@m-barker</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2561516207" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/451" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/451/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/451">#451</a></li>
-<li>Added support of Gymnasium to 1.0.0 and NumPy to 2.0.0+ by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/BolunDai0216/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/BolunDai0216">@BolunDai0216</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2605556078" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/453" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/453/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/453">#453</a></li>
-</ul>
-<h2>Bug Fixes</h2>
-<ul>
-<li>Fixed the issue when generating non-square DoorKey environments by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rbankosegger/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rbankosegger">@rbankosegger</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2256539115" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/429" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/429/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/429">#429</a></li>
-<li>Fixed the documentation <code>env-id</code> parameter by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/turbotimon/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/turbotimon">@turbotimon</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2259557683" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/430" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/430/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/430">#430</a></li>
-<li>Corrected the registered configuration for UnlockPickupEnv  by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/MarcSpeckmann/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/MarcSpeckmann">@MarcSpeckmann</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2337943786" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/437" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/437/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/437">#437</a></li>
-<li>Fixed<code>FlatObsWrapper</code> observation <code>dtype</code> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/pseudo-rnd-thoughts/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/pseudo-rnd-thoughts">@pseudo-rnd-thoughts</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2325781235" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/435" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/435/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/435">#435</a></li>
-<li>Swapped the width and height in RGBImgObsWrapper <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/catanzaromj/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/catanzaromj">@catanzaromj</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2483646109" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/445" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/445/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/445">#445</a></li>
-</ul>
-<h2>Contributors</h2>
-<p>This release includes contributions from <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/VioIchigo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/VioIchigo">@VioIchigo</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rbankosegger/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rbankosegger">@rbankosegger</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/turbotimon/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/turbotimon">@turbotimon</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/SimonOuellette35/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/SimonOuellette35">@SimonOuellette35</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/MarcSpeckmann/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/MarcSpeckmann">@MarcSpeckmann</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/pseudo-rnd-thoughts/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/pseudo-rnd-thoughts">@pseudo-rnd-thoughts</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/RaghuSpaceRajan/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/RaghuSpaceRajan">@RaghuSpaceRajan</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jysdoran/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jysdoran">@jysdoran</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/BolunDai0216/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/BolunDai0216">@BolunDai0216</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/catanzaromj/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/catanzaromj">@catanzaromj</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/m-barker/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/m-barker">@m-barker</a></p>
+* Add GridWM-Judge paper to publications list by @Lucas-Jin-Qh in [https://github.com/Farama-Foundation/Minigrid/pull/556](https://github.com/Farama-Foundation/Minigrid/pull/556)
+* Introduce the BabyAI and WFC environment pages by @qwist1233-cpu in [https://github.com/Farama-Foundation/Minigrid/pull/554](https://github.com/Farama-Foundation/Minigrid/pull/554)
+* Fix homepage logo visibility in dark mode by @jyotirmaypaliwal in [https://github.com/Farama-Foundation/Minigrid/pull/560](https://github.com/Farama-Foundation/Minigrid/pull/560)
+* Use SVG favicon so it stays sharp on high-DPI screens by @BolunDai0216 in [https://github.com/Farama-Foundation/Minigrid/pull/559](https://github.com/Farama-Foundation/Minigrid/pull/559)
+* Remove the black box around the homepage logo by @jyotirmaypaliwal in [https://github.com/Farama-Foundation/Minigrid/pull/567](https://github.com/Farama-Foundation/Minigrid/pull/567)
 
-## v2.4.0: Minigrid 2.4.0
+#### New Contributors
 
-*Released on 2024-01-27 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v2.4.0) - [PyPI](https://pypi.org/project/minigrid/v2.4.0/)*
+* @Sivadheeraj5356 made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/548](https://github.com/Farama-Foundation/Minigrid/pull/548)
+* @mrp5623 made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/547](https://github.com/Farama-Foundation/Minigrid/pull/547)
+* @Lucas-Jin-Qh made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/556](https://github.com/Farama-Foundation/Minigrid/pull/556)
+* @qwist1233-cpu made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/554](https://github.com/Farama-Foundation/Minigrid/pull/554)
+* @yunyv made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/542](https://github.com/Farama-Foundation/Minigrid/pull/542)
+* @matthewalberto made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/562](https://github.com/Farama-Foundation/Minigrid/pull/562)
+* @antonsoo made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/531](https://github.com/Farama-Foundation/Minigrid/pull/531)
+* @plox-sumit made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/533](https://github.com/Farama-Foundation/Minigrid/pull/533)
+* @Yushu-Li made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/545](https://github.com/Farama-Foundation/Minigrid/pull/545)
+* @harshaa765 made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/543](https://github.com/Farama-Foundation/Minigrid/pull/543)
+* @abhishekcpp007 made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/551](https://github.com/Farama-Foundation/Minigrid/pull/551)
+* @DebuG6290 made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/544](https://github.com/Farama-Foundation/Minigrid/pull/544)
+* @justavibedev made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/552](https://github.com/Farama-Foundation/Minigrid/pull/552)
 
-<h1>Minigrid 2.4.0 Release Notes</h1>
-<p>In this release, we added new procedurally generated environments using the wave function collapse environment,  the original BabyAI bot, and dynamically determined <code>highlighting</code> in <code>RGBImgObsWrapper</code>.</p>
-<h2>New Features</h2>
-<ul>
-<li>Added procedural generation of environments using the <a href="https://github.com/mxgmn/WaveFunctionCollapse">Wave Function Collapse algorithm</a> (adapted from <a href="https://github.com/ikarth/wfc_2019f">this python implementation</a>). By <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jysdoran/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jysdoran">@jysdoran</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1780478985" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/371" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/371/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/371">#371</a></li>
-<li>Changes the <code>observation</code> method of <code>RGBImgObsWrapper</code> such that the agent field-of-view (FOV) highlight is rendered only when the underlying environment has this enabled with the <code>highlight</code> bool, by default is True. By <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/thesofakillers/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/thesofakillers">@thesofakillers</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1828453908" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/388" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/388/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/388">#388</a></li>
-<li>Added the BabyAI bot from the original BabyAI repo: <a href="https://github.com/mila-iqia/babyai/blob/master/babyai/bot.py">https://github.com/mila-iqia/babyai/blob/master/babyai/bot.py</a><br>
-This bot can be used to generate expert demonstrations in all BabyAI environments. By <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/thesofakillers/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/thesofakillers">@thesofakillers</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1811538550" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/381" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/381/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/381">#381</a></li>
-</ul>
-<h2>Contributors</h2>
-<p>This release includes contributions from @ thesofakillers, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/pseudo-rnd-thoughts/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/pseudo-rnd-thoughts">@pseudo-rnd-thoughts</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/BolunDai0216/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/BolunDai0216">@BolunDai0216</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mansicer/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mansicer">@mansicer</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/JupiLogy/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/JupiLogy">@JupiLogy</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/AdamJelley/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/AdamJelley">@AdamJelley</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/timoklein/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/timoklein">@timoklein</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jysdoran/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jysdoran">@jysdoran</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mschweizer/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mschweizer">@mschweizer</a>, and <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Camel-light/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Camel-light">@Camel-light</a>.</p>
+**Full Changelog**: [https://github.com/Farama-Foundation/Minigrid/compare/v3.2.0…v3.3.0](https://github.com/Farama-Foundation/Minigrid/compare/v3.2.0...v3.3.0)
 
-## v2.3.1: Minigrid 2.3.1
+## Minigrid 3.2.0
 
-*Released on 2023-07-22 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v2.3.1) - [PyPI](https://pypi.org/project/minigrid/v2.3.1/)*
+*Released on 2026-10-15 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v3.2.0) - [PyPI](https://pypi.org/project/minigrid/3.2.0/)*
 
-<h1>Minigrid 2.3.1 Release Notes</h1>
-<p>This release includes two new features:</p>
-<ul>
-<li>Added a new wrapper that prevents death in states like obstacles or lava, and gives an optional negative reward instead by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/sparisi/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/sparisi">@sparisi</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1788171145" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/374" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/374/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/374">#374</a></li>
-<li>Added a tutorial on how to train RL agent on Minigrid environments by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/BolunDai0216/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/BolunDai0216">@BolunDai0216</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1804953496" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/379" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/379/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/379">#379</a></li>
-</ul>
-<h2>Contributors</h2>
-<p>This release includes contributions from: <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mgoulao/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mgoulao">@mgoulao</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ertsiger/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ertsiger">@ertsiger</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/BolunDai0216/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/BolunDai0216">@BolunDai0216</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/sparisi/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/sparisi">@sparisi</a>, <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/elliottower/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/elliottower">@elliottower</a>.</p>
+### Minigrid 3.2.0 Release Notes
 
-## v2.3.0: Minigrid 2.3.0
+This release includes minor improvements and multiple bug fixes.
 
-*Released on 2023-06-09 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v2.3.0) - [PyPI](https://pypi.org/project/minigrid/v2.3.0/)*
+#### Improvements
 
-<h1>Minigrid 2.3.0 Release notes</h1>
-<p>New release with a couple of small changes that shouldn't affect users along with a new tutorial and python 3.11 support. Let us know if anything new breaks</p>
-<h2>Breaking changes</h2>
-<ul>
-<li>Fix unintended observation space "image" size change in DictObservationWrapper by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jbloomAus/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jbloomAus">@jbloomAus</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1656530969" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/345" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/345/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/345">#345</a></li>
-<li>Fix assertion error message in Grid.set() by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/drmeerkat/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/drmeerkat">@drmeerkat</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1661386369" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/347" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/347/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/347">#347</a></li>
-</ul>
-<h2>New Features</h2>
-<ul>
-<li>Added Tutorial for Environment Creation by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/BolunDai0216/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/BolunDai0216">@BolunDai0216</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1668194638" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/348" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/348/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/348">#348</a></li>
-<li>Added a stochastic action wrapper by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/BolunDai0216/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/BolunDai0216">@BolunDai0216</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1730801996" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/355" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/355/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/355">#355</a></li>
-<li>Adds python 3.11 support and updates pygame to 2.4.0 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/pseudo-rnd-thoughts/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/pseudo-rnd-thoughts">@pseudo-rnd-thoughts</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1749583369" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/361" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/361/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/361">#361</a></li>
-</ul>
-<h2>Documentation changes</h2>
-<ul>
-<li>Update home page to use new style, add view code sphinx extension, update copyright and improve SEO by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mgoulao/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mgoulao">@mgoulao</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1708883977" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/352" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/352/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/352">#352</a></li>
-<li>Adds DEIR: Efficient and Robust Exploration through Discriminative-Model-Based Episodic Intrinsic Rewards (U-Tokyo, Google Brain, IJCAI 2023) in publications by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/alpc104/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/alpc104">@alpc104</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1680360122" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/350" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/350/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/350">#350</a></li>
-<li>Adds "Minimal Value-Equivalent Partial Models for Scalable and Robust Planning in Lifelong Reinforcement Learning" by Alver and Precup, CoLLAs 2023 to publications by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/alversafa/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/alversafa">@alversafa</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1747779667" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/359" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/359/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/359">#359</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/Minigrid/compare/v2.2.1...v2.3.0"><tt>v2.2.1...v2.3.0</tt></a></p>
+* Avoid full pygame.init() when rendering in human mode by @RewardGuard in [https://github.com/Farama-Foundation/Minigrid/pull/504](https://github.com/Farama-Foundation/Minigrid/pull/504)
+* Add angle_atan2 mode and observation_space to DirectionObsWrapper  by @mwydmuch in [https://github.com/Farama-Foundation/Minigrid/pull/539](https://github.com/Farama-Foundation/Minigrid/pull/539)
 
-## v2.2.1: Minigrid 2.2.1: Change the default screen size
+#### Bug fixes
 
-*Released on 2023-03-27 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v2.2.1) - [PyPI](https://pypi.org/project/minigrid/v2.2.1/)*
+* Fix doc “Create Custom Feature Extractor”, normalized_images by @riiswa in [https://github.com/Farama-Foundation/Minigrid/pull/401](https://github.com/Farama-Foundation/Minigrid/pull/401)
+* Fix doc site title casing and non-deterministic seeded reset in BabyAI LevelGen envs by @BolunDai0216 in [https://github.com/Farama-Foundation/Minigrid/pull/503](https://github.com/Farama-Foundation/Minigrid/pull/503)
+* Pass seed and options through DirectionObsWrapper.reset by @DenisDrobyshev in [https://github.com/Farama-Foundation/Minigrid/pull/509](https://github.com/Farama-Foundation/Minigrid/pull/509)
+* Fix PositionBonus wrapper ignoring the `scale` parameter (issue #473) by @teddytennant in [https://github.com/Farama-Foundation/Minigrid/pull/505](https://github.com/Farama-Foundation/Minigrid/pull/505)
+* Declare the space SymbolicObsWrapper actually returns by @DenisDrobyshev in [https://github.com/Farama-Foundation/Minigrid/pull/510](https://github.com/Farama-Foundation/Minigrid/pull/510)
+* Fix MissionSpace validation with overlapping placeholders by @jadenfix in [https://github.com/Farama-Foundation/Minigrid/pull/525](https://github.com/Farama-Foundation/Minigrid/pull/525)
+* Draw the substituted action from the env RNG, over the whole action space by @DenisDrobyshev in [https://github.com/Farama-Foundation/Minigrid/pull/519](https://github.com/Farama-Foundation/Minigrid/pull/519)
+* Fix WFC generation stopping after the first failed attempt by @jyotirmaypaliwal in [https://github.com/Farama-Foundation/Minigrid/pull/532](https://github.com/Farama-Foundation/Minigrid/pull/532)
+* Fix DictObservationSpaceWrapper mission space upper bound by @yurekami in [https://github.com/Farama-Foundation/Minigrid/pull/512](https://github.com/Farama-Foundation/Minigrid/pull/512)
+* Fix the goal position DirectionObsWrapper uses for its direction by @raashish1601 in [https://github.com/Farama-Foundation/Minigrid/pull/526](https://github.com/Farama-Foundation/Minigrid/pull/526)
 
-<h1>Minigrid 2.2.1 Release Notes</h1>
-<p>This release is a minor bugfix:</p>
-<ul>
-<li>Change the default screen size from 1 to 640 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/BolunDai0216/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/BolunDai0216">@BolunDai0216</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1642350720" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/340" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/340/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/340">#340</a></li>
-</ul>
+#### Documentation updates
 
-## v2.2.0: Minigrid 2.2.0: added Pygame rendering support, fixed bug in wrappers and environments
+* Change master branch references to main by @mwydmuch in [https://github.com/Farama-Foundation/Minigrid/pull/499](https://github.com/Farama-Foundation/Minigrid/pull/499)
+* Add Python version badge to README by @Trenza1ore in [https://github.com/Farama-Foundation/Minigrid/pull/502](https://github.com/Farama-Foundation/Minigrid/pull/502)
+* Update docs theme to use celshast by @Trenza1ore in [https://github.com/Farama-Foundation/Minigrid/pull/506](https://github.com/Farama-Foundation/Minigrid/pull/506)
+* Add WFC algorithm and implementation citation links by @quinnarnold in [https://github.com/Farama-Foundation/Minigrid/pull/522](https://github.com/Farama-Foundation/Minigrid/pull/522)
 
-*Released on 2023-03-23 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v2.2.0) - [PyPI](https://pypi.org/project/minigrid/v2.2.0/)*
+#### Other
 
-<h1>Minigrid 2.2.0 Release Notes</h1>
-<p>In this release, we added support for rendering using Pygame, which improves the previously Matplotlib-based rendering procedure, this is a breaking change that removes <code>minigrid.utils.window.Window</code>. A bug in the SymbolicObsWrapper that results in the wrong observation has been fixed. An error in the documentation regarding the reward function has been corrected. The <code>ObstructedMaze</code> environments are now ensured to be solvable. The class <code>minigrid_env.MiniGridEnv.Actions</code> is removed since it is the same as <code>minigrid.core.actions.Actions</code>.</p>
-<h2>Bug Fixes and Documentation Updates</h2>
-<ul>
-<li>For the <code>MiniGrid-DoorKey-6x6-v0</code> environment, a hidden variable determining the size was wrong at 5x5, this is updated to 6x6.<br>
-<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1613567627" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/322" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/322/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/322">#322</a></li>
-<li>Since the class <code>minigrid_env.MiniGridEnv.Actions</code> is the same as <code>minigrid.core.actions.Actions</code>, to make the codebase cleaner, we have deleted the class <code>minigrid_env.MiniGridEnv.Actions</code>. This is a breaking change. For any code that relies on <code>minigrid_env.MiniGridEnv.Actions</code>, you can simply replace it with <code>minigrid.core.actions.Actions</code>.<br>
-<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1620540639" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/328" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/328/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/328">#328</a></li>
-<li>In <code>SymbolicObsWrapper</code>, the grid that records the content of each tile is formatted as <code>[x, y, item]</code>, which corresponds to <code>[col, row, item]</code>, this causes a mismatch in the observation. This mismatch is now resolved.<br>
-<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1621828085" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/331" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/331/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/331">#331</a></li>
-<li>The documentation for the rewards has previously incorrectly stated that the reward is 1 when the environment is solved, while it is actually <code>1 - 0.9 \* (step_count / max_steps)</code>. Additionally, in <code>GoToObjectEnv</code>, there was an error in detecting whether the agent is next to the target. These issues have now been resolved.<br>
-<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1623142213" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/333" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/333/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/333">#333</a></li>
-<li>Previously Minigrid relied on a Matplotlib-based rendering backend. We have added a Pygame-based rendering backend that is faster and more consistent with other Farama libraries. As a result, <code>minigrid.utils.window.Window</code> has been removed.<br>
-<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1599245065" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/313" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/313/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/313">#313</a></li>
-<li>In the <code>ObstructedMaze</code> environments, the blocking ball placed by <code>add_door</code> may cover the box placed on the map by the previous <code>add_door</code>, causing the agent to be unable to open certain doors and complete the task. We have updated several of the <code>ObstructedMaze</code> environments to be always solvable and are registered as <code>v1</code> versions of the environment.<br>
-<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1623203837" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/334" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/334/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/334">#334</a></li>
-</ul>
+* Drop Python 3.10 support by @jyotirmaypaliwal in [https://github.com/Farama-Foundation/Minigrid/pull/528](https://github.com/Farama-Foundation/Minigrid/pull/528)
 
-## v2.1.1: Minigrid 2.1.1
+#### New Contributors
 
-*Released on 2023-02-27 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v2.1.1) - [PyPI](https://pypi.org/project/minigrid/v2.1.1/)*
+* @Trenza1ore made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/502](https://github.com/Farama-Foundation/Minigrid/pull/502)
+* @RewardGuard made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/504](https://github.com/Farama-Foundation/Minigrid/pull/504)
+* @riiswa made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/401](https://github.com/Farama-Foundation/Minigrid/pull/401)
+* @DenisDrobyshev made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/509](https://github.com/Farama-Foundation/Minigrid/pull/509)
+* @teddytennant made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/505](https://github.com/Farama-Foundation/Minigrid/pull/505)
+* @jadenfix made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/525](https://github.com/Farama-Foundation/Minigrid/pull/525)
+* @jyotirmaypaliwal made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/528](https://github.com/Farama-Foundation/Minigrid/pull/528)
+* @quinnarnold made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/522](https://github.com/Farama-Foundation/Minigrid/pull/522)
+* @yurekami made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/512](https://github.com/Farama-Foundation/Minigrid/pull/512)
+* @raashish1601 made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/526](https://github.com/Farama-Foundation/Minigrid/pull/526)
 
-<h1>Minigrid 2.1.1 Release Notes</h1>
-<h2>Bug Fixes and Documentation Updates</h2>
-<ul>
-<li>Added Docstrings to the BabyAI environments by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/BolunDai0216/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/BolunDai0216">@BolunDai0216</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1562392531" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/302" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/302/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/302">#302</a></li>
-<li>Fixed entry point typo for MiniGrid-SimpleCrossingS11N5-v0 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jbloomAus/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jbloomAus">@jbloomAus</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1583801324" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/306" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/306/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/306">#306</a></li>
-<li>Fixed not changing view size bug in ViewSizeWrapper <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jbloomAus/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jbloomAus">@jbloomAus</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1583129945" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/305" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/305/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/305">#305</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/Minigrid/compare/v2.1.0...v2.1.1"><tt>v2.1.0...v2.1.1</tt></a></p>
+**Full Changelog**: [https://github.com/Farama-Foundation/Minigrid/compare/v3.1.0…v3.2.0](https://github.com/Farama-Foundation/Minigrid/compare/v3.1.0...v3.2.0)
 
-## v2.1.0: Version 2.1.0
+## Minigrid 3.1.0
 
-*Released on 2022-11-13 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v2.1.0) - [PyPI](https://pypi.org/project/minigrid/v2.1.0/)*
+*Released on 2026-05-11 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v3.1.0) - [PyPI](https://pypi.org/project/minigrid/3.1.0/)*
 
-<h2>What's Changed</h2>
-<ul>
-<li>Added new <a href="https://github.com/mila-iqia/babyai">BabyAI</a> level environments. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/saleml/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/saleml">@saleml</a></li>
-<li>New documentation website at <a href="https://minigrid.farama.org/" rel="nofollow">https://minigrid.farama.org/</a> @SiddarGu <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mgoulao/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mgoulao">@mgoulao</a>. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jjshoots/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jjshoots">@jjshoots</a></li>
-<li>Update security permissions for GitHub workflows. <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1395060390" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/252" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/252/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/252">#252</a> @andrewtanJS</li>
-<li>Refactor <code>manual_control.py</code>. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/MathisFederico/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/MathisFederico">@MathisFederico</a></li>
-<li>Fix issue with making all environments pickable <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1410682958" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/269" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/269/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/269">#269</a>. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/MathisFederico/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/MathisFederico">@MathisFederico</a></li>
-<li>Include <code>max_steps</code> argument in all of the environments. Fix <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1409985067" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/264" data-hovercard-type="issue" data-hovercard-url="/Farama-Foundation/Minigrid/issues/264/hovercard" href="https://github.com/Farama-Foundation/Minigrid/issues/264">#264</a>. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-<li>Include agent's position in the <code>SymbolicObsWrapper</code> observation. Fix <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1421736359" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/278" data-hovercard-type="issue" data-hovercard-url="/Farama-Foundation/Minigrid/issues/278/hovercard" href="https://github.com/Farama-Foundation/Minigrid/issues/278">#278</a>. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-</ul>
-<h3>Type Hinting</h3>
-<ul>
-<li>Add type hint to core API. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/arjun-kg/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/arjun-kg">@arjun-kg</a></li>
-<li>Improve type hint in <code>MinigridEnv</code> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/micimize/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/micimize">@micimize</a></li>
-<li>Add <code>py.typed</code> marker to use minigrid's type annotations in external tooling such as mypy</li>
-</ul>
-<h2>New Publications</h2>
-<ul>
-<li><a href="https://aclanthology.org/2022.naacl-srw.19/" rel="nofollow">Composition Generalization in Grounded Language Learning via Induced Model Sparsity</a>. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/smspillaz/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/smspillaz">@smspillaz</a></li>
-</ul>
+### Minigrid 3.1.0 Release Notes
 
-## v2.0.0: Version 2.0.0
+This is a maintenance release aiming to introduce official support for Python 3.13 and 3.14 versions.
 
-*Released on 2022-09-28 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v2.0.0) - [PyPI](https://pypi.org/project/minigrid/v2.0.0/)*
+#### New features
 
-<p>This release transitions the repository dependency from <code>gym</code> to <code>gymnasium</code>. <code>gymnasium</code> is a fork of OpenAI's Gym library by the maintainers, and is where future maintenance will occur going forward. <a href="https://gymnasium.farama.org/" rel="nofollow">gymnasium.farama.org</a></p>
-<h2>What's Changed</h2>
-<ul>
-<li>Migration from <code>gym</code> to <code>gymnasium</code> v0.26. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-<li>Package name change from <code>gym_minigrid</code> to <code>minigrid</code>. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-<li>Change file structure for better comprehension. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/pseudo-rnd-thoughts/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/pseudo-rnd-thoughts">@pseudo-rnd-thoughts</a> . The new file structure looks as follows:
-<ul>
-<li>Divide <code>minigrid.py</code> into sub-files for easier comprehension and keep them under <code>core</code> directory:
-<ul>
-<li><code>actions.py</code>: class structure with the actions encodings</li>
-<li><code>constants.py</code>: constants in the environments such as object colors</li>
-<li><code>grid.py</code>: the grid class</li>
-<li><code>mission.py</code>: the mission space implementation</li>
-<li><code>roomgrid.py</code>: class for environments with rooms</li>
-<li><code>world_object</code>: object classes (Wall, Ball, Goal, Floor, ...)</li>
-</ul>
-</li>
-<li>New <code>utils</code> directory for rendering files <code>rendering.py</code> and <code>window.py</code></li>
-</ul>
-</li>
-<li>Add automatic doc generation for website, available at <a href="https://farama-foundation.github.io/MiniGrid/" rel="nofollow">https://farama-foundation.github.io/MiniGrid/</a>. @SiddarGu</li>
-</ul>
-<h2>Minor Changes</h2>
-<ul>
-<li>Change file name <code>minigrid.py</code> to <code>minigrid_env.py</code>. Fixes issue <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1386989066" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/243" data-hovercard-type="issue" data-hovercard-url="/Farama-Foundation/Minigrid/issues/243/hovercard" href="https://github.com/Farama-Foundation/Minigrid/issues/243">#243</a>  <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-</ul>
+* Add Room Size Customization to MiniGrid MultiRoom Environment by @BartekCupial in [https://github.com/Farama-Foundation/Minigrid/pull/457](https://github.com/Farama-Foundation/Minigrid/pull/457)
+* Add scaling for PositionBonus by @Mahrkeenerh in [https://github.com/Farama-Foundation/Minigrid/pull/433](https://github.com/Farama-Foundation/Minigrid/pull/433)
+
+#### Bug fixes
+
+* Fix for spec.to_json() for CrossingEnv (issue #396) by @mwydmuch in [https://github.com/Farama-Foundation/Minigrid/pull/483](https://github.com/Farama-Foundation/Minigrid/pull/483)
+* Fix MiniGrid-MultiRoom-N4-S5 (issue #471) by @mwydmuch in [https://github.com/Farama-Foundation/Minigrid/pull/487](https://github.com/Farama-Foundation/Minigrid/pull/487)
+
+#### Documentation and examples
+
+* Updated action documentation for relevant environments by @Martin36 in [https://github.com/Farama-Foundation/Minigrid/pull/464](https://github.com/Farama-Foundation/Minigrid/pull/464)
+* Add ‘import minigrid’ to example in docs/index.md. by @carlosgmartin in [https://github.com/Farama-Foundation/Minigrid/pull/458](https://github.com/Farama-Foundation/Minigrid/pull/458)
+* Update README.md by @Tanmay692004 in [https://github.com/Farama-Foundation/Minigrid/pull/463](https://github.com/Farama-Foundation/Minigrid/pull/463), and @mwydmuch in [https://github.com/Farama-Foundation/Minigrid/pull/494](https://github.com/Farama-Foundation/Minigrid/pull/494)
+* Update publications.md by @Pascalson in [https://github.com/Farama-Foundation/Minigrid/pull/470](https://github.com/Farama-Foundation/Minigrid/pull/470), @aklein1995 in [https://github.com/Farama-Foundation/Minigrid/pull/472](https://github.com/Farama-Foundation/Minigrid/pull/472), and @MuvvalaKaran in [https://github.com/Farama-Foundation/Minigrid/pull/476](https://github.com/Farama-Foundation/Minigrid/pull/476)
+* Fix incorrect links to Python modules in docs by @mwydmuch in [https://github.com/Farama-Foundation/Minigrid/pull/486](https://github.com/Farama-Foundation/Minigrid/pull/486)
+* Fix gen_env_docs when canonical_wfc_env_name is not in wfc_envs by @mwydmuch in [https://github.com/Farama-Foundation/Minigrid/pull/492](https://github.com/Farama-Foundation/Minigrid/pull/492)
+* Update WFC docs by @mwydmuch in [https://github.com/Farama-Foundation/Minigrid/pull/495](https://github.com/Farama-Foundation/Minigrid/pull/495)
+* Fix list.html generation by @mwydmuch in [https://github.com/Farama-Foundation/Minigrid/pull/496](https://github.com/Farama-Foundation/Minigrid/pull/496)
+
+#### Workflows and CI/CD
+
+* Update Minigrid with pre-commit, fix ci, and clean up by @pseudo-rnd-thoughts in [https://github.com/Farama-Foundation/Minigrid/pull/465](https://github.com/Farama-Foundation/Minigrid/pull/465)
+* Update workflows by @mwydmuch in [https://github.com/Farama-Foundation/Minigrid/pull/490](https://github.com/Farama-Foundation/Minigrid/pull/490), [https://github.com/Farama-Foundation/Minigrid/pull/493](https://github.com/Farama-Foundation/Minigrid/pull/493)
+
+#### New Contributors
+
+* @carlosgmartin made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/458](https://github.com/Farama-Foundation/Minigrid/pull/458)
+* @Tanmay692004 made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/463](https://github.com/Farama-Foundation/Minigrid/pull/463)
+* @BartekCupial made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/457](https://github.com/Farama-Foundation/Minigrid/pull/457)
+* @Martin36 made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/464](https://github.com/Farama-Foundation/Minigrid/pull/464)
+* @Mahrkeenerh made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/433](https://github.com/Farama-Foundation/Minigrid/pull/433)
+* @Pascalson made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/470](https://github.com/Farama-Foundation/Minigrid/pull/470)
+* @MuvvalaKaran made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/476](https://github.com/Farama-Foundation/Minigrid/pull/476)
+* @mwydmuch made their first contribution in [https://github.com/Farama-Foundation/Minigrid/pull/483](https://github.com/Farama-Foundation/Minigrid/pull/483)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/Minigrid/compare/v2.5.0…v3.1.0](https://github.com/Farama-Foundation/Minigrid/compare/v2.5.0...v3.1.0)
+
+## Minigrid 2.5.0 / 3.0.0
+
+*Released on 2024-11-17 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v2.5.0) - [PyPI](https://pypi.org/project/minigrid/2.5.0/)*
+
+### Minigrid 2.5.0 / 3.0.0 Release Notes
+
+#### WARNING
+Due to mistake v.2.5.0 and v3.0.0 on PyPI are exactly the same version.
+
+In this release, we added support for Gymnasium 1.0.0 and NumPy 2.0.0+ and made many bug fixes.
+
+#### New Features
+
+- Allow custom goal colors by @m-barker in [https://github.com/Farama-Foundation/Minigrid/pull/451](https://github.com/Farama-Foundation/Minigrid/pull/451)
+- Added support of Gymnasium to 1.0.0 and NumPy to 2.0.0+ by @BolunDai0216 in [https://github.com/Farama-Foundation/Minigrid/pull/453](https://github.com/Farama-Foundation/Minigrid/pull/453)
+
+#### Bug Fixes
+
+- Fixed the issue when generating non-square DoorKey environments by @rbankosegger in [https://github.com/Farama-Foundation/Minigrid/pull/429](https://github.com/Farama-Foundation/Minigrid/pull/429)
+- Fixed the documentation `env-id` parameter by @turbotimon in [https://github.com/Farama-Foundation/Minigrid/pull/430](https://github.com/Farama-Foundation/Minigrid/pull/430)
+- Corrected the registered configuration for UnlockPickupEnv  by @MarcSpeckmann in [https://github.com/Farama-Foundation/Minigrid/pull/437](https://github.com/Farama-Foundation/Minigrid/pull/437)
+- Fixed`FlatObsWrapper` observation `dtype` by @pseudo-rnd-thoughts in [https://github.com/Farama-Foundation/Minigrid/pull/435](https://github.com/Farama-Foundation/Minigrid/pull/435)
+- Swapped the width and height in RGBImgObsWrapper @catanzaromj in [https://github.com/Farama-Foundation/Minigrid/pull/445](https://github.com/Farama-Foundation/Minigrid/pull/445)
+
+#### Contributors
+
+This release includes contributions from @VioIchigo, @rbankosegger, @turbotimon, @SimonOuellette35, @MarcSpeckmann, @pseudo-rnd-thoughts, @RaghuSpaceRajan, @jysdoran, @BolunDai0216, @catanzaromj, @m-barker
+
+## Minigrid 2.4.0
+
+*Released on 2024-01-27 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v2.4.0) - [PyPI](https://pypi.org/project/minigrid/2.4.0/)*
+
+### Minigrid 2.4.0 Release Notes
+
+In this release, we added new procedurally generated environments using the wave function collapse environment,  the original BabyAI bot, and dynamically determined `highlighting` in `RGBImgObsWrapper`.
+
+#### New Features
+
+* Added procedural generation of environments using the [Wave Function Collapse algorithm](https://github.com/mxgmn/WaveFunctionCollapse) (adapted from [this python implementation](https://github.com/ikarth/wfc_2019f)). By @jysdoran in [https://github.com/Farama-Foundation/Minigrid/pull/371](https://github.com/Farama-Foundation/Minigrid/pull/371)
+* Changes the `observation` method of `RGBImgObsWrapper` such that the agent field-of-view (FOV) highlight is rendered only when the underlying environment has this enabled with the `highlight` bool, by default is True. By @thesofakillers in [https://github.com/Farama-Foundation/Minigrid/pull/388](https://github.com/Farama-Foundation/Minigrid/pull/388)
+* Added the BabyAI bot from the original BabyAI repo: [https://github.com/mila-iqia/babyai/blob/master/babyai/bot.py](https://github.com/mila-iqia/babyai/blob/master/babyai/bot.py)
+  This bot can be used to generate expert demonstrations in all BabyAI environments. By @thesofakillers in [https://github.com/Farama-Foundation/Minigrid/pull/381](https://github.com/Farama-Foundation/Minigrid/pull/381)
+
+#### Contributors
+
+This release includes contributions from @ thesofakillers, @pseudo-rnd-thoughts, @BolunDai0216, @mansicer, @JupiLogy, @AdamJelley, @timoklein, @jysdoran, @mschweizer, and @Camel-light.
+
+## Minigrid 2.3.1
+
+*Released on 2023-07-22 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v2.3.1) - [PyPI](https://pypi.org/project/minigrid/2.3.1/)*
+
+### Minigrid 2.3.1 Release Notes
+
+This release includes two new features:
+
+- Added a new wrapper that prevents death in states like obstacles or lava, and gives an optional negative reward instead by @sparisi in #374
+- Added a tutorial on how to train RL agent on Minigrid environments by @BolunDai0216 in #379
+
+#### Contributors
+
+This release includes contributions from: @mgoulao, @ertsiger, @BolunDai0216, @sparisi, @elliottower.
+
+## Minigrid 2.3.0
+
+*Released on 2023-06-09 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v2.3.0) - [PyPI](https://pypi.org/project/minigrid/2.3.0/)*
+
+### Minigrid 2.3.0 Release notes
+
+New release with a couple of small changes that shouldn’t affect users along with a new tutorial and python 3.11 support. Let us know if anything new breaks
+
+#### Breaking changes
+
+* Fix unintended observation space “image” size change in DictObservationWrapper by @jbloomAus in [https://github.com/Farama-Foundation/Minigrid/pull/345](https://github.com/Farama-Foundation/Minigrid/pull/345)
+* Fix assertion error message in Grid.set() by @drmeerkat in [https://github.com/Farama-Foundation/Minigrid/pull/347](https://github.com/Farama-Foundation/Minigrid/pull/347)
+
+#### New Features
+
+* Added Tutorial for Environment Creation by @BolunDai0216 in [https://github.com/Farama-Foundation/Minigrid/pull/348](https://github.com/Farama-Foundation/Minigrid/pull/348)
+* Added a stochastic action wrapper by @BolunDai0216 in [https://github.com/Farama-Foundation/Minigrid/pull/355](https://github.com/Farama-Foundation/Minigrid/pull/355)
+* Adds python 3.11 support and updates pygame to 2.4.0 by @pseudo-rnd-thoughts in [https://github.com/Farama-Foundation/Minigrid/pull/361](https://github.com/Farama-Foundation/Minigrid/pull/361)
+
+#### Documentation changes
+
+* Update home page to use new style, add view code sphinx extension, update copyright and improve SEO by @mgoulao in [https://github.com/Farama-Foundation/Minigrid/pull/352](https://github.com/Farama-Foundation/Minigrid/pull/352)
+* Adds DEIR: Efficient and Robust Exploration through Discriminative-Model-Based Episodic Intrinsic Rewards (U-Tokyo, Google Brain, IJCAI 2023) in publications by @alpc104 in [https://github.com/Farama-Foundation/Minigrid/pull/350](https://github.com/Farama-Foundation/Minigrid/pull/350)
+* Adds “Minimal Value-Equivalent Partial Models for Scalable and Robust Planning in Lifelong Reinforcement Learning” by Alver and Precup, CoLLAs 2023 to publications by @alversafa in [https://github.com/Farama-Foundation/Minigrid/pull/359](https://github.com/Farama-Foundation/Minigrid/pull/359)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/Minigrid/compare/v2.2.1…v2.3.0](https://github.com/Farama-Foundation/Minigrid/compare/v2.2.1...v2.3.0)
+
+## Minigrid 2.2.1: Change the default screen size
+
+*Released on 2023-03-27 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v2.2.1) - [PyPI](https://pypi.org/project/minigrid/2.2.1/)*
+
+### Minigrid 2.2.1 Release Notes
+
+This release is a minor bugfix:
+
+- Change the default screen size from 1 to 640 by @BolunDai0216 in [https://github.com/Farama-Foundation/Minigrid/pull/340](https://github.com/Farama-Foundation/Minigrid/pull/340)
+
+## Minigrid 2.2.0: added Pygame rendering support, fixed bug in wrappers and environments
+
+*Released on 2023-03-23 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v2.2.0) - [PyPI](https://pypi.org/project/minigrid/2.2.0/)*
+
+### Minigrid 2.2.0 Release Notes
+
+In this release, we added support for rendering using Pygame, which improves the previously Matplotlib-based rendering procedure, this is a breaking change that removes `minigrid.utils.window.Window`. A bug in the SymbolicObsWrapper that results in the wrong observation has been fixed. An error in the documentation regarding the reward function has been corrected. The `ObstructedMaze` environments are now ensured to be solvable. The class `minigrid_env.MiniGridEnv.Actions` is removed since it is the same as `minigrid.core.actions.Actions`.
+
+#### Bug Fixes and Documentation Updates
+
+- For the `MiniGrid-DoorKey-6x6-v0` environment, a hidden variable determining the size was wrong at 5x5, this is updated to 6x6.
+  [https://github.com/Farama-Foundation/Minigrid/pull/322](https://github.com/Farama-Foundation/Minigrid/pull/322)
+- Since the class `minigrid_env.MiniGridEnv.Actions` is the same as `minigrid.core.actions.Actions`, to make the codebase cleaner, we have deleted the class `minigrid_env.MiniGridEnv.Actions`. This is a breaking change. For any code that relies on `minigrid_env.MiniGridEnv.Actions`, you can simply replace it with `minigrid.core.actions.Actions`.
+  [https://github.com/Farama-Foundation/Minigrid/pull/328](https://github.com/Farama-Foundation/Minigrid/pull/328)
+- In `SymbolicObsWrapper`, the grid that records the content of each tile is formatted as `[x, y, item]`, which corresponds to `[col, row, item]`, this causes a mismatch in the observation. This mismatch is now resolved.
+  [https://github.com/Farama-Foundation/Minigrid/pull/331](https://github.com/Farama-Foundation/Minigrid/pull/331)
+- The documentation for the rewards has previously incorrectly stated that the reward is 1 when the environment is solved, while it is actually `1 - 0.9 * (step_count / max_steps)`. Additionally, in `GoToObjectEnv`, there was an error in detecting whether the agent is next to the target. These issues have now been resolved.
+  [https://github.com/Farama-Foundation/Minigrid/pull/333](https://github.com/Farama-Foundation/Minigrid/pull/333)
+- Previously Minigrid relied on a Matplotlib-based rendering backend. We have added a Pygame-based rendering backend that is faster and more consistent with other Farama libraries. As a result, `minigrid.utils.window.Window` has been removed.
+  [https://github.com/Farama-Foundation/Minigrid/pull/313](https://github.com/Farama-Foundation/Minigrid/pull/313)
+- In the `ObstructedMaze` environments, the blocking ball placed by `add_door` may cover the box placed on the map by the previous `add_door`, causing the agent to be unable to open certain doors and complete the task. We have updated several of the `ObstructedMaze` environments to be always solvable and are registered as `v1` versions of the environment.
+  [https://github.com/Farama-Foundation/Minigrid/pull/334](https://github.com/Farama-Foundation/Minigrid/pull/334)
+
+## Minigrid 2.1.1
+
+*Released on 2023-02-27 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v2.1.1) - [PyPI](https://pypi.org/project/minigrid/2.1.1/)*
+
+### Minigrid 2.1.1 Release Notes
+
+#### Bug Fixes and Documentation Updates
+
+* Added Docstrings to the BabyAI environments by @BolunDai0216 in [https://github.com/Farama-Foundation/Minigrid/pull/302](https://github.com/Farama-Foundation/Minigrid/pull/302)
+* Fixed entry point typo for MiniGrid-SimpleCrossingS11N5-v0 by @jbloomAus in [https://github.com/Farama-Foundation/Minigrid/pull/306](https://github.com/Farama-Foundation/Minigrid/pull/306)
+* Fixed not changing view size bug in ViewSizeWrapper @jbloomAus in [https://github.com/Farama-Foundation/Minigrid/pull/305](https://github.com/Farama-Foundation/Minigrid/pull/305)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/minigrid/compare/v2.1.0…v2.1.1](https://github.com/Farama-Foundation/minigrid/compare/v2.1.0...v2.1.1)
+
+## Version 2.1.0
+
+*Released on 2022-11-13 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v2.1.0) - [PyPI](https://pypi.org/project/minigrid/2.1.0/)*
+
+### What’s Changed
+
+* Added new [BabyAI](https://github.com/mila-iqia/babyai) level environments. @saleml
+* New documentation website at [https://minigrid.farama.org/](https://minigrid.farama.org/) @SiddarGu @mgoulao. @jjshoots
+* Update security permissions for GitHub workflows. #252 @andrewtanJS
+* Refactor `manual_control.py`. @MathisFederico
+* Fix issue with making all environments pickable #269. @MathisFederico
+* Include `max_steps` argument in all of the environments. Fix [https://github.com/Farama-Foundation/Minigrid/issues/264](https://github.com/Farama-Foundation/Minigrid/issues/264). @rodrigodelazcano
+* Include agent’s position in the `SymbolicObsWrapper` observation. Fix #278. @rodrigodelazcano
+
+#### Type Hinting
+
+* Add type hint to core API. @arjun-kg
+* Improve type hint in `MinigridEnv` @micimize
+* Add `py.typed` marker to use minigrid’s type annotations in external tooling such as mypy
+
+### New Publications
+
+* [Composition Generalization in Grounded Language Learning via Induced Model Sparsity](https://aclanthology.org/2022.naacl-srw.19/). @smspillaz
+
+## Version 2.0.0
+
+*Released on 2022-09-28 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v2.0.0) - [PyPI](https://pypi.org/project/minigrid/2.0.0/)*
+
+This release transitions the repository dependency from `gym` to `gymnasium`. `gymnasium` is a fork of OpenAI’s Gym library by the maintainers, and is where future maintenance will occur going forward. [gymnasium.farama.org](https://gymnasium.farama.org/)
+
+### What’s Changed
+
+- Migration from `gym` to `gymnasium` v0.26. @rodrigodelazcano
+- Package name change from `gym_minigrid` to `minigrid`. @rodrigodelazcano
+- Change file structure for better comprehension. @pseudo-rnd-thoughts . The new file structure looks as follows:
+  * Divide `minigrid.py` into sub-files for easier comprehension and keep them under `core` directory:
+    - `actions.py`: class structure with the actions encodings
+    - `constants.py`: constants in the environments such as object colors
+    - `grid.py`: the grid class
+    - `mission.py`: the mission space implementation
+    - `roomgrid.py`: class for environments with rooms
+    - `world_object`: object classes (Wall, Ball, Goal, Floor, …)
+  * New `utils` directory for rendering files `rendering.py` and `window.py`
+- Add automatic doc generation for website, available at [https://farama-foundation.github.io/MiniGrid/](https://farama-foundation.github.io/MiniGrid/). @SiddarGu
+
+### Minor Changes
+
+- Change file name `minigrid.py` to `minigrid_env.py`. Fixes issue #243  @rodrigodelazcano
 
 ## V1.2.2: Version 1.2.2
 
 *Released on 2022-09-15 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/V1.2.2) - [PyPI](https://pypi.org/project/minigrid/V1.2.2/)*
 
-<h1>Deprecated package naming (<code>gym_minigrid</code> -&gt; <code>minigrid</code>)</h1>
-<p>The PyPi package name for this repository will be changed in future releases and integration with <a href="https://github.com/Farama-Foundation/Gymnasium">Gymnasium</a>. The new name will be <code>minigrid</code> and installation will be done with <code>pip install minigrid</code> instead of <code>pip install gym_minigrid</code>.</p>
-<p>This release adds a deprecation warning when importing or installing <code>gym_minigrid</code>.</p>
+### Deprecated package naming (`gym_minigrid` -> `minigrid`)
 
-## v1.2.1: Version 1.2.1
+The PyPi package name for this repository will be changed in future releases and integration with [Gymnasium](https://github.com/Farama-Foundation/Gymnasium). The new name will be `minigrid` and installation will be done with `pip install minigrid` instead of `pip install gym_minigrid`.
 
-*Released on 2022-09-11 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v1.2.1) - [PyPI](https://pypi.org/project/minigrid/v1.2.1/)*
+This release adds a deprecation warning when importing or installing `gym_minigrid`.
 
-<h1>Bug Fix</h1>
-<ul>
-<li>Fix <a href="https://github.com/Farama-Foundation/MiniGrid/issues/232" data-hovercard-type="issue" data-hovercard-url="/Farama-Foundation/Minigrid/issues/232/hovercard">#232</a>. Removed <code>new_step_api=True</code> argument in <code>manual_control.py</code>.  Latest 1.2.0 MiniGrid release is not backward compatible with gym releases previous to v0.26. Thus every minigrid environment has a hard constraint on using new step API and the option to set the argument <code>new_step_api=True</code> in the environments was removed. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-</ul>
+## Version 1.2.1
 
-## v1.2.0: Version 1.2.0
+*Released on 2022-09-11 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v1.2.1) - [PyPI](https://pypi.org/project/minigrid/1.2.1/)*
 
-*Released on 2022-09-09 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v1.2.0) - [PyPI](https://pypi.org/project/minigrid/v1.2.0/)*
+### Bug Fix
 
-<h1>Release notes for v1.2.0</h1>
-<p>The changes in this release allow for compatibility with the latest Gym release v0.26. For more information on the API changes in Gym v0.26 see the release notes in <a href="https://github.com/openai/gym/releases">https://github.com/openai/gym/releases</a>.</p>
-<p>Previous Gym versions such as v0.22, v0.23, v0.24, and v0.25 are no longer compatible.</p>
-<p>The aim of this version is primarily bug fixing, if you find that this does not work, please make an issue or put a message on the Gym discord server in the gym-minigrid channel (<a href="https://discord.gg/nHg2JRN489" rel="nofollow">https://discord.gg/nHg2JRN489</a>).</p>
-<p>If you are interested in working on gym-minigrid then message PseudoRnd or Rodridelaz on discord.</p>
-<h2>Major Changes</h2>
-<ul>
-<li>Support of new step API. The <code>Env.step</code> function returns 5 values instead of 4 previously <code>(observations, reward, termination, truncation, info)</code>.  . <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/saleml/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/saleml">@saleml</a></li>
-<li>Support of new reset API. The <code>Env.reset</code> function returns two values <code>(obs and info)</code>. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-<li>Support of new rendering API. More information about the rendering API can be found in this <a href="https://younis.dev/blog/render-api/" rel="nofollow">blog post</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-<li>Add new test files for <code>window.py</code>, <code>benchmark.py</code> and <code>manual_control.py</code> under <code>test_scripts.py</code>.<a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/saleml/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/saleml">@saleml</a></li>
-</ul>
-<h2>Minor Changes</h2>
-<ul>
-<li>Add docstrings to environments <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/vairodp/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/vairodp">@vairodp</a></li>
-<li>Add paper <a href="https://proceedings.mlr.press/v162/paischer22a.html" rel="nofollow">"History Compression via Language Models in Reinforcement Learning"</a>  to README. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/pseudo-rnd-thoughts/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/pseudo-rnd-thoughts">@pseudo-rnd-thoughts</a></li>
-<li>Fix import issue <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1335704557" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/215" data-hovercard-type="issue" data-hovercard-url="/Farama-Foundation/Minigrid/issues/215/hovercard" href="https://github.com/Farama-Foundation/Minigrid/issues/215">#215</a> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-</ul>
+- Fix [#232](https://github.com/Farama-Foundation/MiniGrid/issues/232). Removed `new_step_api=True` argument in `manual_control.py`.  Latest 1.2.0 MiniGrid release is not backward compatible with gym releases previous to v0.26. Thus every minigrid environment has a hard constraint on using new step API and the option to set the argument `new_step_api=True` in the environments was removed. @rodrigodelazcano
 
-## v1.1.0: Version 1.1.0
+## Version 1.2.0
 
-*Released on 2022-08-10 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v1.1.0) - [PyPI](https://pypi.org/project/minigrid/v1.1.0/)*
+*Released on 2022-09-09 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v1.2.0) - [PyPI](https://pypi.org/project/minigrid/1.2.0/)*
 
-<p>This release is compatible with Gym versions, v0.22, v0.23, v0.24 and v0.25.<br>
-Incompatible Gym version with v0.21 due to <code>Env.reset(seed)</code></p>
-<p>The aim of this version is primarily bug fixing, if you find that this does not work, please make an issue or put a message on the Gym discord server in the gym-minigrid channel (<a href="https://discord.gg/nHg2JRN489" rel="nofollow">https://discord.gg/nHg2JRN489</a>).</p>
-<p>If you are interested in working on gym-minigrid then message me on discord, PseudoRnd</p>
-<h2>Changes</h2>
-<ul>
-<li>Removes compatibility with python 3.6 due to python foundation no longer supporting it <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-<li>Moved <code>benchmark.py</code> and <code>manual_control.py</code> to <code>gym_minigrid</code> folder <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-<li>Added <code>MissionSpace</code> that is similar to the Gym <code>Text</code> space to specify the space for all environments <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-<li>Fixed <code>benchmark.py</code> and <code>manual_control.py</code> to work <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-<li>Updated the metadata keys of environment <code>“render.mode”</code> to <code>“render_mode”</code> and <code>“render.fps”</code> to <code>“render_fps”</code> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/saleml/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/saleml">@saleml</a> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1298469599" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/194" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/194/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/194">#194</a></li>
-<li>Fixed the wrappers that updated the environment observation space rather than the wrapper observation space <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/saleml/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/saleml">@saleml</a> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1298469599" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/194" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/194/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/194">#194</a></li>
-<li>Added wrapper <code>DictObservationSpaceWrapper</code> for changing the mission text to an embedding array. <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/saleml/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/saleml">@saleml</a> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1298469599" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/194" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/194/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/194">#194</a></li>
-<li>Added support for setting a custom max_steps value in door key environment <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/zeionara/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/zeionara">@zeionara</a> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1275388965" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/193" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/193/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/193">#193</a></li>
-<li>Removed all cases of <code>from XYZ import \*</code> and <code>from .XYZ import ABC</code> in favor of absolute imports. This could cause issues for users that use <code>from gym_minigrid import \*</code> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/pseudo-rnd-thoughts/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/pseudo-rnd-thoughts">@pseudo-rnd-thoughts</a> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1319340895" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/201" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/201/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/201">#201</a></li>
-<li>Rename environments and files for consistency and removed unnecessary environment classes in favor of kwargs in <code>gym.make</code> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/pseudo-rnd-thoughts/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/pseudo-rnd-thoughts">@pseudo-rnd-thoughts</a> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1319356078" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/202" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/202/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/202">#202</a>
-<ul>
-<li><code>BlockedUnlockPickup</code> -&gt; <code>BlockedUnlockPickupEnv</code></li>
-<li><code>KeyCorridor</code> -&gt; <code>KeyCorridorEnv</code></li>
-<li><code>LockedRoom</code> -&gt; <code>LockedRoomEnv</code> and <code>Room</code> -&gt; <code>LockedRoom</code> (this is as multiroom also contains a Room to prevent conflict changed both of their names)</li>
-<li><code>Room</code> -&gt; <code>MultiRoom</code> in multiroom.py</li>
-<li><code>playground_v0.py</code> -&gt; <code>playground</code> and <code>PlaygroundV0</code> -&gt; <code>PlaygroundEnv</code></li>
-<li><code>Unlock</code> -&gt; <code>UnlockEnv</code></li>
-<li><code>UnlockPickup</code> -&gt; <code>UnlockPickupEnv</code></li>
-</ul>
-</li>
-<li>Added minimal type checking with pyright <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-<li>Register environments with entrypoint <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rodrigodelazcano/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rodrigodelazcano">@rodrigodelazcano</a></li>
-</ul>
-<div class="highlight highlight-source-python notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# Old
+### Release notes for v1.2.0
+
+The changes in this release allow for compatibility with the latest Gym release v0.26. For more information on the API changes in Gym v0.26 see the release notes in [https://github.com/openai/gym/releases](https://github.com/openai/gym/releases).
+
+Previous Gym versions such as v0.22, v0.23, v0.24, and v0.25 are no longer compatible.
+
+The aim of this version is primarily bug fixing, if you find that this does not work, please make an issue or put a message on the Gym discord server in the gym-minigrid channel ([https://discord.gg/nHg2JRN489](https://discord.gg/nHg2JRN489)).
+
+If you are interested in working on gym-minigrid then message PseudoRnd or Rodridelaz on discord.
+
+#### Major Changes
+
+* Support of new step API. The `Env.step` function returns 5 values instead of 4 previously `(observations, reward, termination, truncation, info)`.  . @saleml
+* Support of new reset API. The `Env.reset` function returns two values `(obs and info)`. @rodrigodelazcano
+* Support of new rendering API. More information about the rendering API can be found in this [blog post](https://younis.dev/blog/render-api/) @rodrigodelazcano
+* Add new test files for `window.py`, `benchmark.py` and `manual_control.py` under `test_scripts.py`.@saleml
+
+#### Minor Changes
+
+* Add docstrings to environments @vairodp
+* Add paper [“History Compression via Language Models in Reinforcement Learning”](https://proceedings.mlr.press/v162/paischer22a.html)  to README. @pseudo-rnd-thoughts
+* Fix import issue #215 @rodrigodelazcano
+
+## Version 1.1.0
+
+*Released on 2022-08-10 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v1.1.0) - [PyPI](https://pypi.org/project/minigrid/1.1.0/)*
+
+This release is compatible with Gym versions, v0.22, v0.23, v0.24 and v0.25.
+Incompatible Gym version with v0.21 due to `Env.reset(seed)`
+
+The aim of this version is primarily bug fixing, if you find that this does not work, please make an issue or put a message on the Gym discord server in the gym-minigrid channel ([https://discord.gg/nHg2JRN489](https://discord.gg/nHg2JRN489)).
+
+If you are interested in working on gym-minigrid then message me on discord, PseudoRnd
+
+### Changes
+
+- Removes compatibility with python 3.6 due to python foundation no longer supporting it @rodrigodelazcano
+- Moved `benchmark.py` and `manual_control.py` to `gym_minigrid` folder @rodrigodelazcano
+- Added `MissionSpace` that is similar to the Gym `Text` space to specify the space for all environments @rodrigodelazcano
+- Fixed `benchmark.py` and `manual_control.py` to work @rodrigodelazcano
+- Updated the metadata keys of environment `“render.mode”` to `“render_mode”` and `“render.fps”` to `“render_fps”` @saleml #194
+- Fixed the wrappers that updated the environment observation space rather than the wrapper observation space @saleml #194
+- Added wrapper `DictObservationSpaceWrapper` for changing the mission text to an embedding array. @saleml #194
+- Added support for setting a custom max_steps value in door key environment @zeionara #193
+- Removed all cases of `from XYZ import *` and `from .XYZ import ABC` in favor of absolute imports. This could cause issues for users that use `from gym_minigrid import *` @pseudo-rnd-thoughts #201
+- Rename environments and files for consistency and removed unnecessary environment classes in favor of kwargs in `gym.make` @pseudo-rnd-thoughts #202
+  - `BlockedUnlockPickup` -> `BlockedUnlockPickupEnv`
+  - `KeyCorridor` -> `KeyCorridorEnv`
+  - `LockedRoom` -> `LockedRoomEnv` and `Room` -> `LockedRoom` (this is as multiroom also contains a Room to prevent conflict changed both of their names)
+  - `Room` -> `MultiRoom` in multiroom.py
+  - `playground_v0.py` -> `playground` and `PlaygroundV0` -> `PlaygroundEnv`
+  - `Unlock` -> `UnlockEnv`
+  - `UnlockPickup` -> `UnlockPickupEnv`
+- Added minimal type checking with pyright @rodrigodelazcano
+- Register environments with entrypoint @rodrigodelazcano
+
+```default
+# Old
 import gym_minigrid
 import gym
 env = gym.make('MiniGrid-PutNear-6x6-N2-v0')
@@ -421,17 +439,7 @@ env = gym.make('gym_minigrid:MiniGrid-PutNear-6x6-N2-v0')
     
 # New
 import gym
-env = gym.make('MiniGrid-PutNear-6x6-N2-v0')"><pre><span class="pl-c"># Old</span>
-<span class="pl-k">import</span> <span class="pl-s1">gym_minigrid</span>
-<span class="pl-k">import</span> <span class="pl-s1">gym</span>
-<span class="pl-s1">env</span> <span class="pl-c1">=</span> <span class="pl-s1">gym</span>.<span class="pl-c1">make</span>(<span class="pl-s">'MiniGrid-PutNear-6x6-N2-v0'</span>)
-<span class="pl-c"># or</span>
-<span class="pl-k">import</span> <span class="pl-s1">gym</span>
-<span class="pl-s1">env</span> <span class="pl-c1">=</span> <span class="pl-s1">gym</span>.<span class="pl-c1">make</span>(<span class="pl-s">'gym_minigrid:MiniGrid-PutNear-6x6-N2-v0'</span>)
-    
-<span class="pl-c"># New</span>
-<span class="pl-k">import</span> <span class="pl-s1">gym</span>
-<span class="pl-s1">env</span> <span class="pl-c1">=</span> <span class="pl-s1">gym</span>.<span class="pl-c1">make</span>(<span class="pl-s">'MiniGrid-PutNear-6x6-N2-v0'</span>)</pre></div>
-<ul>
-<li>Fixed <code>FlatObsWrapper</code> to contain “,” and increase the <code>numCharCodes=28</code> <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/saleml/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/saleml">@saleml</a> <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1327586582" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/Minigrid/issues/207" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/Minigrid/pull/207/hovercard" href="https://github.com/Farama-Foundation/Minigrid/pull/207">#207</a></li>
-</ul>
+env = gym.make('MiniGrid-PutNear-6x6-N2-v0')
+```
+
+- Fixed `FlatObsWrapper` to contain “,” and increase the `numCharCodes=28` @saleml #207
