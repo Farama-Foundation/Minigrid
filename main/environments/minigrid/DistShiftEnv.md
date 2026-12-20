@@ -5,7 +5,7 @@
 |                   |                                                                                                                                                                 |
 |-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                                   |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function DistShiftEnv._gen_mission at 0x7f69c8fa7100>, None))` |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function DistShiftEnv._gen_mission at 0x7fa0353cf100>, None))` |
 | Creation          | `gymnasium.make("MiniGrid-DistShift2-v0")`                                                                                                                      |
 
 ## Description
