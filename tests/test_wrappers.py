@@ -845,6 +845,33 @@ def test_dict_observation_space_doesnt_clash_with_one_hot():
     env.close()
 
 
+def test_dict_observation_space_wrapper_keeps_extra_keys():
+    env = DictObservationSpaceWrapper(
+        DirectionObsWrapper(gym.make("MiniGrid-Empty-5x5-v0"))
+    )
+    assert "goal_direction" in env.observation_space.spaces
+    obs, _ = env.reset(seed=0)
+    assert env.observation_space.contains(obs)
+    for action in (2, 0, 1):
+        obs, _, _, _, _ = env.step(action)
+        assert env.observation_space.contains(obs)
+    env.close()
+
+
+def test_dict_observation_space_wrapper_plain_env_space():
+    inner = gym.make("MiniGrid-Empty-5x5-v0")
+    env = DictObservationSpaceWrapper(inner)
+    expected = gym.spaces.Dict(
+        {
+            "image": inner.observation_space["image"],
+            "direction": gym.spaces.Discrete(4),
+            "mission": gym.spaces.MultiDiscrete([52] * 50),
+        }
+    )
+    assert env.observation_space == expected
+    env.close()
+
+
 @pytest.mark.parametrize("action, reward, terminated", [(0, -2, False), (2, -1, True)])
 def test_no_death_absolute_moves(action, reward, terminated):
     base = gym.make("MiniGrid-Dynamic-Obstacles-5x5-v0")
