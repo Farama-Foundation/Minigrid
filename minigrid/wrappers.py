@@ -479,7 +479,7 @@ class DictObservationSpaceWrapper(ObservationWrapper):
 
         self.observation_space = spaces.Dict(
             {
-                "image": env.observation_space["image"],
+                **env.observation_space.spaces,
                 "direction": spaces.Discrete(4),
                 "mission": spaces.MultiDiscrete(
                     [num_mission_values] * max_words_in_mission
