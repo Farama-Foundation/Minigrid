@@ -18,6 +18,7 @@ To suggest another project or update an entry, [open a pull request](https://git
 
 - [NAVIX](https://github.com/epignatelli/navix) reimplements Minigrid environments in JAX so you can run many environments in parallel on a GPU.
 - [EnvPool](https://envpool.readthedocs.io/en/latest/env/minigrid.html) provides C++ implementations of Minigrid and BabyAI environments for batched simulation on CPUs.
+- [minigrid-rs](https://github.com/BetaNow/minigrid-rs) speeds up the existing Minigrid and BabyAI environments in place: it computes steps and observations in Rust with the same results as Minigrid, and provides a vector environment that steps many environments in one call.
 
 ## Training and Datasets
 

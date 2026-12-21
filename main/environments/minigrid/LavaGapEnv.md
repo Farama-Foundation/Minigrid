@@ -5,7 +5,7 @@
 |                   |                                                                                                                                                                    |
 |-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                                      |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function LavaGapEnv._gen_mission_lava at 0x7fc86abfccc0>, None))` |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function LavaGapEnv._gen_mission_lava at 0x7fa2ffe3ccc0>, None))` |
 | Creation          | `gymnasium.make("MiniGrid-LavaGapS7-v0")`                                                                                                                          |
 
 ## Description
