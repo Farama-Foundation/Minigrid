@@ -5,7 +5,7 @@
 |                   |                                                                                                                                                           |
 |-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                             |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function WFCEnv._gen_mission at 0x7f661f3c9c60>, None))` |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function WFCEnv._gen_mission at 0x7fc8695b5bc0>, None))` |
 | Creation          | `gymnasium.make("MiniGrid-WFC-ObstaclesBlackdots-v0")`                                                                                                    |
 
 ## Description
