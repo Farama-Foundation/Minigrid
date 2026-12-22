@@ -5,7 +5,7 @@
 |                   |                                                                                                                                                                            |
 |-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                                              |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function ObstructedMazeEnv._gen_mission at 0x7fa2ffe3e2a0>, [['blue']]))` |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function ObstructedMazeEnv._gen_mission at 0x7f45476122a0>, [['blue']]))` |
 | Creation          | `gymnasium.make("MiniGrid-ObstructedMaze-Full-v0")` (deprecated)                                                                                                           |
 
 A blue ball is hidden in one of the 4 corners of a 3x3 maze. Doors
