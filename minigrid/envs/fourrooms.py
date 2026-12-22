@@ -109,17 +109,20 @@ class FourRoomsEnv(MiniGridEnv):
                     pos = (self._rand_int(xL + 1, xR), yB)
                     self.grid.set(*pos, None)
 
-        # Randomize the player start position and orientation
+        # A fixed agent clears its cell, so set it before a fixed goal
         if self._agent_default_pos is not None:
             self.agent_pos = self._agent_default_pos
             self.grid.set(*self._agent_default_pos, None)
             # assuming random start direction
             self.agent_dir = self._rand_int(0, 4)
-        else:
-            self.place_agent()
 
         if self._goal_default_pos is not None:
             goal = Goal()
             self.put_obj(goal, *self._goal_default_pos)
-        else:
+
+        # Place a random agent after a fixed goal, so it cannot start on it
+        if self._agent_default_pos is None:
+            self.place_agent()
+
+        if self._goal_default_pos is None:
             self.place_obj(Goal())
