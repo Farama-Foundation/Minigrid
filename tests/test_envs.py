@@ -17,6 +17,7 @@ from minigrid.core.constants import OBJECT_TO_IDX
 from minigrid.core.grid import Grid
 from minigrid.core.mission import MissionSpace
 from minigrid.core.world_object import Ball, Door, Goal, Key, Wall
+from minigrid.envs import MemoryEnv
 from tests.utils import all_testing_env_specs, assert_equals
 
 CHECK_ENV_IGNORE_WARNINGS = [
@@ -621,3 +622,24 @@ def test_fourrooms_goal_position(goal_pos):
         assert goals[0] == goal_pos
     assert tuple(goal.init_pos) == goals[0]
     assert tuple(goal.cur_pos) == goals[0]
+
+
+def test_memory_env_default_size():
+    """MemoryEnv() should reset, with the layout of MiniGrid-MemoryS7-v0"""
+    env = MemoryEnv()
+    obs, _ = env.reset(seed=0)
+
+    registered = gym.make("MiniGrid-MemoryS7-v0").unwrapped
+    registered_obs, _ = registered.reset(seed=0)
+
+    assert env.grid == registered.grid
+    assert_equals(obs, registered_obs)
+    env.close()
+    registered.close()
+
+
+@pytest.mark.parametrize("size", [4, 8, 10])
+def test_memory_env_even_size(size):
+    """An even size should be rejected when the environment is created"""
+    with pytest.raises(ValueError, match="odd size"):
+        MemoryEnv(size=size)
