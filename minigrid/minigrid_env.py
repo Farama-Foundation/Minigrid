@@ -664,7 +664,7 @@ class MiniGridEnv(gym.Env):
 
         return obs
 
-    def get_pov_render(self, tile_size):
+    def get_pov_render(self, tile_size, highlight=True):
         """
         Render an agent's POV observation for visualization
         """
@@ -675,7 +675,7 @@ class MiniGridEnv(gym.Env):
             tile_size,
             agent_pos=(self.agent_view_size // 2, self.agent_view_size - 1),
             agent_dir=3,
-            highlight_mask=vis_mask,
+            highlight_mask=vis_mask if highlight else None,
         )
 
         return img
@@ -749,7 +749,7 @@ class MiniGridEnv(gym.Env):
         """
 
         if agent_pov:
-            return self.get_pov_render(tile_size)
+            return self.get_pov_render(tile_size, highlight=highlight)
         else:
             return self.get_full_render(highlight, tile_size)
 
