@@ -10,7 +10,7 @@ lastpage:
 ```
 
 ```{project-heading}
-Minigrid contains simple and easily configurable grid world environments to conduct Reinforcement Learning research. This library was previously known as gym-minigrid.
+Lightweight, configurable grid worlds for reinforcement learning.
 ```
 
 ```{figure} ../figures/door-key-curriculum.gif
@@ -19,7 +19,7 @@ Minigrid contains simple and easily configurable grid world environments to cond
    :height: 350
 ```
 
-This library contains a collection of 2D grid-world environments with goal-oriented tasks. The agent in these environments is a triangle-like agent with a discrete action space. The tasks involve solving different maze maps and interacting with different objects such as doors, keys, or boxes.  The design of the library is meant to be simple, fast, and easily customizable.
+Minigrid, formerly gym-minigrid, provides 2D grid worlds with goal-oriented tasks. The agent in these environments is a triangle-like agent with a discrete action space. The tasks involve solving different maze maps and interacting with different objects such as doors, keys, or boxes.  The design of the library is meant to be simple, fast, and easily customizable.
 
 In addition, the environments found in the [BabyAI](https://github.com/mila-iqia/babyai) repository have been included in Minigrid and will be further maintained under this library.
 
@@ -85,5 +85,7 @@ environments/wfc/index
 :caption: Development
 
 release_notes
-Github <https://github.com/Farama-Foundation/MiniGrid>
+GitHub <https://github.com/Farama-Foundation/Minigrid>
+Contribute to the Docs <https://github.com/Farama-Foundation/Minigrid/blob/main/docs/README.md>
+Farama Discord <https://discord.gg/PfR7a79FpQ>
 ```
