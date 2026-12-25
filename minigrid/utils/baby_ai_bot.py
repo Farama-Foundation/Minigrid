@@ -500,27 +500,34 @@ class ExploreSubgoal(Subgoal):
             )
             return None
 
-        # Find the closest unlocked unopened door
+        # While looking for an unlocked door, remember which keys we can reach.
+        available_keys = set()
+        if self.carrying and self.carrying.type == "key":
+            available_keys.add(self.carrying.color)
+
         def unopened_unlocked_door(pos, cell):
+            if cell and cell.type == "key":
+                available_keys.add(cell.color)
             return (
                 cell and cell.type == "door" and not cell.is_locked and not cell.is_open
             )
 
-        # Find the closest unopened door
-        def unopened_door(pos, cell):
-            return cell and cell.type == "door" and not cell.is_open
+        def unlockable_door(pos, cell):
+            return (
+                cell
+                and cell.type == "door"
+                and cell.is_locked
+                and cell.color in available_keys
+            )
 
-        # Try to find an unlocked door first.
-        # We do this because otherwise, opening a locked door as
-        # a subgoal may try to open the same door for exploration,
-        # resulting in an infinite loop.
         _, door_pos, _ = self.bot._shortest_path(
             unopened_unlocked_door, try_with_blockers=True
         )
         if not door_pos:
-            # Try to find a locker door if an unlocked one is not available.
+            # In UnlockToUnlock, the nearest door's key can be behind another
+            # locked door. Choosing it again while looking for its key loops.
             _, door_pos, _ = self.bot._shortest_path(
-                unopened_door, try_with_blockers=True
+                unlockable_door, try_with_blockers=True
             )
 
         # Open the door
@@ -540,7 +547,7 @@ class ExploreSubgoal(Subgoal):
             self.bot.stack.append(GoNextToSubgoal(self.bot, door_obj, reason="Open"))
             return
 
-        assert False, "0nothing left to explore"
+        assert False, "nothing left to explore"
 
     def is_exploratory(self):
         return True
