@@ -4,7 +4,7 @@ This library contains a collection of 2D grid-world environments with goal-orien
 
 In addition, the environments found in the [BabyAI](https://github.com/mila-iqia/babyai) repository have been included in Minigrid and will be further maintained under this library.
 
-The Gymnasium interface allows to initialize and interact with the Minigrid default environments as follows:
+Use the Gymnasium API to initialize and interact with Minigrid environments:
 
 ```python
 import gymnasium as gym
@@ -12,7 +12,7 @@ import minigrid
 env = gym.make("MiniGrid-Empty-5x5-v0", render_mode="human")
 observation, info = env.reset(seed=42)
 for _ in range(1000):
-   action = policy(observation)  # User-defined policy function
+   action = env.action_space.sample()  # Replace with your policy.
    observation, reward, terminated, truncated, info = env.step(action)
 
    if terminated or truncated:
