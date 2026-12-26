@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import itertools
 import json
 import pickle
 import re
@@ -410,6 +411,40 @@ def test_mission_space_placeholder_sharing_last_character():
 
     assert mission_space.contains("Get the red ball.")
     assert mission_space.contains("Get the d key.")
+
+
+@pytest.mark.parametrize(
+    "mission_func, placeholders, invalid_mission",
+    [
+        pytest.param(
+            lambda color: f"open the red door with the {color} key",
+            [["red", "blue"]],
+            "open the blue door with the red key",
+            id="value-in-fixed-text",
+        ),
+        pytest.param(
+            lambda obj_type: f"put the {obj_type} on the keyboard",
+            [["ball", "key"]],
+            "put the box on the keyboard",
+            id="value-inside-fixed-word",
+        ),
+        pytest.param(
+            lambda color: f"take the {color} key to the {color} door",
+            [["red", "blue"]],
+            "take the red key to the blue door",
+            id="placeholder-used-twice",
+        ),
+    ],
+)
+def test_mission_space_contains_every_mission(
+    mission_func, placeholders, invalid_mission
+):
+    """Missions are members even if their fixed text or placeholders repeat a value."""
+    mission_space = MissionSpace(mission_func, placeholders)
+
+    for values in itertools.product(*placeholders):
+        assert mission_space.contains(mission_func(*values))
+    assert not mission_space.contains(invalid_mission)
 
 
 def test_mission_space():
