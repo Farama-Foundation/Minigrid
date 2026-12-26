@@ -168,8 +168,8 @@ class FindObjS5(RoomGridLevel):
 
     def gen_mission(self):
         # Add a random object to a random room
-        i = self._rand_int(0, self.num_rows)
-        j = self._rand_int(0, self.num_cols)
+        i = self._rand_int(0, self.num_cols)
+        j = self._rand_int(0, self.num_rows)
         obj, _ = self.add_object(i, j)
         self.place_agent(1, 1)
         self.connect_all()
