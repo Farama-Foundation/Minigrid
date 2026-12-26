@@ -580,6 +580,8 @@ class FlatObsWrapper(ObservationWrapper):
     """
     Encode mission strings using a one-hot scheme,
     and combine these with observed images into one flat array.
+    The flat space preserves the image bounds, including negative values
+    from :class:`SymbolicObsWrapper`.
 
     This wrapper is not applicable to BabyAI environments, given that these have their own language component.
 
@@ -600,12 +602,11 @@ class FlatObsWrapper(ObservationWrapper):
         self.maxStrLen = maxStrLen
         self.numCharCodes = 28
 
-        img_size = np.prod(env.observation_space["image"].shape)
-        self.observation_space = spaces.Box(
-            low=0,
-            high=255,
-            shape=(img_size + self.numCharCodes * self.maxStrLen,),
-            dtype="uint8",
+        mission_space = spaces.Box(
+            low=0, high=255, shape=(self.numCharCodes * self.maxStrLen,), dtype="uint8"
+        )
+        self.observation_space = spaces.flatten_space(
+            spaces.Tuple((env.observation_space["image"], mission_space))
         )
 
         self.cachedStr: str = None

@@ -665,6 +665,24 @@ def test_direction_obs_wrapper_seeding(env_id):
     assert np.array_equal(images[0], plain_obs["image"])
 
 
+@pytest.mark.parametrize("symbolic", [False, True])
+def test_flat_obs_wrapper_image_space(symbolic):
+    env = gym.make("MiniGrid-Empty-5x5-v0")
+    if symbolic:
+        env = SymbolicObsWrapper(env)
+    env = FlatObsWrapper(env)
+    try:
+        initial, _ = env.reset(seed=42)
+        following, *_ = env.step(Actions.forward)
+        for obs in (initial, following):
+            assert env.observation_space.contains(obs)
+            assert obs.dtype == (np.int64 if symbolic else np.uint8)
+            if symbolic:
+                assert -1 in obs
+    finally:
+        env.close()
+
+
 @pytest.mark.parametrize("env_id", ["MiniGrid-DistShift1-v0"])
 def test_symbolic_obs_wrapper(env_id):
     env = gym.make(env_id)
