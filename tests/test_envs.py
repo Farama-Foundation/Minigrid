@@ -621,3 +621,15 @@ def test_fourrooms_goal_position(goal_pos):
         assert goals[0] == goal_pos
     assert tuple(goal.init_pos) == goals[0]
     assert tuple(goal.cur_pos) == goals[0]
+
+
+def test_fourrooms_agent_does_not_start_on_fixed_goal():
+    """A random agent start should skip the cell of a fixed goal"""
+    goal_pos = (16, 16)
+    env = gym.make("MiniGrid-FourRooms-v0", goal_pos=goal_pos).unwrapped
+
+    # Without the fix, about 1 seed in 260 starts on the goal, the first at 697
+    for seed in range(1000):
+        env.reset(seed=seed)
+        assert env.grid.get(*env.agent_pos) is None, f"seed {seed}"
+        assert env.grid.get(*goal_pos).type == "goal"
