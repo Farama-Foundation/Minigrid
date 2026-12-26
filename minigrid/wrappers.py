@@ -804,6 +804,11 @@ class SymbolicObsWrapper(ObservationWrapper):
 
         width, height = self.env.unwrapped.width, self.env.unwrapped.height
 
+        # Keep the coordinate planes fixed and copy them for each observation.
+        grid = np.zeros((3, width, height), dtype=SYMBOLIC_OBS_DTYPE)
+        grid[:2] = np.mgrid[:width, :height]
+        self._grid_template = grid.transpose(1, 2, 0)
+
         low = np.zeros((width, height, 3), dtype=SYMBOLIC_OBS_DTYPE)
         low[:, :, 2] = -1
         high = np.empty((width, height, 3), dtype=SYMBOLIC_OBS_DTYPE)
@@ -828,14 +833,11 @@ class SymbolicObsWrapper(ObservationWrapper):
             ]
         )
         agent_pos = self.env.unwrapped.agent_pos
-        ncol, nrow = self.unwrapped.width, self.unwrapped.height
-        grid = np.mgrid[:ncol, :nrow]
-        _objects = np.transpose(objects.reshape(1, nrow, ncol), (0, 2, 1))
-
-        grid = np.concatenate([grid, _objects])
-        grid = np.transpose(grid, (1, 2, 0))
+        grid = self._grid_template.copy(order="K")
+        width, height, _ = grid.shape
+        grid[:, :, 2] = objects.reshape(height, width).T
         grid[agent_pos[0], agent_pos[1], 2] = OBJECT_TO_IDX["agent"]
-        obs["image"] = grid.astype(SYMBOLIC_OBS_DTYPE)
+        obs["image"] = grid
 
         return obs
 

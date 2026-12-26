@@ -684,7 +684,14 @@ def test_symbolic_obs_wrapper(env_id):
         == np.array([goal_pos[0], goal_pos[1], OBJECT_TO_IDX["goal"]])
     )
 
+    previous_image = obs["image"]
+    previous_image.fill(-1)
     obs, _, _, _, _ = env.step(2)
+    assert np.all(previous_image == -1)
+    x, y = np.indices((env.unwrapped.width, env.unwrapped.height))
+    assert np.array_equal(obs["image"][:, :, 0], x)
+    assert np.array_equal(obs["image"][:, :, 1], y)
+
     agent_pos = env.unwrapped.agent_pos
     goal_pos = env.unwrapped.goal_pos
 
