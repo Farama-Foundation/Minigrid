@@ -875,6 +875,11 @@ class NoDeath(Wrapper):
     Wrapper to prevent death in specific cells (e.g., lava cells).
     Instead of dying, the agent will receive a negative reward.
 
+    When wrapping :class:`MoveActionWrapper` directly or through wrappers
+    that pass actions and the action space through unchanged, collisions
+    are checked in the requested direction. Apply :class:`StochasticActionWrapper`
+    outermost so that both wrappers receive the same action.
+
     Example:
         >>> import gymnasium as gym
         >>> from minigrid.wrappers import NoDeath
@@ -922,14 +927,27 @@ class NoDeath(Wrapper):
         self.death_cost = death_cost
         self.no_death_types = no_death_types
 
+        # Look through wrappers that pass actions through, such as TimeLimit.
+        while (
+            isinstance(env, Wrapper)
+            and not isinstance(env, ActionWrapper)
+            and env.action_space is env.env.action_space
+        ):
+            env = env.env
+        self._absolute_moves = isinstance(env, MoveActionWrapper)
+
     def step(self, action):
-        # In Dynamic-Obstacles, obstacles move after the agent moves,
-        # so we need to check for collision before self.env.step()
-        front_cell = self.unwrapped.grid.get(*self.unwrapped.front_pos)
+        # Dynamic Obstacles checks the destination before the obstacles move.
+        # MoveActionWrapper will turn the agent as part of this same step.
+        target = None
+        if self._absolute_moves:
+            if self.action_space.contains(action) and int(action) < len(DIR_TO_VEC):
+                target = self.unwrapped.agent_pos + DIR_TO_VEC[int(action)]
+        elif action == self.unwrapped.actions.forward:
+            target = self.unwrapped.front_pos
+        front_cell = self.unwrapped.grid.get(*target) if target is not None else None
         going_to_death = (
-            action == self.unwrapped.actions.forward
-            and front_cell is not None
-            and front_cell.type in self.no_death_types
+            front_cell is not None and front_cell.type in self.no_death_types
         )
 
         obs, reward, terminated, truncated, info = self.env.step(action)

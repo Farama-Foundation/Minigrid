@@ -872,6 +872,36 @@ def test_dict_observation_space_wrapper_plain_env_space():
     env.close()
 
 
+@pytest.mark.parametrize("action, reward, terminated", [(0, -2, False), (2, -1, True)])
+def test_no_death_absolute_moves(action, reward, terminated):
+    base = gym.make("MiniGrid-Dynamic-Obstacles-5x5-v0")
+    with NoDeath(MoveActionWrapper(base), ("ball",)) as env:
+        env.reset(seed=0)
+        # The agent faces a ball to the right and has a wall to the left.
+        assert base.unwrapped.grid.get(2, 1).type == "ball"
+        obs, actual_reward, actual_terminated, truncated, _ = env.step(action)
+        assert actual_reward == reward
+        assert actual_terminated == terminated
+        assert not truncated
+        assert obs["direction"] == action
+        assert base.unwrapped.step_count == 1
+
+
+def test_no_death_blocked_absolute_move():
+    base = gym.make("MiniGrid-Dynamic-Obstacles-5x5-v0")
+    moves = MoveActionWrapper(base)
+    timed = gym.wrappers.TimeLimit(moves, max_episode_steps=1)
+    with NoDeath(FullyObsWrapper(timed), ("wall",)) as env:
+        env.reset(seed=0)
+        before = base.unwrapped.agent_pos
+        # Turning up targets a wall, while the agent initially faces a ball.
+        obs, reward, terminated, truncated, _ = env.step(3)
+        assert reward == -2 and not terminated and truncated
+        assert obs["direction"] == 3
+        np.testing.assert_array_equal(base.unwrapped.agent_pos, before)
+        assert env.observation_space.contains(obs)
+
+
 def test_no_death_wrapper():
     death_cost = -1
 
