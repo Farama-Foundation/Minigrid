@@ -78,19 +78,19 @@
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <meta name="color-scheme" content="light dark">
     <meta name="description" content="Minigrid contains simple and easily configurable grid world environments to conduct Reinforcement Learning research. This library was previously known as gym-minigrid.">
-    <meta property="og:title" content="Minigrid Documentation" />
+    <meta property="og:title" content="Blocked Unlock Pickup" />
     <meta property="og:type" content="website" />
     <meta property="og:description" content="Minigrid contains simple and easily configurable grid world environments to conduct Reinforcement Learning research. This library was previously known as gym-minigrid." />
-    <meta property="og:url" content="https://minigrid.farama.org/environments/babyai/BlockedUnlockPickup/" /><meta property="og:image" content="https://minigrid.farama.org//_static/img/minigrid-github.png" /><meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta property="og:url" content="https://minigrid.farama.org/environments/babyai/BlockedUnlockPickup/" /><meta property="og:image" content="https://minigrid.farama.org/_static/img/minigrid-github.png" /><meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width, initial-scale=1" />
 
 <link rel="alternate" type="text/markdown" href="../BlockedUnlockPickup.md" /><link rel="index" title="Index" href="../../../genindex/" /><link rel="search" title="Search" href="../../../search/" /><link rel="next" title="Unlock To Unlock" href="../UnlockToUnlock/" /><link rel="prev" title="Unlock Pickup" href="../UnlockPickup/" />
         <link rel="canonical" href="https://minigrid.farama.org/environments/babyai/BlockedUnlockPickup/" />
 
-    <link rel="shortcut icon" href="../../../_static/minigrid-favicon.svg"/><!-- Generated with Sphinx 9.2.0 and Celshast 0.0.4 -->
+    <link rel="shortcut icon" href="../../../_static/minigrid-favicon.svg"/><!-- Generated with Sphinx 9.2.0 and Celshast 0.0.5 -->
         <title>Blocked Unlock Pickup - Minigrid Documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/styles/celshast.css?v=c1bb3f29" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/styles/celshast-extensions.css?v=229a3378" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/celshast.css?v=b3f69a25" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/celshast-extensions.css?v=e06adabd" />
     
     
 
@@ -116,12 +116,21 @@
     }
   }
 </style></head>
-  <body>
+  <body data-theme="auto">
+    <script>
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.body.dataset.theme = theme;
+      } catch {
+        // Storage may be blocked. The system preference still works.
+      }
+    </script>
+    <a class="skip-link" href="#celshast-main">Skip to content</a>
     <header class="farama-header" aria-label="Farama header">
       <div class="farama-header__container">
         <div class="farama-header__left--mobile">
           <label class="nav-overlay-icon" for="__navigation">
-            <div class="visually-hidden">Toggle site navigation sidebar</div>
+            <span class="visually-hidden">Toggle site navigation</span>
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <defs></defs>
               <line x1="0.5" y1="4" x2="23.5" y2="4"></line>
@@ -132,27 +141,28 @@
         </div>
         <div class="farama-header__left farama-header__center--mobile">
           <a href="../../../">
-              <img class="farama-header__logo only-light" src="../../../_static/img/minigrid.svg" alt="Light Logo"/>
-              <img class="farama-header__logo only-dark" src="../../../_static/img/minigrid-white.svg" alt="Dark Logo"/>
+              <img class="farama-header__logo only-light" src="../../../_static/img/minigrid.svg" alt=""/>
+              <img class="farama-header__logo only-dark" src="../../../_static/img/minigrid-white.svg" alt=""/>
             <span class="farama-header__title">Minigrid Documentation</span>
           </a>
         </div>
         <div class="farama-header__right">
+          <noscript><a href="https://farama.org">Farama</a></noscript>
           <div class="farama-header-menu">
-            <button class="farama-header-menu__btn" aria-label="Open Farama Menu" aria-expanded="false" aria-haspopup="true" aria-controls="farama-menu">
-              <img class="farama-black-logo-invert" src="../../../_static/img/farama-logo-header.svg">
-              <svg viewBox="0 0 24 24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <button class="farama-header-menu__btn" aria-label="Open Farama menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="farama-menu">
+              <img class="farama-black-logo-invert" src="../../../_static/img/farama-logo-header.svg" alt="">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <polyline style="stroke-linecap: round; stroke-linejoin: round; fill: none; stroke-width: 2px;" points="1 7 12 18 23 7"></polyline>
               </svg>
             </button>
-            <div class="farama-header-menu-container farama-hidden" aria-hidden="true" id="farama-menu">
+            <dialog class="farama-header-menu-container" aria-label="Farama Foundation" id="farama-menu">
               <div class="farama-header-menu__header">
                 <a href="https://farama.org">
-                  <img class="farama-header-menu__logo farama-white-logo-invert" src="../../../_static/img/farama_solid_white.svg" alt="Farama Foundation logo">
+                  <img class="farama-header-menu__logo farama-white-logo-invert" src="../../../_static/img/farama_solid_white.svg" alt="">
                   <span>Farama Foundation</span>
                 </a>
                 <div class="farama-header-menu-header__right">
-                  <button id="farama-close-menu">
+                  <button id="farama-close-menu" aria-label="Close Farama menu" autofocus>
                     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor"
                       stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-close">
                       <line x1="3" y1="21" x2="21" y2="3"></line>
@@ -162,18 +172,14 @@
                 </div>
               </div>
               <div class="farama-header-menu__body">
-                <!-- Response from farama.org/api/projects.json -->
+                <a href="https://farama.org">Browse Farama projects</a>
               </div>
-            </div>
+            </dialog>
           </div>
         </div>
       </div>
     </header>
 
-    
-    <script>
-      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
-    </script>
     
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
@@ -247,37 +253,13 @@
 </label>
 
 <div class="page">
-  <!--<header class="mobile-header">
-    <div class="header-left">
-      <label class="nav-overlay-icon" for="__navigation">
-        <div class="visually-hidden">Toggle site navigation sidebar</div>
-        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
-      </label>
-    </div>
-    <div class="header-center">
-      <a href="../../../"><div class="brand">Minigrid Documentation</div></a>
-    </div>
-    <div class="header-right">
-      <div class="theme-toggle-container theme-toggle-header">
-        <button class="theme-toggle">
-          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
-          <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
-          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
-          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
-        </button>
-      </div>
-      <label class="toc-overlay-icon toc-header-icon" for="__toc">
-        <div class="visually-hidden">Toggle table of contents sidebar</div>
-        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
-      </label>
-    </div>
-  </header>-->
-  <aside class="sidebar-drawer">
+  <aside class="sidebar-drawer" id="site-navigation" aria-label="Site navigation">
     <div class="sidebar-container">
       
-      <div class="sidebar-sticky"><a class="farama-sidebar__title" href="../../../">
-      <img class="farama-header__logo only-light" src="../../../_static/img/minigrid.svg" alt="Light Logo"/>
-      <img class="farama-header__logo only-dark" src="../../../_static/img/minigrid-white.svg" alt="Dark Logo"/>
+      <div class="sidebar-sticky">
+        <button class="drawer-close" aria-label="Close navigation">&times;</button><a class="farama-sidebar__title" href="../../../">
+      <img class="farama-header__logo only-light" src="../../../_static/img/minigrid.svg" alt=""/>
+      <img class="farama-header__logo only-dark" src="../../../_static/img/minigrid-white.svg" alt=""/>
     <span class="farama-header__title">Minigrid Documentation</span>
   </a><form class="sidebar-search-container" method="get" action="../../../search/" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -296,7 +278,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Wrappers</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/wrapper/">Wrapper</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle navigation of Wrapper</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/wrapper/">Wrapper</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="visually-hidden">Toggle navigation of Wrapper</span><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../api/wrappers/">Action Bonus</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../api/wrappers/#dict-observation-space">Dict Observation Space</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../api/wrappers/#direction-obs">Direction Obs</a></li>
@@ -319,7 +301,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Environments</span></p>
 <ul class="current">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../minigrid/">Minigrid Environments</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle navigation of Minigrid Environments</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../minigrid/">Minigrid Environments</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="visually-hidden">Toggle navigation of Minigrid Environments</span><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../minigrid/BlockedUnlockPickupEnv/">Blocked Unlock Pickup</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../minigrid/CrossingEnv/">Crossing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../minigrid/DistShiftEnv/">Dist Shift</a></li>
@@ -345,7 +327,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../minigrid/UnlockPickupEnv/">Unlock Pickup</a></li>
 </ul>
 </li>
-<li class="toctree-l1 current has-children"><a class="reference internal" href="../">BabyAI Environments</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle navigation of BabyAI Environments</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../">BabyAI Environments</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="visually-hidden">Toggle navigation of BabyAI Environments</span><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../GoToRedBallGrey/">Go To Red Ball Grey</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../GoToRedBall/">Go To Red Ball</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../GoToRedBallNoDists/">Go To Red Ball No Dists</a></li>
@@ -373,7 +355,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../UnlockLocal/">Unlock Local</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../KeyInBox/">Key In Box</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../UnlockPickup/">Unlock Pickup</a></li>
-<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Blocked Unlock Pickup</a></li>
+<li class="toctree-l2 current current-page"><a aria-current="page" class="current reference internal" href="#">Blocked Unlock Pickup</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../UnlockToUnlock/">Unlock To Unlock</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ActionObjDoor/">Action Obj Door</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../FindObjS5/">Find Obj S5</a></li>
@@ -388,7 +370,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../BossLevelNoUnlock/">Boss Level No Unlock</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../wfc/">WFC Environments</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><div class="visually-hidden">Toggle navigation of WFC Environments</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../wfc/">WFC Environments</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="visually-hidden">Toggle navigation of WFC Environments</span><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../wfc/WFCMazeSimpleEnv/">WFC Maze Simple</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../wfc/WFCDungeonMazeScaledEnv/">WFC Dungeon Maze Scaled</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../wfc/WFCRoomsFabricEnv/">WFC Rooms Fabric</a></li>
@@ -446,7 +428,7 @@
           </a>
           <div class="content-icon-container"><div class="theme-toggle-container theme-toggle-content">
               <button class="theme-toggle" title="Toggle color theme">
-                <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+                <span class="visually-hidden">Toggle color theme</span>
                 <svg class="theme-icon-when-auto">
                   <use href="#svg-sun-half"></use>
                 </svg>
@@ -459,13 +441,13 @@
               </button>
             </div>
             <label class="toc-overlay-icon toc-content-icon" for="__toc">
-              <div class="visually-hidden">Toggle table of contents sidebar</div>
+              <span class="visually-hidden">Toggle table of contents</span>
               <i class="icon"><svg>
                   <use href="#svg-toc"></use>
                 </svg></i>
             </label>
           </div>
-          <article role="main">
+          <article role="main" id="celshast-main" tabindex="-1">
             
             <section class="tex2jax_ignore mathjax_ignore" id="blocked-unlock-pickup">
 <h1>Blocked Unlock Pickup<a class="headerlink" href="#blocked-unlock-pickup" title="Link to this heading">¶</a></h1>
@@ -485,7 +467,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">Discrete(7)</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Observation Space</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Dict('direction':</span> <span class="pre">Discrete(4),</span> <span class="pre">'image':</span> <span class="pre">Box(0,</span> <span class="pre">255,</span> <span class="pre">(7,</span> <span class="pre">7,</span> <span class="pre">3),</span> <span class="pre">uint8),</span> <span class="pre">'mission':</span> <span class="pre">MissionSpace(&lt;function</span> <span class="pre">BabyAIMissionSpace._gen_mission</span> <span class="pre">at</span> <span class="pre">0x7feba2991f80&gt;,</span> <span class="pre">None))</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Dict('direction':</span> <span class="pre">Discrete(4),</span> <span class="pre">'image':</span> <span class="pre">Box(0,</span> <span class="pre">255,</span> <span class="pre">(7,</span> <span class="pre">7,</span> <span class="pre">3),</span> <span class="pre">uint8),</span> <span class="pre">'mission':</span> <span class="pre">MissionSpace(&lt;function</span> <span class="pre">BabyAIMissionSpace._gen_mission</span> <span class="pre">at</span> <span class="pre">0x7fb3c0191f80&gt;,</span> <span class="pre">None))</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Creation</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">gymnasium.make(&quot;BabyAI-BlockedUnlockPickup-v0&quot;)</span></code></p></td>
@@ -633,10 +615,11 @@ in another room</p>
           
         </footer>
       </div>
-      <aside class="toc-drawer">
+      <aside id="page-contents" aria-label="On this page" class="toc-drawer">
         
         
         <div class="toc-sticky toc-scroll">
+          <button class="drawer-close" aria-label="Close table of contents">&times;</button>
           <div class="toc-title-container">
             <span class="toc-title">
               On this page
@@ -666,55 +649,61 @@ in another room</p>
     </div>
   </div>
 </div>
-    <script>
-      const toggleMenu = () => {
-        const menuBtn = document.querySelector(".farama-header-menu__btn");
-        const menuContainer = document.querySelector(".farama-header-menu-container");
-        if (document.querySelector(".farama-header-menu").classList.contains("active")) {
-          menuBtn.setAttribute("aria-expanded", "false");
-          menuContainer.setAttribute("aria-hidden", "true");
-        } else {
-          menuBtn.setAttribute("aria-expanded", "true");
-          menuContainer.setAttribute("aria-hidden", "false");
-        }
-        document.querySelector(".farama-header-menu").classList.toggle("active");
-      }
-
-      document.querySelector(".farama-header-menu__btn").addEventListener("click", toggleMenu);
-      document.getElementById("farama-close-menu").addEventListener("click", toggleMenu);
-    </script>
-
-    <script src="../../../_static/documentation_options.js?v=ffaf48c5"></script>
-    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="../../../_static/scripts/celshast.js?v=87571037"></script>
+      <script src="../../../_static/documentation_options.js?v=ffaf48c5"></script>
+      
+    
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      
+    
+      
+      <template id="search-highlighter"><script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script></template>
+      <script>
+        (() => {
+          const script = document.getElementById("search-highlighter").content.querySelector("script");
+          const disable = () => { window.SPHINX_HIGHLIGHT_ENABLED = false; };
+          try {
+            localStorage.getItem("sphinx_highlight_terms");
+          } catch {
+            disable();
+            return;
+          }
+          script.onerror = disable;
+          script.async = false;
+          document.head.append(script);
+        })();
+      </script>
+      
+    
+      <script src="../../../_static/scripts/celshast.js?v=1225288b"></script>
+      
     
     <script defer src="https://farama.org/assets/docs/shared.js"></script>
 
     
     <script>
       const versioningConfig = {
-        githubUser: 'Farama-Foundation',
-        githubRepo: 'Minigrid',
+        githubUser: "Farama-Foundation",
+        githubRepo: "Minigrid",
       };
-      fetch('/main/_static/versioning/versioning_menu.html').then(response => {
-        if (response.status === 200) {
-            response.text().then(text => {
-                const container = document.createElement("div");
-                container.innerHTML = text;
-                document.querySelector("body").appendChild(container);
-                // innerHtml doenst evaluate scripts, we need to add them dynamically
-                Array.from(container.querySelectorAll("script")).forEach(oldScript => {
-                    const newScript = document.createElement("script");
-                    Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
-                    newScript.appendChild(document.createTextNode(oldScript.innerHTML));
-                    oldScript.parentNode.replaceChild(newScript, oldScript);
-                });
-            });
-        } else {
-            console.warn("Unable to load versioning menu", response);
-        }
-      });
+      fetch("/main/_static/versioning/versioning_menu.html")
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then(html => {
+          const template = document.createElement("template");
+          template.innerHTML = html;
+          if (!template.content.querySelector(".versions_menu")) return;
+          // Scripts in template content are inert. Activate the shared menu scripts.
+          for (const script of template.content.querySelectorAll("script")) {
+            const active = document.createElement("script");
+            active.textContent = script.textContent;
+            script.replaceWith(active);
+          }
+          const toolbar = document.querySelector(".content-icon-container");
+          (toolbar || document.body).prepend(template.content);
+        })
+        .catch(error => console.warn("Unable to load versioning menu", error));
     </script>
 
     </body>
