@@ -57,7 +57,7 @@ class MemoryEnv(MiniGridEnv):
 
     ## Registered Configurations
 
-    S: size of map SxS.
+    S: size of map SxS, which must be odd.
 
     - `MiniGrid-MemoryS17Random-v0`
     - `MiniGrid-MemoryS13Random-v0`
@@ -67,8 +67,11 @@ class MemoryEnv(MiniGridEnv):
     """
 
     def __init__(
-        self, size=8, random_length=False, max_steps: int | None = None, **kwargs
+        self, size=7, random_length=False, max_steps: int | None = None, **kwargs
     ):
+        # The hallway runs along the middle row, so the grid needs an odd height
+        if size % 2 == 0:
+            raise ValueError(f"MemoryEnv needs an odd size, got {size}")
         self.size = size
         self.random_length = random_length
 
