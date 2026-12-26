@@ -595,7 +595,7 @@ def test_fourrooms_goal_position(goal_pos):
 def test_go_to_object_reward_follows_the_moved_target():
     # The agent can pick the target up and drop it elsewhere: "done" must be
     # rewarded next to where the target is now, not where it was placed.
-    env = gym.make("MiniGrid-GoToObject-8x8-N2-v0").unwrapped
+    env = gym.make("MiniGrid-GoToObject-8x8-N2-v1").unwrapped
     env.reset(seed=1)
     old = tuple(env.target_pos)
     target = env.grid.get(*old)
@@ -623,3 +623,19 @@ def test_go_to_object_reward_follows_the_moved_target():
 
     assert done_reward(empty_neighbours(*new)[0]) > 0
     assert done_reward(empty_neighbours(*old)[0]) == 0
+
+
+@pytest.mark.parametrize(
+    "base_id", ["MiniGrid-GoToObject-6x6-N2", "MiniGrid-GoToObject-8x8-N2"]
+)
+def test_go_to_object_version_registration(base_id):
+    with pytest.warns(UserWarning, match=re.escape(f"{base_id}-v1")):
+        env = gym.make(base_id)
+    assert env.spec.id == f"{base_id}-v1"
+    env.close()
+
+    with (
+        pytest.warns(DeprecationWarning, match=re.escape(f"{base_id}-v0")),
+        pytest.raises(gym.error.DeprecatedEnv),
+    ):
+        gym.make(f"{base_id}-v0")

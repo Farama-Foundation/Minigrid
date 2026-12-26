@@ -58,8 +58,15 @@ class GoToObjectEnv(MiniGridEnv):
 
     ## Registered Configurations
 
-    - `MiniGrid-GoToObject-6x6-N2-v0`
-    - `MiniGrid-GoToObject-8x8-N2-v0`
+    - `MiniGrid-GoToObject-6x6-N2-v1`
+    - `MiniGrid-GoToObject-8x8-N2-v1`
+
+    ## Version History
+
+    - v1: The `done` action is rewarded next to where the target object is now,
+      not next to the cell it was placed in at reset, which the agent can empty
+      by picking the target up. Retired `MiniGrid-GoToObject-6x6-N2-v0` and
+      `MiniGrid-GoToObject-8x8-N2-v0`.
 
     """
 

@@ -248,12 +248,12 @@ def register_minigrid_envs():
     # ----------------------------------------
 
     register(
-        id="MiniGrid-GoToObject-6x6-N2-v0",
+        id="MiniGrid-GoToObject-6x6-N2-v1",
         entry_point="minigrid.envs:GoToObjectEnv",
     )
 
     register(
-        id="MiniGrid-GoToObject-8x8-N2-v0",
+        id="MiniGrid-GoToObject-8x8-N2-v1",
         entry_point="minigrid.envs:GoToObjectEnv",
         kwargs={"size": 8, "numObjs": 2},
     )
