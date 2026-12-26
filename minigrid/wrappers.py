@@ -226,8 +226,11 @@ class ImgObsWrapper(ObservationWrapper):
 
 class OneHotPartialObsWrapper(ObservationWrapper):
     """
-    Wrapper to get a one-hot encoding of a partially observable
-    agent view as observation.
+    One-hot encode the compact grid observation.
+
+    The default partial view has 20 channels. Wrap a ``FullyObsWrapper`` to
+    encode the whole grid with 21 channels so the agent tile can represent all
+    four orientations.
 
     Example:
         >>> import gymnasium as gym
@@ -267,8 +270,14 @@ class OneHotPartialObsWrapper(ObservationWrapper):
 
         obs_shape = env.observation_space["image"].shape
 
-        # Number of bits per cell
-        num_bits = len(OBJECT_TO_IDX) + len(COLOR_TO_IDX) + len(STATE_TO_IDX)
+        num_states = len(STATE_TO_IDX)
+        wrapped = env
+        while isinstance(wrapped, gym.Wrapper):
+            if isinstance(wrapped, FullyObsWrapper):
+                num_states = max(num_states, len(DIR_TO_VEC))
+                break
+            wrapped = wrapped.env
+        num_bits = len(OBJECT_TO_IDX) + len(COLOR_TO_IDX) + num_states
 
         new_image_space = spaces.Box(
             low=0, high=255, shape=(obs_shape[0], obs_shape[1], num_bits), dtype="uint8"
