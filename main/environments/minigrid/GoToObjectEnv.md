@@ -5,7 +5,7 @@
 |                   |                                                                                                                                                                                                                                            |
 |-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                                                                                                              |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function GoToObjectEnv._gen_mission at 0x7f14b8c604a0>, [['blue', 'green', 'grey', 'purple', 'red', 'yellow'], ['key', 'ball', 'box']]))` |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function GoToObjectEnv._gen_mission at 0x7ff3e065c4a0>, [['blue', 'green', 'grey', 'purple', 'red', 'yellow'], ['key', 'ball', 'box']]))` |
 | Creation          | `gymnasium.make("MiniGrid-GoToObject-8x8-N2-v0")`                                                                                                                                                                                          |
 
 ## Description

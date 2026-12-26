@@ -5,7 +5,7 @@
 |                   |                                                                                                                                                                                                                  |
 |-------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                                                                                    |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function GoToDoorEnv._gen_mission at 0x7f14b8c600e0>, [['blue', 'green', 'grey', 'purple', 'red', 'yellow']]))` |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function GoToDoorEnv._gen_mission at 0x7ff3e065c0e0>, [['blue', 'green', 'grey', 'purple', 'red', 'yellow']]))` |
 | Creation          | `gymnasium.make("MiniGrid-GoToDoor-8x8-v0")`                                                                                                                                                                     |
 
 ## Description
