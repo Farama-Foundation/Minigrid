@@ -621,3 +621,122 @@ def test_fourrooms_goal_position(goal_pos):
         assert goals[0] == goal_pos
     assert tuple(goal.init_pos) == goals[0]
     assert tuple(goal.cur_pos) == goals[0]
+
+
+def test_putnear_toggled_target_box_gives_no_reward():
+    env = gym.make("MiniGrid-PutNear-6x6-N2-v1")
+    env.reset(seed=0)
+
+    # Pick up the blue key, toggle away the purple target box, and drop the key
+    # on the vacated target cell.
+    actions = [
+        Actions.left,
+        Actions.forward,
+        Actions.forward,
+        Actions.left,
+        Actions.pickup,
+        Actions.left,
+        Actions.forward,
+        Actions.forward,
+        Actions.left,
+        Actions.forward,
+        Actions.toggle,
+        Actions.drop,
+    ]
+    for action in actions:
+        _, reward, terminated, truncated, _ = env.step(action)
+
+    assert reward == 0
+    assert terminated is True
+    assert truncated is False
+    assert env.unwrapped.carrying is None
+    dropped = env.unwrapped.grid.get(*env.unwrapped.target_pos)
+    assert dropped is not None and dropped.type == env.unwrapped.move_type
+    env.close()
+
+
+def test_putnear_toggled_target_box_adjacent_drop_gives_no_reward():
+    env = gym.make("MiniGrid-PutNear-6x6-N2-v1")
+    env.reset(seed=0)
+
+    # Pick up the blue key, toggle away the purple target box, then turn and
+    # drop the key on a cell adjacent to the vacated target position.
+    actions = [
+        Actions.left,
+        Actions.forward,
+        Actions.forward,
+        Actions.left,
+        Actions.pickup,
+        Actions.left,
+        Actions.forward,
+        Actions.forward,
+        Actions.left,
+        Actions.forward,
+        Actions.toggle,
+        Actions.left,
+        Actions.drop,
+    ]
+    for action in actions:
+        _, reward, terminated, truncated, _ = env.step(action)
+
+    assert reward == 0
+    assert terminated is True
+    assert truncated is False
+    assert env.unwrapped.carrying is None
+    assert env.unwrapped.grid.get(*env.unwrapped.target_pos) is None
+    env.close()
+
+
+def test_putnear_intact_target_box_adjacent_drop_gives_reward():
+    env = gym.make("MiniGrid-PutNear-6x6-N2-v1")
+    env.reset(seed=0)
+
+    # Pick up the blue key and drop it adjacent to the intact purple target box.
+    actions = [
+        Actions.left,
+        Actions.forward,
+        Actions.forward,
+        Actions.left,
+        Actions.pickup,
+        Actions.left,
+        Actions.forward,
+        Actions.forward,
+        Actions.left,
+        Actions.forward,
+        Actions.left,
+        Actions.drop,
+    ]
+    for action in actions:
+        _, reward, terminated, truncated, _ = env.step(action)
+
+    assert reward > 0
+    assert terminated is True
+    assert truncated is False
+    assert env.unwrapped.carrying is None
+    target = env.unwrapped.grid.get(*env.unwrapped.target_pos)
+    assert (
+        target is not None
+        and target.type == env.unwrapped.target_type
+        and target.color == env.unwrapped.target_color
+    )
+    env.close()
+
+
+@pytest.mark.parametrize(
+    ("base_id", "expected_id"),
+    [
+        ("MiniGrid-PutNear-6x6-N2", "MiniGrid-PutNear-6x6-N2-v1"),
+        ("MiniGrid-PutNear-8x8-N3", "MiniGrid-PutNear-8x8-N3-v1"),
+    ],
+)
+def test_putnear_version_registration(base_id, expected_id):
+    with pytest.warns(UserWarning, match=re.escape(expected_id)):
+        env = gym.make(base_id)
+    assert env.spec.id == expected_id
+    env.close()
+
+    with (
+        pytest.warns(DeprecationWarning, match=re.escape(f"{base_id}-v0")),
+        pytest.raises(gym.error.DeprecatedEnv),
+    ):
+        gym.make(f"{base_id}-v0")
