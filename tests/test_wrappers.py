@@ -191,6 +191,17 @@ def test_action_bonus_counts_source_state_across_resets(action):
     env.close()
 
 
+def test_action_bonus_counts_array_and_integer_actions_together():
+    with ActionBonus(gym.make("MiniGrid-Empty-5x5-v0")) as env:
+        action = np.array(Actions.forward)
+        assert env.action_space.contains(action)
+        env.reset(seed=0)
+        assert env.step(action)[1] == 1.0
+        env.reset(seed=0)
+        assert env.step(Actions.forward)[1] == pytest.approx(1 / math.sqrt(2))
+        assert env.counts == {((1, 1), 0, Actions.forward): 2}
+
+
 @pytest.mark.parametrize("max_steps", [1, 100])
 def test_action_bonus_preserves_terminal_transition(max_steps):
     """Add the bonus without changing the underlying reward or episode flags."""

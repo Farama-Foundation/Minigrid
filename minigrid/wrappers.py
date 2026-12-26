@@ -113,7 +113,11 @@ class ActionBonus(gym.Wrapper):
     def step(self, action):
         """Steps through the environment with `action`."""
         env = self.unwrapped
-        tup = (tuple(env.agent_pos), env.agent_dir, action)
+        # Discrete accepts zero-dimensional arrays, which are unhashable.
+        action_key = action
+        if isinstance(action, np.ndarray) and action.ndim == 0:
+            action_key = action.item()
+        tup = (tuple(env.agent_pos), env.agent_dir, action_key)
 
         obs, reward, terminated, truncated, info = self.env.step(action)
 
