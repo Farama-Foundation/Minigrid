@@ -1,4 +1,4 @@
-"""Record successful DoorKey, Memory, and GoToDoor episodes for the documentation.
+"""Record successful episodes of trained policies for the documentation.
 
 Train a tabular Q-learning policy from scratch for each selected task, then
 record it on fixed seeds. Save the GIF only if every recorded episode succeeds.
@@ -191,10 +191,31 @@ def generate_gotodoor_gif(path):
         )
 
 
+def generate_redbluedoor_gif(path):
+    base_env = gym.make("MiniGrid-RedBlueDoors-6x6-v0", render_mode="rgb_array")
+    with FullyObsWrapper(base_env) as env:
+        policy = TabularPolicy(
+            (*MOVES, Actions.toggle), lambda obs, _: obs["image"].tobytes()
+        )
+        policy.train(
+            env,
+            episode_seeds=range(10_000),
+            seed=1,
+            epsilon=lambda _: 0.5,
+            learning_rate=0.5,
+            discount=0.9,
+        )
+        # Both episodes start facing the blue door, which must be opened last.
+        policy.record(
+            env, path, seeds=(10255, 11378), durations=(800, 300, 1200), caption=True
+        )
+
+
 GENERATORS = {
     "DoorKeyEnv": generate_doorkey_gif,
     "MemoryEnv": generate_memory_gif,
     "GoToDoorEnv": generate_gotodoor_gif,
+    "RedBlueDoorEnv": generate_redbluedoor_gif,
 }
 
 
@@ -205,7 +226,7 @@ if __name__ == "__main__":
         nargs="?",
         choices=[*GENERATORS, "all"],
         default="all",
-        help="Choose one environment or omit this argument to regenerate all three GIFs.",
+        help="Choose one environment or omit this argument to regenerate all GIFs.",
     )
     args = parser.parse_args()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
