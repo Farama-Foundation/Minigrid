@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import pickle
 import re
@@ -569,6 +570,36 @@ def test_hash_same_state_after_moving_back(env_id):
     assert tuple(int(x) for x in env.agent_pos) == start_pos
     assert env.agent_dir == start_dir
     assert env.hash() == start_hash
+
+
+def test_hash_unchanged_when_nothing_is_carried():
+    env = gym.make("MiniGrid-Empty-5x5-v0").unwrapped
+    env.reset(seed=0)
+
+    assert env.carrying is None
+    # An empty-handed state hashes the grid, agent position and direction only
+    expected = hashlib.sha256()
+    agent_pos = tuple(int(x) for x in env.agent_pos)
+    for item in [env.grid.encode().tolist(), agent_pos, env.agent_dir]:
+        expected.update(str(item).encode("utf8"))
+    assert env.hash() == expected.hexdigest()[:16]
+
+
+@pytest.mark.parametrize("env_id", ["MiniGrid-Empty-5x5-v0", "BabyAI-KeyInBox-v0"])
+def test_hash_differs_for_different_carried_objects(env_id):
+    env = gym.make(env_id).unwrapped
+    env.reset(seed=0)
+
+    empty_hash = env.hash()
+    env.carrying = Key("red")
+    key_hash = env.hash()
+    env.carrying = Ball("red")
+    ball_hash = env.hash()
+    env.carrying = Key("blue")
+    blue_key_hash = env.hash()
+
+    # Same grid, position and direction: only what the agent carries differs
+    assert len({empty_hash, key_hash, ball_hash, blue_key_hash}) == 4
 
 
 @pytest.mark.parametrize("goal_pos", [None, (3, 5)], ids=["random-goal", "fixed-goal"])

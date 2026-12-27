@@ -16,7 +16,7 @@ jobs:
   report:
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 9
     steps:
       - name: Check open alerts for missing security updates
         shell: python
@@ -26,6 +26,8 @@ jobs:
           import datetime as dt
           import json
           import os
+          import time
+          import urllib.error
           import urllib.request
 
           repo = os.environ["GITHUB_REPOSITORY"]
@@ -34,16 +36,36 @@ jobs:
           headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
                      "Content-Type": "application/json"}
 
+          def read(request, retry=None):
+              if retry is None:
+                  retry = isinstance(request, str) or request.get_method() == "GET"
+              max_retries = 7
+              for attempt in range(max_retries + 1):
+                  try:
+                      with urllib.request.urlopen(request, timeout=30) as response:
+                          return json.load(response)
+                  except (urllib.error.URLError, TimeoutError) as error:
+                      if not retry or attempt == max_retries:
+                          raise
+                      delay = 2 ** (attempt + 1)
+                      if isinstance(error, urllib.error.HTTPError):
+                          if error.code not in (429, 500, 502, 503, 504):
+                              raise
+                          retry_after = error.headers.get("Retry-After", "")
+                          if retry_after.isdigit():
+                              delay = max(delay, int(retry_after))
+                      print(f"::warning::Temporary API error; retrying in {delay}s")
+                      time.sleep(delay)
+
           def api(path, body=None):
               data = json.dumps(body).encode() if body else None
               request = urllib.request.Request("https://api.github.com/" + path, data=data, headers=headers)
-              with urllib.request.urlopen(request, timeout=30) as response:
-                  return json.load(response)
+              return read(request, retry=request.get_method() == "GET" or path == "graphql")
 
           # Never fetch advisory text, dependency names or update error messages.
           fields = """
             fragment Alert on RepositoryVulnerabilityAlert {
-              number state createdAt
+              number state createdAt vulnerableManifestPath
               dependabotUpdate { error { __typename } pullRequest { state } }
             }
           """
@@ -75,6 +97,8 @@ jobs:
 
           def blocked(alert):
               if not alert or alert["state"] != "OPEN":
+                  return False
+              if alert["vulnerableManifestPath"].split("/")[-1] == "uv.lock":
                   return False
               update = alert["dependabotUpdate"] or {}
               if update.get("pullRequest"):

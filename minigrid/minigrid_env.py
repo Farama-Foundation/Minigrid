@@ -158,6 +158,7 @@ class MiniGridEnv(gym.Env):
 
     def hash(self, size=16):
         """Compute a hash that uniquely identifies the current state of the environment.
+        The state is the grid, the agent position and direction, and the carried object.
         :param size: Size of the hashing
         """
         sample_hash = hashlib.sha256()
@@ -166,6 +167,10 @@ class MiniGridEnv(gym.Env):
         # array, and each prints differently, so convert it to plain ints
         agent_pos = tuple(int(x) for x in self.agent_pos)
         to_encode = [self.grid.encode().tolist(), agent_pos, self.agent_dir]
+        # What the agent carries is part of the state, but only add it when
+        # something is carried, so the hash of an empty-handed state is unchanged
+        if self.carrying is not None:
+            to_encode.append(self.carrying.encode())
         for item in to_encode:
             sample_hash.update(str(item).encode("utf8"))
 
