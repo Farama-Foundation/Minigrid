@@ -165,6 +165,10 @@ Requires the optional dependencies `imageio` and `networkx` to be installed with
 
 {generation_note}
 
+Use `size=4` or larger to fit distinct start and goal cells inside the border.
+Reset retries patterns without two connected open cells. With
+`ensure_connected=False`, any two open cells suffice.
+
 {_WFC_COMMON_DOC}
 """
 
