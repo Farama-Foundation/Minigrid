@@ -34,7 +34,7 @@ testing = [
     "pytest-xdist",
     "pytest-timeout",
     "pytest-mock",
-    "matplotlib"
+    "matplotlib>=3.8.4"
 ]
 wfc = ["networkx", "imageio>=2.31.1"]
 
