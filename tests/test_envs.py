@@ -142,6 +142,15 @@ def test_pov_render_highlight():
     assert not np.array_equal(frames[True], frames[False])
 
 
+def test_pov_render_legacy_override(monkeypatch):
+    with gym.make("MiniGrid-Empty-8x8-v0") as env:
+        env.reset(seed=0)
+        base = env.unwrapped
+        frame = base.get_pov_render(8)
+        monkeypatch.setattr(base, "get_pov_render", lambda tile_size: frame)
+        assert base.get_frame(tile_size=8, agent_pov=True) is frame
+
+
 @pytest.mark.parametrize(
     "spec", all_testing_env_specs, ids=[spec.id for spec in all_testing_env_specs]
 )

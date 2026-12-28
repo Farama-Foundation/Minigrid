@@ -749,7 +749,10 @@ class MiniGridEnv(gym.Env):
         """
 
         if agent_pov:
-            return self.get_pov_render(tile_size, highlight=highlight)
+            if highlight:
+                # Preserve compatibility with overrides that only accept tile_size.
+                return self.get_pov_render(tile_size)
+            return self.get_pov_render(tile_size, highlight=False)
         else:
             return self.get_full_render(highlight, tile_size)
 
