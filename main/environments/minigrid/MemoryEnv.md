@@ -5,7 +5,7 @@
 |                   |                                                                                                                                                              |
 |-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                                |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function MemoryEnv._gen_mission at 0x7f0832f856c0>, None))` |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function MemoryEnv._gen_mission at 0x7f4cbf6916c0>, None))` |
 | Creation          | `gymnasium.make("MiniGrid-MemoryS7-v0")`                                                                                                                     |
 
 ## Description
