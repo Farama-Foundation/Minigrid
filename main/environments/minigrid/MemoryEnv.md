@@ -5,7 +5,7 @@
 |                   |                                                                                                                                                              |
 |-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                                |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function MemoryEnv._gen_mission at 0x7f1dbf546e80>, None))` |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function MemoryEnv._gen_mission at 0x7f160b5e6f20>, None))` |
 | Creation          | `gymnasium.make("MiniGrid-MemoryS7-v0")`                                                                                                                     |
 
 ## Description
@@ -54,7 +54,7 @@ The episode ends if any one of the following conditions is met:
 
 ## Registered Configurations
 
-S: size of map SxS.
+S: size of map SxS, which must be odd.
 
 - `MiniGrid-MemoryS17Random-v0`
 - `MiniGrid-MemoryS13Random-v0`
