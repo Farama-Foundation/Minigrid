@@ -126,6 +126,32 @@ def test_render_modes(spec):
             new_env.render()
 
 
+def test_pov_render_highlight():
+    frames = {}
+    for highlight in [True, False]:
+        env = gym.make(
+            "MiniGrid-Empty-8x8-v0",
+            render_mode="rgb_array",
+            agent_pov=True,
+            highlight=highlight,
+        )
+        env.reset(seed=0)
+        frames[highlight] = env.render()
+        frame = env.unwrapped.get_frame(highlight=highlight, agent_pov=True)
+        np.testing.assert_array_equal(frame, frames[highlight])
+
+    assert not np.array_equal(frames[True], frames[False])
+
+
+def test_pov_render_legacy_override(monkeypatch):
+    with gym.make("MiniGrid-Empty-8x8-v0") as env:
+        env.reset(seed=0)
+        base = env.unwrapped
+        frame = base.get_pov_render(8)
+        monkeypatch.setattr(base, "get_pov_render", lambda tile_size: frame)
+        assert base.get_frame(tile_size=8, agent_pov=True) is frame
+
+
 @pytest.mark.parametrize(
     "spec", all_testing_env_specs, ids=[spec.id for spec in all_testing_env_specs]
 )
