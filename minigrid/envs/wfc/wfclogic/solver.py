@@ -340,7 +340,11 @@ def makeRarestPatternHeuristic(
     weights: NDArray[np.floating[Any]],
     np_random: numpy.random.Generator | None = None,
 ) -> Callable[[NDArray[np.bool_], NDArray[np.bool_]], int]:
-    """Return a function that chooses the rarest (currently least-used) pattern."""
+    """Return a function that chooses the pattern allowed in the fewest cells.
+
+    Only patterns allowed at the selected cell are candidates. Counts include
+    collapsed cells, and ties are broken uniformly at random.
+    """
     np_random: numpy.random.Generator = (
         numpy.random.default_rng() if np_random is None else np_random
     )
@@ -352,9 +356,9 @@ def makeRarestPatternHeuristic(
         # [logger.debug(e) for e in wave]
         wave_sums = numpy.sum(total_wave, (1, 2))
         # logger.debug(wave_sums)
-        selected_pattern = np_random.choice(
-            numpy.where(wave_sums == wave_sums.max())[0]
-        )
+        candidates = numpy.flatnonzero(wave)
+        counts = wave_sums[candidates]
+        selected_pattern = np_random.choice(candidates[counts == counts.min()])
         return selected_pattern
 
     return weightedPatternHeuristic
@@ -364,7 +368,11 @@ def makeMostCommonPatternHeuristic(
     weights: NDArray[np.floating[Any]],
     np_random: numpy.random.Generator | None = None,
 ) -> Callable[[NDArray[np.bool_], NDArray[np.bool_]], int]:
-    """Return a function that chooses the most common (currently most-used) pattern."""
+    """Return a function that chooses the pattern allowed in the most cells.
+
+    Only patterns allowed at the selected cell are candidates. Counts include
+    collapsed cells, and ties are broken uniformly at random.
+    """
     np_random: numpy.random.Generator = (
         numpy.random.default_rng() if np_random is None else np_random
     )
@@ -375,9 +383,9 @@ def makeMostCommonPatternHeuristic(
         logger.debug(total_wave.shape)
         # [logger.debug(e) for e in wave]
         wave_sums = numpy.sum(total_wave, (1, 2))
-        selected_pattern = np_random.choice(
-            numpy.where(wave_sums == wave_sums.min())[0]
-        )
+        candidates = numpy.flatnonzero(wave)
+        counts = wave_sums[candidates]
+        selected_pattern = np_random.choice(candidates[counts == counts.max()])
         return selected_pattern
 
     return weightedPatternHeuristic

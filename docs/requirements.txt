@@ -1,7 +1,9 @@
-sphinx
+sphinx>=9
 sphinx-notfound-page
 myst-parser
-celshast
+celshast>=0.0.4
 moviepy
 pygame
 sphinx_github_changelog
+sphinx-sitemap>=2.6
+sphinx-markdown-builder>=0.6

@@ -5,9 +5,11 @@ import re
 from itertools import chain
 
 import gymnasium
+from gymnasium.envs.registration import find_highest_version
 from tqdm import tqdm
 
 import minigrid
+from minigrid.envs import ObstructedMazeEnv
 
 # Generate env docs for bonus WFC presets
 from minigrid.envs.wfc.config import (
@@ -101,6 +103,12 @@ for env_name, env_spec in chain(
     env = env_spec.make()
 
     docstring = trim(env.unwrapped.__doc__)
+    if isinstance(env.unwrapped, ObstructedMazeEnv):
+        # The registered subclasses share the base class's configuration list.
+        _, heading, configs = trim(ObstructedMazeEnv.__doc__).partition(
+            "## Registered Configurations"
+        )
+        docstring += f"\n\n{heading}{configs}"
     docstring = _rewrite_doc_links(docstring)
 
     # minigrid.envs:Env or minigrid.envs.babyai:Env
@@ -147,12 +155,15 @@ title: {formatted_env_name}
     # Environment attributes
     action_space_table = env.action_space.__repr__().replace("\n", "")
     observation_space_table = env.observation_space.__repr__().replace("\n", "")
+    creation = f'`gymnasium.make("{env_spec.id}")`'
+    if env_spec.version != find_highest_version(env_spec.namespace, env_spec.name):
+        creation += " (deprecated)"
     env_attributes = f"""
 |   |   |
 |---|---|
 | Action Space | `{re.sub(' +', ' ', action_space_table)}` |
 | Observation Space | `{re.sub(' +', ' ', observation_space_table)}` |
-| Creation | `gymnasium.make("{env_spec.id}")` |
+| Creation | {creation} |
 """
 
     # Create Markdown file content

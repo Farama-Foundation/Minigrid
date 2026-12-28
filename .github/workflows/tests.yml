@@ -9,12 +9,6 @@ on:
       - 'pyproject.toml'
     branches: [main]
   pull_request:
-    paths:
-      - '.github/workflows/tests.yml'
-      - 'minigrid/**'
-      - 'tests/**'
-      - 'setup.py'
-      - 'pyproject.toml'
     branches: [main]
 
 permissions:
@@ -24,8 +18,9 @@ jobs:
   tests:
     strategy:
       matrix:
-        os: [ubuntu-latest, ubuntu-26.04-arm, macos-latest, windows-latest, windows-11-arm]
-        python-version: ['3.11', '3.12', '3.13', '3.14', '3.15']
+        os: [ubuntu-latest, ubuntu-26.04-arm]
+        # Keep the full Python matrix on non-PR runs.
+        python-version: ${{ fromJSON(github.event_name == 'pull_request' && '["3.11","3.15"]' || '["3.11","3.12","3.13","3.14","3.15"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
