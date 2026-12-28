@@ -394,6 +394,12 @@ class FullyObsWrapper(ObservationWrapper):
     """
     Fully observable gridworld using a compact grid encoding instead of the agent view.
 
+    The agent is encoded in place of the cell it occupies. Agent-encoded
+    observations therefore cannot be passed to ``Grid.decode`` to recover
+    the underlying cell or rendered as ordinary grid objects. Use
+    ``MiniGridEnv.get_frame`` when an RGB image is required, or retain the
+    original grid and agent state for exact replay.
+
     Example:
         >>> import gymnasium as gym
         >>> import matplotlib.pyplot as plt
