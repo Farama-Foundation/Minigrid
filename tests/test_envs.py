@@ -18,6 +18,7 @@ from minigrid.core.grid import Grid
 from minigrid.core.mission import MissionSpace
 from minigrid.core.world_object import Ball, Door, Goal, Key, Wall
 from minigrid.envs import MemoryEnv
+from minigrid.minigrid_env import MiniGridEnv
 from tests.utils import all_testing_env_specs, assert_equals
 
 CHECK_ENV_IGNORE_WARNINGS = [
@@ -147,6 +148,7 @@ def test_pov_render_resized_without_highlight():
     with gym.make("MiniGrid-Empty-8x8-v0") as env:
         env.reset(seed=0)
         base = env.unwrapped
+        assert isinstance(base, MiniGridEnv)
         grid, _ = base.gen_obs_grid(5)
         expected = grid.render(8, agent_pos=(2, 4), agent_dir=3)
 

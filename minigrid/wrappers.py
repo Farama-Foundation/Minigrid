@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+from inspect import signature
 from typing import Any
 
 import gymnasium as gym
@@ -16,6 +17,7 @@ from minigrid.core.constants import (
     STATE_TO_IDX,
 )
 from minigrid.core.world_object import Goal
+from minigrid.minigrid_env import MiniGridEnv
 
 
 class ReseedWrapper(Wrapper):
@@ -359,7 +361,17 @@ def _render_partial_rgb(env, tile_size, agent_view_size):
     # Keep the original rendering path for environments with custom renderers.
     if agent_view_size == env.agent_view_size:
         return env.get_frame(tile_size=tile_size, agent_pov=True)
-    return env.get_pov_render(tile_size=tile_size, agent_view_size=agent_view_size)
+
+    render = env.get_pov_render
+    if getattr(render, "__func__", None) is not MiniGridEnv.get_pov_render:
+        # Check compatibility before calling a custom renderer so errors inside it propagate.
+        try:
+            signature(render).bind(tile_size, agent_view_size=agent_view_size)
+        except TypeError:
+            return MiniGridEnv.get_pov_render(
+                env, tile_size, agent_view_size=agent_view_size
+            )
+    return render(tile_size, agent_view_size=agent_view_size)
 
 
 class RGBImgPartialObsWrapper(ObservationWrapper):

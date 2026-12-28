@@ -50,6 +50,11 @@ obs, _ = env.reset(seed=10)
 assert obs["image"].shape == (40, 40, 3)
 ```
 
+Custom environments can render resized views by accepting the keyword
+`agent_view_size` in `get_pov_render` and passing it to `super().get_pov_render`.
+If an override only accepts `tile_size`, the wrappers use it for the default
+view and use MiniGrid's standard renderer for other sizes.
+
 ```{toctree}
 :hidden:
 wrappers
