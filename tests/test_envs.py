@@ -17,6 +17,7 @@ from minigrid.core.constants import OBJECT_TO_IDX
 from minigrid.core.grid import Grid
 from minigrid.core.mission import MissionSpace
 from minigrid.core.world_object import Ball, Door, Goal, Key, Wall
+from minigrid.envs.babyai.core.roomgrid_level import BabyAIMissionSpace
 from tests.utils import all_testing_env_specs, assert_equals
 
 CHECK_ENV_IGNORE_WARNINGS = [
@@ -386,6 +387,38 @@ def test_mission_membership_in_environment_observations(env_id):
                 )
             observation, _, terminated, truncated, _ = env.step(0)
             assert not terminated and not truncated
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        None,
+        1,
+        0.5,
+        b"go",
+        ["go"],
+        {"go": 1},
+        np.array(["go"]),
+        np.zeros(3),
+    ],
+)
+def test_babyai_mission_space_non_string_membership(value):
+    mission_space = BabyAIMissionSpace()
+    assert not mission_space.contains(value)
+    assert value not in mission_space
+    assert mission_space.contains(mission_space.sample())
+    assert mission_space.contains(np.str_("go"))
+    assert mission_space.contains("Put the red ball next to the blue key.")
+
+
+def test_babyai_mission_membership_in_environment_observations():
+    with gym.make("BabyAI-GoToRedBall-v0") as env:
+        observation, _ = env.reset(seed=0)
+        assert env.observation_space.contains(observation)
+        for value in (None, 1, b"not a mission", np.array(["red", "blue"])):
+            assert not env.observation_space.contains(
+                {**observation, "mission": value}
+            )
 
 
 @pytest.mark.parametrize("n", ["1", "11"])
