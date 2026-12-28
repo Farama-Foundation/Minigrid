@@ -340,7 +340,11 @@ def makeRarestPatternHeuristic(
     weights: NDArray[np.floating[Any]],
     np_random: numpy.random.Generator | None = None,
 ) -> Callable[[NDArray[np.bool_], NDArray[np.bool_]], int]:
-    """Return a function that chooses the rarest (currently least-used) pattern."""
+    """Return a function that chooses the pattern allowed in the fewest cells.
+
+    Only patterns allowed at the selected cell are candidates. Counts include
+    collapsed cells, and ties are broken uniformly at random.
+    """
     np_random: numpy.random.Generator = (
         numpy.random.default_rng() if np_random is None else np_random
     )
@@ -364,7 +368,11 @@ def makeMostCommonPatternHeuristic(
     weights: NDArray[np.floating[Any]],
     np_random: numpy.random.Generator | None = None,
 ) -> Callable[[NDArray[np.bool_], NDArray[np.bool_]], int]:
-    """Return a function that chooses the most common (currently most-used) pattern."""
+    """Return a function that chooses the pattern allowed in the most cells.
+
+    Only patterns allowed at the selected cell are candidates. Counts include
+    collapsed cells, and ties are broken uniformly at random.
+    """
     np_random: numpy.random.Generator = (
         numpy.random.default_rng() if np_random is None else np_random
     )
