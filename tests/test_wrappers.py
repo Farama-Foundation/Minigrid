@@ -858,6 +858,17 @@ def test_dict_observation_space_wrapper_keeps_extra_keys():
     env.close()
 
 
+def test_dict_observation_space_wrapper_respects_filtered_direction():
+    inner = gym.wrappers.FilterObservation(
+        gym.make("MiniGrid-Empty-5x5-v0"), ["image", "mission"]
+    )
+    with DictObservationSpaceWrapper(inner) as env:
+        obs, _ = env.reset(seed=0)
+        assert env.observation_space.contains(obs)
+        obs, *_ = env.step(Actions.left)
+        assert env.observation_space.contains(obs)
+
+
 def test_dict_observation_space_wrapper_plain_env_space():
     inner = gym.make("MiniGrid-Empty-5x5-v0")
     env = DictObservationSpaceWrapper(inner)
