@@ -1,12 +1,12 @@
 # Release Notes
 
-## Minigrid 3.3.0
+## Minigrid 3.3.0: Python 3.15 support, MoveActionWrapper, bug fixes
 
 *Released on 2026-12-01 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v3.3.0) - [PyPI](https://pypi.org/project/minigrid/3.3.0/)*
 
 ### Minigrid 3.3.0 Release Notes
 
-This release includes official support for Python 3.15, a new MoveActionWrapper, and multiple bug fixes, mainly for BabyAI , where multiple environments received new versions (`BabyAI-GoToImpUnlock`, `BabyAI-Unlock`, `BabyAI-PutNextS5N2Carrying`, `BabyAI-PutNextS6N3Carrying`, `BabyAI-PutNextS7N4Carrying`, `BabyAI-OpenDoorsOrderN2Debug`, `BabyAI-OpenDoorsOrderN4Debug`).
+This release includes official support for Python 3.15, a new `MoveActionWrapper`, and multiple bug fixes, mainly for BabyAI, where multiple environments received new versions (`BabyAI-GoToImpUnlock`, `BabyAI-Unlock`, `BabyAI-PutNextS5N2Carrying`, `BabyAI-PutNextS6N3Carrying`, `BabyAI-PutNextS7N4Carrying`, `BabyAI-OpenDoorsOrderN2Debug`, `BabyAI-OpenDoorsOrderN4Debug`).
 
 #### Wrappers changes
 

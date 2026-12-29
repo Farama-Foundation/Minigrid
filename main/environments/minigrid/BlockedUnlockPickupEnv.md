@@ -5,7 +5,7 @@
 |                   |                                                                                                                                                                                                                                             |
 |-------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                                                                                                               |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function BlockedUnlockPickupEnv._gen_mission at 0x7f22be90fec0>, [['blue', 'green', 'grey', 'purple', 'red', 'yellow'], ['box', 'key']]))` |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function BlockedUnlockPickupEnv._gen_mission at 0x7fdf5bfa3ec0>, [['blue', 'green', 'grey', 'purple', 'red', 'yellow'], ['box', 'key']]))` |
 | Creation          | `gymnasium.make("MiniGrid-BlockedUnlockPickup-v0")`                                                                                                                                                                                         |
 
 ## Description
