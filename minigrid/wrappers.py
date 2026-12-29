@@ -378,8 +378,8 @@ class RGBImgPartialObsWrapper(ObservationWrapper):
     """
     Wrapper to use partially observable RGB image as observation.
     This can be used to have the agent to solve the gridworld in pixel space.
-    Apply ``ViewSizeWrapper`` before or after this wrapper to set the view
-    size in tiles. Each tile occupies ``tile_size`` pixels along each axis.
+    Apply ``ViewSizeWrapper`` before this wrapper to set the view size in
+    tiles. Each tile occupies ``tile_size`` pixels along each axis.
 
     Example:
         >>> import gymnasium as gym
@@ -411,7 +411,7 @@ class RGBImgPartialObsWrapper(ObservationWrapper):
 
         # An inner RGB image has pixel dimensions, but the view is measured in tiles.
         source = _image_source(env)
-        if isinstance(source, (ViewSizeWrapper, RGBImgPartialObsWrapper)):
+        if isinstance(source, RGBImgPartialObsWrapper):
             self.agent_view_size = source.agent_view_size
         else:
             self.agent_view_size = env.observation_space["image"].shape[0]
@@ -696,9 +696,9 @@ class FlatObsWrapper(ObservationWrapper):
 
 class ViewSizeWrapper(ObservationWrapper):
     """
-    Wrapper to customize the agent field of view size.
-    When wrapping ``RGBImgPartialObsWrapper``, the observation stays in RGB
-    and uses the inner wrapper's tile size.
+    Return the compact grid encoding for the requested field of view.
+    This replaces the image even when an inner wrapper returns RGB pixels.
+    For RGB observations, apply ``RGBImgPartialObsWrapper`` after this wrapper.
     This cannot be used with fully observable wrappers.
 
     Example:
@@ -722,17 +722,8 @@ class ViewSizeWrapper(ObservationWrapper):
 
         self.agent_view_size = agent_view_size
 
-        source = _image_source(env)
-        if isinstance(source, RGBImgPartialObsWrapper):
-            self._rgb_tile_size = source.tile_size
-        elif isinstance(source, ViewSizeWrapper):
-            self._rgb_tile_size = source._rgb_tile_size
-        else:
-            self._rgb_tile_size = None
-        side = agent_view_size * (self._rgb_tile_size or 1)
-        self._image_shape = (side, side, 3)
         new_image_space = spaces.Box(
-            low=0, high=255, shape=self._image_shape, dtype=np.uint8
+            low=0, high=255, shape=(agent_view_size, agent_view_size, 3), dtype=np.uint8
         )
 
         self.observation_space = spaces.Dict(
@@ -740,17 +731,8 @@ class ViewSizeWrapper(ObservationWrapper):
         )
 
     def observation(self, obs):
-        if self._rgb_tile_size is not None:
-            if obs["image"].shape == self._image_shape:
-                return obs
-            image = _render_partial_rgb(
-                self.unwrapped, self._rgb_tile_size, self.agent_view_size
-            )
-        else:
-            grid, vis_mask = self.unwrapped.gen_obs_grid(self.agent_view_size)
-            image = grid.encode(vis_mask)
-
-        return {**obs, "image": image}
+        grid, vis_mask = self.unwrapped.gen_obs_grid(self.agent_view_size)
+        return {**obs, "image": grid.encode(vis_mask)}
 
 
 class DirectionObsWrapper(ObservationWrapper):

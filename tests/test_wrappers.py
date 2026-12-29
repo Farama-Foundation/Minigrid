@@ -992,11 +992,11 @@ def test_rgb_img_partial_obs_wrapper_default_view_size_unchanged():
 @pytest.mark.parametrize("env_id", ["MiniGrid-DoorKey-8x8-v0", "BabyAI-GoToRedBall-v0"])
 @pytest.mark.parametrize("view_size, tile_size", [(5, 8), (7, 4), (9, 6)])
 def test_partial_rgb_view_size_both_orders(env_id, view_size, tile_size):
-    """Both wrapper orders must render the same pixels as a native view (#468)."""
-    rgb_first = ViewSizeWrapper(
+    """The outer wrapper selects the encoding for the requested view size."""
+    symbolic_env = ViewSizeWrapper(
         RGBImgPartialObsWrapper(gym.make(env_id), tile_size), view_size
     )
-    view_first = RGBImgPartialObsWrapper(
+    rgb_env = RGBImgPartialObsWrapper(
         ViewSizeWrapper(gym.make(env_id), view_size), tile_size
     )
     reference = gym.make(env_id, agent_view_size=view_size)
@@ -1006,26 +1006,27 @@ def test_partial_rgb_view_size_both_orders(env_id, view_size, tile_size):
             return env.reset(seed=123)[0]
         return env.step(action)[0]
 
-    with rgb_first, view_first, reference:
+    with symbolic_env, rgb_env, reference:
         assert isinstance(reference.unwrapped, MiniGridEnv)
-        side = view_size * tile_size
         for action in (None, Actions.left, Actions.forward):
-            observe(reference, action)
-            expected = reference.unwrapped.get_frame(
+            expected_grid = observe(reference, action)["image"]
+            expected_rgb = reference.unwrapped.get_frame(
                 tile_size=tile_size, agent_pov=True
             )
-            for env in (rgb_first, view_first):
+            for env, expected in (
+                (symbolic_env, expected_grid),
+                (rgb_env, expected_rgb),
+            ):
                 obs = observe(env, action)
                 assert env.observation_space.contains(obs)
-                assert obs["image"].shape == (side, side, 3)
                 np.testing.assert_array_equal(obs["image"], expected)
 
 
-def test_view_size_preserves_partial_rgb_and_extra_fields():
+def test_view_size_replaces_rgb_and_preserves_extra_fields():
     rgb = RGBImgPartialObsWrapper(EmptyEnvWithExtraObs())
     with ViewSizeWrapper(ActionBonus(rgb), 5) as env:
         obs, _ = env.reset(seed=0)
-        assert obs["image"].shape == (40, 40, 3)
+        assert obs["image"].shape == (5, 5, 3)
         np.testing.assert_array_equal(obs["size"], [5, 5])
         assert isinstance(env.unwrapped, MiniGridEnv)
         assert isinstance(rgb.observation_space, gym.spaces.Dict)
@@ -1039,7 +1040,7 @@ def test_nested_partial_rgb_view_sizes_use_tiles():
     with RGBImgPartialObsWrapper(resized, tile_size=6) as env:
         obs, _ = env.reset(seed=0)
         assert isinstance(resized.observation_space, gym.spaces.Dict)
-        assert resized.observation_space["image"].shape == (24, 24, 3)
+        assert resized.observation_space["image"].shape == (3, 3, 3)
         assert obs["image"].shape == (18, 18, 3)
         assert env.observation_space.contains(obs)
 
@@ -1056,17 +1057,12 @@ def test_partial_rgb_default_supports_custom_pov_render(monkeypatch):
         assert env.observation_space.contains(obs)
 
 
-@pytest.mark.parametrize("rgb_first", [False, True])
-def test_partial_rgb_resized_supports_legacy_pov_render(monkeypatch, rgb_first):
+def test_partial_rgb_resized_supports_legacy_pov_render(monkeypatch):
     base = EmptyEnv()
     render = base.get_pov_render
     monkeypatch.setattr(base, "get_pov_render", lambda tile_size: render(tile_size))
-    if rgb_first:
-        env = ViewSizeWrapper(RGBImgPartialObsWrapper(base), 5)
-    else:
-        env = RGBImgPartialObsWrapper(ViewSizeWrapper(base, 5))
 
-    with env:
+    with RGBImgPartialObsWrapper(ViewSizeWrapper(base, 5)) as env:
         obs, _ = env.reset(seed=0)
         assert env.observation_space.contains(obs)
         np.testing.assert_array_equal(obs["image"], render(8, agent_view_size=5))
