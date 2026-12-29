@@ -329,8 +329,8 @@ This can be used to have the agent to solve the gridworld in pixel space.
 
 Wrapper to use partially observable RGB image as observation.
 This can be used to have the agent to solve the gridworld in pixel space.
-Apply `ViewSizeWrapper` before or after this wrapper to set the view
-size in tiles. Each tile occupies `tile_size` pixels along each axis.
+Apply `ViewSizeWrapper` before this wrapper to set the view size in
+tiles. Each tile occupies `tile_size` pixels along each axis.
 
 ### Example
 
@@ -425,9 +425,9 @@ the coordinates on the grid, and IDX is the id of the object.
 
 ### *class* minigrid.wrappers.ViewSizeWrapper(env, agent_view_size=7)
 
-Wrapper to customize the agent field of view size.
-When wrapping `RGBImgPartialObsWrapper`, the observation stays in RGB
-and uses the inner wrapper’s tile size.
+Return the compact grid encoding for the requested field of view.
+This replaces the image even when an inner wrapper returns RGB pixels.
+For RGB observations, apply `RGBImgPartialObsWrapper` after this wrapper.
 This cannot be used with fully observable wrappers.
 
 ### Example
