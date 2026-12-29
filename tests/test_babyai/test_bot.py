@@ -30,9 +30,9 @@ def test_bot(env_id, seed):
     The BabyAI Bot should be able to solve all BabyAI environments,
     allowing us therefore to generate demonstrations.
     """
-    num_steps = 240
     with gym.make(env_id) as env:
         env.reset(seed=seed)
+        num_steps = env.unwrapped.max_steps
         expert = BabyAIBot(env)
         last_action = None
         for _ in range(num_steps):
