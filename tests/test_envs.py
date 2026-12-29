@@ -17,6 +17,8 @@ from minigrid.core.constants import OBJECT_TO_IDX
 from minigrid.core.grid import Grid
 from minigrid.core.mission import MissionSpace
 from minigrid.core.world_object import Ball, Door, Goal, Key, Wall
+from minigrid.envs import MemoryEnv
+from minigrid.minigrid_env import MiniGridEnv
 from tests.utils import all_testing_env_specs, assert_equals
 
 CHECK_ENV_IGNORE_WARNINGS = [
@@ -123,6 +125,46 @@ def test_render_modes(spec):
             new_env.reset()
             new_env.step(new_env.action_space.sample())
             new_env.render()
+
+
+def test_pov_render_highlight():
+    frames = {}
+    for highlight in [True, False]:
+        env = gym.make(
+            "MiniGrid-Empty-8x8-v0",
+            render_mode="rgb_array",
+            agent_pov=True,
+            highlight=highlight,
+        )
+        env.reset(seed=0)
+        frames[highlight] = env.render()
+        frame = env.unwrapped.get_frame(highlight=highlight, agent_pov=True)
+        np.testing.assert_array_equal(frame, frames[highlight])
+
+    assert not np.array_equal(frames[True], frames[False])
+
+
+def test_pov_render_resized_without_highlight():
+    with gym.make("MiniGrid-Empty-8x8-v0") as env:
+        env.reset(seed=0)
+        base = env.unwrapped
+        assert isinstance(base, MiniGridEnv)
+        grid, _ = base.gen_obs_grid(5)
+        expected = grid.render(8, agent_pos=(2, 4), agent_dir=3)
+
+        # The second positional argument still controls highlighting.
+        frame = base.get_pov_render(8, False, agent_view_size=5)
+        np.testing.assert_array_equal(frame, expected)
+        assert base.agent_view_size == 7
+
+
+def test_pov_render_legacy_override(monkeypatch):
+    with gym.make("MiniGrid-Empty-8x8-v0") as env:
+        env.reset(seed=0)
+        base = env.unwrapped
+        frame = base.get_pov_render(8)
+        monkeypatch.setattr(base, "get_pov_render", lambda tile_size: frame)
+        assert base.get_frame(tile_size=8, agent_pov=True) is frame
 
 
 @pytest.mark.parametrize(
@@ -623,6 +665,27 @@ def test_fourrooms_goal_position(goal_pos):
     assert tuple(goal.cur_pos) == goals[0]
 
 
+def test_memory_env_default_size():
+    """MemoryEnv() should reset, with the layout of MiniGrid-MemoryS7-v0"""
+    env = MemoryEnv()
+    obs, _ = env.reset(seed=0)
+
+    registered = gym.make("MiniGrid-MemoryS7-v0").unwrapped
+    registered_obs, _ = registered.reset(seed=0)
+
+    assert env.grid == registered.grid
+    assert_equals(obs, registered_obs)
+    env.close()
+    registered.close()
+
+
+@pytest.mark.parametrize("size", [4, 8, 10])
+def test_memory_env_even_size(size):
+    """An even size should be rejected when the environment is created"""
+    with pytest.raises(ValueError, match="odd size"):
+        MemoryEnv(size=size)
+
+
 def test_putnear_toggled_target_box_gives_no_reward():
     env = gym.make("MiniGrid-PutNear-6x6-N2-v1")
     env.reset(seed=0)
@@ -740,3 +803,4 @@ def test_putnear_version_registration(base_id, expected_id):
         pytest.raises(gym.error.DeprecatedEnv),
     ):
         gym.make(f"{base_id}-v0")
+

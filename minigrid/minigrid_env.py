@@ -664,18 +664,25 @@ class MiniGridEnv(gym.Env):
 
         return obs
 
-    def get_pov_render(self, tile_size):
+    def get_pov_render(self, tile_size, highlight=True, *, agent_view_size=None):
+        """Render the agent's view as an RGB image.
+
+        Set highlight to False to disable highlighting visible cells.
+        The optional agent_view_size overrides the view size in tiles for
+        this frame only.
         """
-        Render an agent's POV observation for visualization
-        """
-        grid, vis_mask = self.gen_obs_grid()
+        # Preserve compatibility with overrides that only accept self.
+        if agent_view_size is None:
+            grid, vis_mask = self.gen_obs_grid()
+        else:
+            grid, vis_mask = self.gen_obs_grid(agent_view_size)
 
         # Render the whole grid
         img = grid.render(
             tile_size,
-            agent_pos=(self.agent_view_size // 2, self.agent_view_size - 1),
+            agent_pos=(grid.width // 2, grid.height - 1),
             agent_dir=3,
-            highlight_mask=vis_mask,
+            highlight_mask=vis_mask if highlight else None,
         )
 
         return img
@@ -749,7 +756,10 @@ class MiniGridEnv(gym.Env):
         """
 
         if agent_pov:
-            return self.get_pov_render(tile_size)
+            if highlight:
+                # Preserve compatibility with overrides that only accept tile_size.
+                return self.get_pov_render(tile_size)
+            return self.get_pov_render(tile_size, highlight=False)
         else:
             return self.get_full_render(highlight, tile_size)
 
