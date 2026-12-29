@@ -61,8 +61,14 @@ class PutNearEnv(MiniGridEnv):
 
     N: number of objects.
 
-    - `MiniGrid-PutNear-6x6-N2-v0`
-    - `MiniGrid-PutNear-8x8-N3-v0`
+    - `MiniGrid-PutNear-6x6-N2-v1`
+    - `MiniGrid-PutNear-8x8-N3-v1`
+
+    ## Version History
+
+    - v1: Require the target object to still be present at `target_pos` when the
+      carried object is dropped, preventing reward after toggling away a target
+      box. Retired `MiniGrid-PutNear-6x6-N2-v0` and `MiniGrid-PutNear-8x8-N3-v0`.
 
     """
 
@@ -192,7 +198,14 @@ class PutNearEnv(MiniGridEnv):
         # If successfully dropping an object near the target
         if action == self.actions.drop and preCarrying:
             if self.grid.get(ox, oy) is preCarrying:
-                if abs(ox - tx) <= 1 and abs(oy - ty) <= 1:
+                target = self.grid.get(tx, ty)
+                if (
+                    target is not None
+                    and target.type == self.target_type
+                    and target.color == self.target_color
+                    and abs(ox - tx) <= 1
+                    and abs(oy - ty) <= 1
+                ):
                     reward = self._reward()
             terminated = True
 

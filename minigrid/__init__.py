@@ -546,12 +546,12 @@ def register_minigrid_envs():
     # ----------------------------------------
 
     register(
-        id="MiniGrid-PutNear-6x6-N2-v0",
+        id="MiniGrid-PutNear-6x6-N2-v1",
         entry_point="minigrid.envs:PutNearEnv",
     )
 
     register(
-        id="MiniGrid-PutNear-8x8-N3-v0",
+        id="MiniGrid-PutNear-8x8-N3-v1",
         entry_point="minigrid.envs:PutNearEnv",
         kwargs={"size": 8, "numObjs": 3},
     )
