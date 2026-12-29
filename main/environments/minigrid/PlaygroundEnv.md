@@ -5,7 +5,7 @@
 |                   |                                                                                                                                                                  |
 |-------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                                    |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function PlaygroundEnv._gen_mission at 0x7fe2da644a40>, None))` |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function PlaygroundEnv._gen_mission at 0x7fb2c1718a40>, None))` |
 | Creation          | `gymnasium.make("MiniGrid-Playground-v0")`                                                                                                                       |
 
 Environment with multiple rooms and random objects.

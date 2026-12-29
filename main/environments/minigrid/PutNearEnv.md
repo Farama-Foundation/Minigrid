@@ -5,8 +5,8 @@
 |                   |                                                                                                                                                                                                                                                                                                                       |
 |-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                                                                                                                                                                                         |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function PutNearEnv._gen_mission at 0x7fe2da644ea0>, [['blue', 'green', 'grey', 'purple', 'red', 'yellow'], ['key', 'ball', 'box'], ['blue', 'green', 'grey', 'purple', 'red', 'yellow'], ['key', 'ball', 'box']]))` |
-| Creation          | `gymnasium.make("MiniGrid-PutNear-8x8-N3-v0")`                                                                                                                                                                                                                                                                        |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function PutNearEnv._gen_mission at 0x7fb2c1718d60>, [['blue', 'green', 'grey', 'purple', 'red', 'yellow'], ['key', 'ball', 'box'], ['blue', 'green', 'grey', 'purple', 'red', 'yellow'], ['key', 'ball', 'box']]))` |
+| Creation          | `gymnasium.make("MiniGrid-PutNear-8x8-N3-v1")`                                                                                                                                                                                                                                                                        |
 
 ## Description
 
@@ -60,5 +60,11 @@ The episode ends if any one of the following conditions is met:
 
 N: number of objects.
 
-- `MiniGrid-PutNear-6x6-N2-v0`
-- `MiniGrid-PutNear-8x8-N3-v0`
+- `MiniGrid-PutNear-6x6-N2-v1`
+- `MiniGrid-PutNear-8x8-N3-v1`
+
+## Version History
+
+- v1: Require the target object to still be present at `target_pos` when the
+  carried object is dropped, preventing reward after toggling away a target
+  box. Retired `MiniGrid-PutNear-6x6-N2-v0` and `MiniGrid-PutNear-8x8-N3-v0`.

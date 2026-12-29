@@ -467,10 +467,10 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">Discrete(7)</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Observation Space</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Dict('direction':</span> <span class="pre">Discrete(4),</span> <span class="pre">'image':</span> <span class="pre">Box(0,</span> <span class="pre">255,</span> <span class="pre">(7,</span> <span class="pre">7,</span> <span class="pre">3),</span> <span class="pre">uint8),</span> <span class="pre">'mission':</span> <span class="pre">MissionSpace(&lt;function</span> <span class="pre">PutNearEnv._gen_mission</span> <span class="pre">at</span> <span class="pre">0x7fe2da644ea0&gt;,</span> <span class="pre">[['blue',</span> <span class="pre">'green',</span> <span class="pre">'grey',</span> <span class="pre">'purple',</span> <span class="pre">'red',</span> <span class="pre">'yellow'],</span> <span class="pre">['key',</span> <span class="pre">'ball',</span> <span class="pre">'box'],</span> <span class="pre">['blue',</span> <span class="pre">'green',</span> <span class="pre">'grey',</span> <span class="pre">'purple',</span> <span class="pre">'red',</span> <span class="pre">'yellow'],</span> <span class="pre">['key',</span> <span class="pre">'ball',</span> <span class="pre">'box']]))</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Dict('direction':</span> <span class="pre">Discrete(4),</span> <span class="pre">'image':</span> <span class="pre">Box(0,</span> <span class="pre">255,</span> <span class="pre">(7,</span> <span class="pre">7,</span> <span class="pre">3),</span> <span class="pre">uint8),</span> <span class="pre">'mission':</span> <span class="pre">MissionSpace(&lt;function</span> <span class="pre">PutNearEnv._gen_mission</span> <span class="pre">at</span> <span class="pre">0x7fb2c1718d60&gt;,</span> <span class="pre">[['blue',</span> <span class="pre">'green',</span> <span class="pre">'grey',</span> <span class="pre">'purple',</span> <span class="pre">'red',</span> <span class="pre">'yellow'],</span> <span class="pre">['key',</span> <span class="pre">'ball',</span> <span class="pre">'box'],</span> <span class="pre">['blue',</span> <span class="pre">'green',</span> <span class="pre">'grey',</span> <span class="pre">'purple',</span> <span class="pre">'red',</span> <span class="pre">'yellow'],</span> <span class="pre">['key',</span> <span class="pre">'ball',</span> <span class="pre">'box']]))</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Creation</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">gymnasium.make(&quot;MiniGrid-PutNear-8x8-N3-v0&quot;)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gymnasium.make(&quot;MiniGrid-PutNear-8x8-N3-v1&quot;)</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -559,8 +559,16 @@ understanding and spatial reasoning involving multiple objects.</p>
 <h2>Registered Configurations<a class="headerlink" href="#registered-configurations" title="Link to this heading">¶</a></h2>
 <p>N: number of objects.</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-PutNear-6x6-N2-v0</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-PutNear-8x8-N3-v0</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-PutNear-6x6-N2-v1</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-PutNear-8x8-N3-v1</span></code></p></li>
+</ul>
+</section>
+<section id="version-history">
+<h2>Version History<a class="headerlink" href="#version-history" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>v1: Require the target object to still be present at <code class="docutils literal notranslate"><span class="pre">target_pos</span></code> when the
+carried object is dropped, preventing reward after toggling away a target
+box. Retired <code class="docutils literal notranslate"><span class="pre">MiniGrid-PutNear-6x6-N2-v0</span></code> and <code class="docutils literal notranslate"><span class="pre">MiniGrid-PutNear-8x8-N3-v0</span></code>.</p></li>
 </ul>
 </section>
 </section>
@@ -644,6 +652,7 @@ understanding and spatial reasoning involving multiple objects.</p>
 <li><a class="reference internal" href="#rewards">Rewards</a></li>
 <li><a class="reference internal" href="#termination">Termination</a></li>
 <li><a class="reference internal" href="#registered-configurations">Registered Configurations</a></li>
+<li><a class="reference internal" href="#version-history">Version History</a></li>
 </ul>
 </li>
 </ul>
