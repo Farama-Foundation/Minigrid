@@ -81,7 +81,12 @@ def execute_wfc(
     logging: bool = False,
     log_stats_to_output: Callable[[dict[str, Any], str], None] | None = None,
     np_random: np.random.Generator | None = None,
-) -> NDArray[np.integer]:
+    validate_output: Callable[[NDArray[np.integer]], bool] | None = None,
+) -> tuple[NDArray[np.integer] | None, dict[str, Any]]:
+    """Generate an image and return it with the final attempt's statistics.
+
+    Images rejected by ``validate_output`` count toward ``attempt_limit``.
+    """
     time_begin = time.perf_counter()
     output_destination = r"./output/"
     np_random: np.random.Generator = (
@@ -225,7 +230,7 @@ def execute_wfc(
     time_solve_start = None
     time_solve_end = None
 
-    solution_tile_grid = None
+    solution_image = None
     logger.debug("solving...")
     attempts = 0
     while attempts < attempt_limit:
@@ -245,7 +250,14 @@ def execute_wfc(
             solution_as_ids = np.vectorize(lambda x: decode_patterns[x])(solution)
             solution_tile_grid = pattern_grid_to_tiles(solution_as_ids, pattern_catalog)
 
-            time_solve_end = time.perf_counter()
+            solved_at = time.perf_counter()
+            candidate = tile_grid_to_image(
+                solution_tile_grid, tile_catalog, (tile_size, tile_size)
+            )
+            if validate_output is not None and not validate_output(candidate):
+                raise Contradiction("Output does not meet the required constraints")
+            solution_image = candidate
+            time_solve_end = solved_at
             stats.update({"outcome": "success"})
         except StopEarly:
             logger.debug("Skipping...")
@@ -282,13 +294,8 @@ def execute_wfc(
                 log_stats_to_output(
                     outstats, output_destination + log_filename + ".tsv"
                 )
-        if solution_tile_grid is not None:
-            return (
-                tile_grid_to_image(
-                    solution_tile_grid, tile_catalog, (tile_size, tile_size)
-                ),
-                outstats,
-            )
+        if solution_image is not None:
+            return solution_image, outstats
         elif attempts == attempt_limit:
             return None, outstats
 

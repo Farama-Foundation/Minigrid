@@ -155,8 +155,8 @@ class WFCEnv(MiniGridEnv):
 
         mission_space = MissionSpace(mission_func=self._gen_mission)
 
-        if size < 3:
-            raise ValueError(f"Grid size must be at least 3 (currently {size})")
+        if size < 4:
+            raise ValueError(f"Grid size must be at least 4 (currently {size})")
         self.size = size
         self.max_attempts = 1000
 
@@ -184,6 +184,7 @@ class WFCEnv(MiniGridEnv):
             attempt_limit=self.max_attempts,
             output_size=shape_unpadded,
             np_random=self.np_random,
+            validate_output=self._can_place_start_and_goal,
             **self.config.wfc_kwargs,
         )
         if pattern is None:
@@ -236,6 +237,17 @@ class WFCEnv(MiniGridEnv):
         layout = layout[..., 0]
 
         return layout
+
+    def _can_place_start_and_goal(self, pattern: np.ndarray) -> bool:
+        empty = self._pattern_to_minigrid_layout(pattern) == OBJECT_TO_IDX["empty"]
+        if not self.ensure_connected:
+            return np.count_nonzero(empty) >= 2
+
+        # A component has room for both endpoints exactly when there is
+        # a horizontal or vertical pair of empty cells.
+        return bool(
+            np.any(empty[1:, :] & empty[:-1, :]) or np.any(empty[:, 1:] & empty[:, :-1])
+        )
 
     @staticmethod
     def _get_largest_component(graph: nx.Graph) -> nx.Graph:
