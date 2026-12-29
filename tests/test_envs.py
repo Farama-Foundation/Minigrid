@@ -735,6 +735,31 @@ def test_memory_env_even_size(size):
         MemoryEnv(size=size)
 
 
+@pytest.mark.parametrize("seed, cue", [(11, "key"), (14, "ball")])
+def test_memory_env_cue(seed, cue):
+    """The same route to the key only succeeds when the cue was a key."""
+    with gym.make("MiniGrid-MemoryS7-v0") as env:
+        env.reset(seed=seed)
+        # Both seeds start directly below the cue, with the key at the upper exit.
+        obs, *_ = env.step(Actions.left)
+        assert obs["image"][3, -2, 0] == OBJECT_TO_IDX[cue]
+        after_pickup, *_ = env.step(Actions.pickup)
+        assert_equals(after_pickup, obs)
+
+        actions = [Actions.right] + [Actions.forward] * 4 + [Actions.left]
+        for action in actions:
+            _, reward, terminated, truncated, _ = env.step(action)
+            assert not terminated and not truncated and reward == 0
+
+        _, reward, terminated, truncated, _ = env.step(Actions.forward)
+        assert terminated and not truncated
+        if cue == "key":
+            # All nine actions count toward the reward, including pickup.
+            assert reward == pytest.approx(1 - 0.9 * (9 / env.unwrapped.max_steps))
+        else:
+            assert reward == 0
+
+
 def test_putnear_toggled_target_box_gives_no_reward():
     env = gym.make("MiniGrid-PutNear-6x6-N2-v1")
     env.reset(seed=0)
