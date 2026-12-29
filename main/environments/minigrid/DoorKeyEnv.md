@@ -5,7 +5,7 @@
 |                   |                                                                                                                                                               |
 |-------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                                 |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function DoorKeyEnv._gen_mission at 0x7fe0d4b8cc20>, None))` |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function DoorKeyEnv._gen_mission at 0x7f22be978c20>, None))` |
 | Creation          | `gymnasium.make("MiniGrid-DoorKey-16x16-v0")`                                                                                                                 |
 
 ## Description
