@@ -66,13 +66,14 @@ class ObstructedMazeEnv(RoomGrid):
     - `MiniGrid-ObstructedMaze-1Dlhb-v0`
     - `MiniGrid-ObstructedMaze-2Dl-v0`
     - `MiniGrid-ObstructedMaze-2Dlh-v0`
-    - `MiniGrid-ObstructedMaze-2Dlhb-v0`
+    - `MiniGrid-ObstructedMaze-2Dlhb-v0` (deprecated)
     - `MiniGrid-ObstructedMaze-2Dlhb-v1`
-    - `MiniGrid-ObstructedMaze-1Q-v0`
+    - `MiniGrid-ObstructedMaze-1Q-v0` (deprecated)
     - `MiniGrid-ObstructedMaze-1Q-v1`
-    - `MiniGrid-ObstructedMaze-2Q-v0`
-    - `MiniGrid-ObstructedMaze-2Q-v1`
-    - `MiniGrid-ObstructedMaze-Full-v0`
+    - `MiniGrid-ObstructedMaze-2Q-v0` (deprecated)
+    - `MiniGrid-ObstructedMaze-2Q-v1` (deprecated)
+    - `MiniGrid-ObstructedMaze-2Q-v2`
+    - `MiniGrid-ObstructedMaze-Full-v0` (deprecated)
     - `MiniGrid-ObstructedMaze-Full-v1`
 
     """

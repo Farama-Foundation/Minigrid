@@ -28,11 +28,20 @@ class ManualControl:
         while not self.closed:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
-                    self.env.close()
-                    break
-                if event.type == pygame.KEYDOWN:
+                    self.close()
+                elif event.type == pygame.KEYDOWN:
                     event.key = pygame.key.name(int(event.key))
                     self.key_handler(event)
+
+                # pygame is shut down once the window is closed, so stop
+                # before handling any other event or polling for new ones
+                if self.closed:
+                    break
+
+    def close(self):
+        """Close the environment and stop the event loop"""
+        self.env.close()
+        self.closed = True
 
     def step(self, action: Actions):
         _, reward, terminated, truncated, _ = self.env.step(action)
@@ -56,7 +65,7 @@ class ManualControl:
         print("pressed", key)
 
         if key == "escape":
-            self.env.close()
+            self.close()
             return
         if key == "backspace":
             self.reset()

@@ -289,19 +289,21 @@ class UnlockPickup(RoomGridLevel):
 
     ## Registered Configurations
 
-    - `BabyAI-UnlockPickup-v0`
-    - `BabyAI-UnlockPickupDist-v0`
+    - `BabyAI-UnlockPickup-v0` (deprecated)
+    - `BabyAI-UnlockPickup-v1`
+    - `BabyAI-UnlockPickupDist-v0` (deprecated)
+    - `BabyAI-UnlockPickupDist-v1`
 
     """
 
     def __init__(self, distractors=False, max_steps: int | None = None, **kwargs):
         self.distractors = distractors
         room_size = 6
-        if max is None:
+        if max_steps is None:
             max_steps = 8 * room_size**2
 
         super().__init__(
-            num_rows=1, num_cols=2, room_size=6, max_steps=max_steps, **kwargs
+            num_rows=1, num_cols=2, room_size=room_size, max_steps=max_steps, **kwargs
         )
 
     def gen_mission(self):

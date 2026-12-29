@@ -9,8 +9,10 @@ import pytest
 
 from minigrid.core.actions import Actions
 from minigrid.core.constants import OBJECT_TO_IDX
+from minigrid.core.grid import Grid
 from minigrid.core.world_object import Goal
 from minigrid.envs import EmptyEnv
+from minigrid.minigrid_env import MiniGridEnv
 from minigrid.wrappers import (
     ActionBonus,
     DictObservationSpaceWrapper,
@@ -188,6 +190,17 @@ def test_action_bonus_counts_source_state_across_resets(action):
         assert env.step(action)[1] == pytest.approx(1 / math.sqrt(count))
         assert env.counts == {((1, 1), 0, action): count}
     env.close()
+
+
+def test_action_bonus_counts_array_and_integer_actions_together():
+    with ActionBonus(gym.make("MiniGrid-Empty-5x5-v0")) as env:
+        action = np.array(Actions.forward)
+        assert env.action_space.contains(action)
+        env.reset(seed=0)
+        assert env.step(action)[1] == 1.0
+        env.reset(seed=0)
+        assert env.step(Actions.forward)[1] == pytest.approx(1 / math.sqrt(2))
+        assert env.counts == {((1, 1), 0, Actions.forward): 2}
 
 
 @pytest.mark.parametrize("max_steps", [1, 100])
@@ -430,6 +443,65 @@ def test_agent_sees_method(wrapper):
         assert np.array_equal(obs1[key], obs2[key])
 
 
+@pytest.mark.parametrize("wrapper", [None, FullyObsWrapper, ViewSizeWrapper])
+@pytest.mark.parametrize("override", ["subclass", "instance"])
+def test_observations_respect_custom_grid_get(wrapper, override):
+    """A wrapper can hide the goal without changing the stored grid cells."""
+
+    class HiddenGoalGrid(Grid):
+        def get(self, i, j):
+            cell = super().get(i, j)
+            return None if isinstance(cell, Goal) else cell
+
+    class HideGoalWrapper(gym.Wrapper):
+        def reset(self, **kwargs):
+            _, info = self.env.reset(**kwargs)
+            base = self.unwrapped
+            grid = HiddenGoalGrid(base.width, base.height)
+            grid.grid = base.grid.grid
+            if override == "subclass":
+                base.grid = grid
+            else:
+                base.grid.get = grid.get
+            return base.gen_obs(), info
+
+    env = HideGoalWrapper(gym.make("MiniGrid-Empty-5x5-v0"))
+    if wrapper is ViewSizeWrapper:
+        env = wrapper(env, agent_view_size=5)
+    elif wrapper is not None:
+        env = wrapper(env)
+    with env:
+        obs, _ = env.reset(seed=0)
+        assert isinstance(Grid.get(env.unwrapped.grid, 3, 3), Goal)
+        assert env.observation_space.contains(obs)
+        assert OBJECT_TO_IDX["goal"] not in obs["image"][:, :, 0]
+        obs, *_ = env.step(Actions.right)
+        assert OBJECT_TO_IDX["goal"] not in obs["image"][:, :, 0]
+
+
+def test_half_turn_respects_custom_view_get(monkeypatch):
+    """A slice can supply its own accessor even when the world grid is standard."""
+    with gym.make("MiniGrid-Empty-5x5-v0") as env:
+        env.reset(seed=0)
+        grid = env.unwrapped.grid
+        original_slice = grid.slice
+
+        def slice_without_goals(*args):
+            view = original_slice(*args)
+            get = view.get
+
+            def hide_goal(x, y):
+                cell = get(x, y)
+                return None if isinstance(cell, Goal) else cell
+
+            view.get = hide_goal
+            return view
+
+        monkeypatch.setattr(grid, "slice", slice_without_goals)
+        obs, *_ = env.step(Actions.right)
+        assert OBJECT_TO_IDX["goal"] not in obs["image"][:, :, 0]
+
+
 @pytest.mark.parametrize("view_size", [5, 7, 9])
 def test_viewsize_wrapper(view_size):
     env = gym.make("MiniGrid-Empty-5x5-v0")
@@ -624,7 +696,14 @@ def test_symbolic_obs_wrapper(env_id):
         == np.array([goal_pos[0], goal_pos[1], OBJECT_TO_IDX["goal"]])
     )
 
+    previous_image = obs["image"]
+    previous_image.fill(-1)
     obs, _, _, _, _ = env.step(2)
+    assert np.all(previous_image == -1)
+    x, y = np.indices((env.unwrapped.width, env.unwrapped.height))
+    assert np.array_equal(obs["image"][:, :, 0], x)
+    assert np.array_equal(obs["image"][:, :, 1], y)
+
     agent_pos = env.unwrapped.agent_pos
     goal_pos = env.unwrapped.goal_pos
 
@@ -706,6 +785,22 @@ def test_stochastic_action_wrapper_can_sample_every_action(env_id):
     assert sampled == set(range(env.action_space.n))
 
 
+def test_stochastic_action_wrapper_respects_discrete_start():
+    class ShiftAction(gym.ActionWrapper):
+        def __init__(self, env):
+            super().__init__(env)
+            self.action_space = gym.spaces.Discrete(env.action_space.n, start=10)
+
+        def action(self, action):
+            return action - self.action_space.start
+
+    shifted = ShiftAction(gym.make("MiniGrid-Empty-16x16-v0"))
+    with StochasticActionWrapper(shifted, prob=0.0) as env:
+        env.reset(seed=1)
+        for _ in range(10):
+            env.step(10 + Actions.left)
+
+
 @pytest.mark.parametrize(
     "direction, expected_pos",
     [(0, (3, 2)), (1, (2, 3)), (2, (1, 2)), (3, (2, 1))],
@@ -769,6 +864,33 @@ def test_dict_observation_space_doesnt_clash_with_one_hot():
     env.close()
 
 
+def test_dict_observation_space_wrapper_keeps_extra_keys():
+    env = DictObservationSpaceWrapper(
+        DirectionObsWrapper(gym.make("MiniGrid-Empty-5x5-v0"))
+    )
+    assert "goal_direction" in env.observation_space.spaces
+    obs, _ = env.reset(seed=0)
+    assert env.observation_space.contains(obs)
+    for action in (2, 0, 1):
+        obs, _, _, _, _ = env.step(action)
+        assert env.observation_space.contains(obs)
+    env.close()
+
+
+def test_dict_observation_space_wrapper_plain_env_space():
+    inner = gym.make("MiniGrid-Empty-5x5-v0")
+    env = DictObservationSpaceWrapper(inner)
+    expected = gym.spaces.Dict(
+        {
+            "image": inner.observation_space["image"],
+            "direction": gym.spaces.Discrete(4),
+            "mission": gym.spaces.MultiDiscrete([52] * 50),
+        }
+    )
+    assert env.observation_space == expected
+    env.close()
+
+
 def test_no_death_wrapper():
     death_cost = -1
 
@@ -809,3 +931,163 @@ def test_non_square_RGBIMgObsWrapper():
     env = RGBImgObsWrapper(gym.make("MiniGrid-BlockedUnlockPickup-v0"))
     obs, info = env.reset()
     assert env.observation_space["image"].shape == obs["image"].shape
+
+
+@pytest.mark.parametrize("view_size", [3, 5, 7, 9])
+def test_rgb_img_partial_obs_wrapper_view_size(view_size):
+    """
+    RGBImgPartialObsWrapper must honour the view size of the env it wraps
+    (https://github.com/Farama-Foundation/Minigrid/issues/419).
+    """
+    env = RGBImgPartialObsWrapper(
+        ViewSizeWrapper(gym.make("MiniGrid-DoorKey-8x8-v0"), agent_view_size=view_size)
+    )
+    side = view_size * env.tile_size
+
+    obs, _ = env.reset(seed=10)
+    assert isinstance(env.observation_space, gym.spaces.Dict)
+    assert env.observation_space["image"].shape == (side, side, 3)
+    assert obs["image"].shape == (side, side, 3)
+    assert env.observation_space["image"].contains(obs["image"])
+
+    obs, _, _, _, _ = env.step(0)
+    assert obs["image"].shape == (side, side, 3)
+    assert env.observation_space["image"].contains(obs["image"])
+    env.close()
+
+
+@pytest.mark.parametrize("view_size", [3, 5, 7])
+def test_rgb_img_partial_obs_wrapper_matches_symbolic_obs(view_size):
+    """
+    The rendered image must depict exactly the cells reported by the symbolic
+    observation of the wrapped env, and no others.
+    """
+    env_id = "MiniGrid-DoorKey-8x8-v0"
+    sym_env = ViewSizeWrapper(gym.make(env_id), agent_view_size=view_size)
+    rgb_env = RGBImgPartialObsWrapper(
+        ViewSizeWrapper(gym.make(env_id), agent_view_size=view_size)
+    )
+
+    sym_obs, _ = sym_env.reset(seed=10)
+    rgb_obs, _ = rgb_env.reset(seed=10)
+
+    grid, vis_mask = Grid.decode(sym_obs["image"])
+    expected = grid.render(
+        rgb_env.tile_size,
+        agent_pos=(grid.width // 2, grid.height - 1),
+        agent_dir=3,
+        highlight_mask=vis_mask,
+    )
+
+    assert np.array_equal(rgb_obs["image"], expected)
+    sym_env.close()
+    rgb_env.close()
+
+
+def test_rgb_img_partial_obs_wrapper_default_view_size_unchanged():
+    """
+    Without ViewSizeWrapper the observation must stay identical to the agent
+    POV frame rendered by the underlying environment.
+    """
+    env = RGBImgPartialObsWrapper(gym.make("MiniGrid-LavaCrossingS11N5-v0"))
+    obs, _ = env.reset(seed=10)
+
+    assert isinstance(env.unwrapped, MiniGridEnv)
+    assert isinstance(env.observation_space, gym.spaces.Dict)
+    expected = env.unwrapped.get_frame(tile_size=env.tile_size, agent_pov=True)
+    assert np.array_equal(obs["image"], expected)
+    assert env.observation_space["image"].shape == obs["image"].shape
+    env.close()
+
+
+@pytest.mark.parametrize("env_id", ["MiniGrid-DoorKey-8x8-v0", "BabyAI-GoToRedBall-v0"])
+@pytest.mark.parametrize("view_size, tile_size", [(5, 8), (7, 4), (9, 6)])
+def test_partial_rgb_view_size_both_orders(env_id, view_size, tile_size):
+    """The outer wrapper selects the encoding for the requested view size."""
+    symbolic_env = ViewSizeWrapper(
+        RGBImgPartialObsWrapper(gym.make(env_id), tile_size), view_size
+    )
+    rgb_env = RGBImgPartialObsWrapper(
+        ViewSizeWrapper(gym.make(env_id), view_size), tile_size
+    )
+    reference = gym.make(env_id, agent_view_size=view_size)
+
+    def observe(env, action):
+        if action is None:
+            return env.reset(seed=123)[0]
+        return env.step(action)[0]
+
+    with symbolic_env, rgb_env, reference:
+        assert isinstance(reference.unwrapped, MiniGridEnv)
+        for action in (None, Actions.left, Actions.forward):
+            expected_grid = observe(reference, action)["image"]
+            expected_rgb = reference.unwrapped.get_frame(
+                tile_size=tile_size, agent_pov=True
+            )
+            for env, expected in (
+                (symbolic_env, expected_grid),
+                (rgb_env, expected_rgb),
+            ):
+                obs = observe(env, action)
+                assert env.observation_space.contains(obs)
+                np.testing.assert_array_equal(obs["image"], expected)
+
+
+def test_view_size_replaces_rgb_and_preserves_extra_fields():
+    rgb = RGBImgPartialObsWrapper(EmptyEnvWithExtraObs())
+    with ViewSizeWrapper(ActionBonus(rgb), 5) as env:
+        obs, _ = env.reset(seed=0)
+        assert obs["image"].shape == (5, 5, 3)
+        np.testing.assert_array_equal(obs["size"], [5, 5])
+        assert isinstance(env.unwrapped, MiniGridEnv)
+        assert isinstance(rgb.observation_space, gym.spaces.Dict)
+        assert env.unwrapped.agent_view_size == 7
+        assert rgb.observation_space["image"].shape == (56, 56, 3)
+
+
+def test_nested_partial_rgb_view_sizes_use_tiles():
+    rgb = RGBImgPartialObsWrapper(gym.make("MiniGrid-Empty-5x5-v0"))
+    resized = ViewSizeWrapper(ViewSizeWrapper(rgb, 5), 3)
+    with RGBImgPartialObsWrapper(resized, tile_size=6) as env:
+        obs, _ = env.reset(seed=0)
+        assert isinstance(resized.observation_space, gym.spaces.Dict)
+        assert resized.observation_space["image"].shape == (3, 3, 3)
+        assert obs["image"].shape == (18, 18, 3)
+        assert env.observation_space.contains(obs)
+
+
+def test_partial_rgb_default_supports_custom_pov_render(monkeypatch):
+    base = EmptyEnv()
+    gen_obs_grid = base.gen_obs_grid
+    render = base.get_pov_render
+    monkeypatch.setattr(base, "gen_obs_grid", lambda: gen_obs_grid())
+    monkeypatch.setattr(base, "get_pov_render", lambda tile_size: render(tile_size))
+
+    with RGBImgPartialObsWrapper(base) as env:
+        obs, _ = env.reset(seed=0)
+        assert env.observation_space.contains(obs)
+
+
+def test_partial_rgb_resized_supports_legacy_pov_render(monkeypatch):
+    base = EmptyEnv()
+    render = base.get_pov_render
+    monkeypatch.setattr(base, "get_pov_render", lambda tile_size: render(tile_size))
+
+    with RGBImgPartialObsWrapper(ViewSizeWrapper(base, 5)) as env:
+        obs, _ = env.reset(seed=0)
+        assert env.observation_space.contains(obs)
+        np.testing.assert_array_equal(obs["image"], render(8, agent_view_size=5))
+
+
+def test_partial_rgb_resized_uses_custom_pov_render(monkeypatch):
+    base = EmptyEnv()
+    frame = np.zeros((40, 40, 3), dtype=np.uint8)
+
+    def render(tile_size, *, agent_view_size):
+        assert (tile_size, agent_view_size) == (8, 5)
+        return frame
+
+    monkeypatch.setattr(base, "get_pov_render", render)
+    with RGBImgPartialObsWrapper(ViewSizeWrapper(base, 5)) as env:
+        obs, _ = env.reset(seed=0)
+        assert obs["image"] is frame

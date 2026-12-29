@@ -7,10 +7,11 @@ from minigrid.core.constants import COLOR_NAMES
 from minigrid.core.world_object import Ball, Box
 
 TESTING_ENVS = [
-    "MiniGrid-ObstructedMaze-2Dlhb",
-    "MiniGrid-ObstructedMaze-1Q",
-    "MiniGrid-ObstructedMaze-2Q",
-    "MiniGrid-ObstructedMaze-Full",
+    "MiniGrid-ObstructedMaze-2Dlhb-v1",
+    "MiniGrid-ObstructedMaze-1Q-v1",
+    "MiniGrid-ObstructedMaze-2Q-v1",
+    "MiniGrid-ObstructedMaze-2Q-v2",
+    "MiniGrid-ObstructedMaze-Full-v1",
 ]
 
 
@@ -44,7 +45,20 @@ def env_test(env_id, repeats=10000):
 
 @pytest.mark.parametrize("env_id", TESTING_ENVS)
 def test_solvable_env(env_id):
-    assert env_test(env_id + "-v1") == 0, f"{env_id} is unsolvable."
+    assert env_test(env_id) == 0, f"{env_id} is unsolvable."
+
+
+@pytest.mark.parametrize(
+    "version, start_room", [("v0", (2, 1)), ("v1", (2, 1)), ("v2", (1, 1))]
+)
+def test_2q_starting_room(version, start_room):
+    """Only v2 starts in the middle room. The target corners stay the same."""
+    with gym.make(f"MiniGrid-ObstructedMaze-2Q-{version}") as env:
+        maze = env.unwrapped
+        for seed in range(20):
+            env.reset(seed=seed)
+            assert maze.room_from_pos(*maze.agent_pos) is maze.get_room(*start_room)
+            assert find_ball_room(env) in (maze.get_room(2, 0), maze.get_room(2, 2))
 
 
 def main():
@@ -65,10 +79,14 @@ def main():
     - MiniGrid-ObstructedMaze-Full-v0: 0%
     """
 
-    for env_id in TESTING_ENVS:
-        print(f"{env_id}: {env_test(env_id + '-v0'):.2f}% unsolvable.")
-    for env_id in TESTING_ENVS:
-        print(f"{env_id}: {env_test(env_id + '-v1'):.2f}% unsolvable.")
+    for env_id in (
+        "MiniGrid-ObstructedMaze-2Dlhb-v0",
+        "MiniGrid-ObstructedMaze-1Q-v0",
+        "MiniGrid-ObstructedMaze-2Q-v0",
+        "MiniGrid-ObstructedMaze-Full-v0",
+        *TESTING_ENVS,
+    ):
+        print(f"{env_id}: {env_test(env_id):.2f}% unsolvable.")
 
 
 if __name__ == "__main__":
