@@ -5,7 +5,7 @@
 |                   |                                                                                                                                                                                                                               |
 |-------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                                                                                                 |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function KeyCorridorEnv._gen_mission at 0x7f2d6d8d6200>, [['blue', 'green', 'grey', 'purple', 'red', 'yellow'], ['ball']]))` |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function KeyCorridorEnv._gen_mission at 0x7fa3964ea200>, [['blue', 'green', 'grey', 'purple', 'red', 'yellow'], ['ball']]))` |
 | Creation          | `gymnasium.make("MiniGrid-KeyCorridorS6R3-v0")`                                                                                                                                                                               |
 
 ## Description
