@@ -71,16 +71,18 @@ class ManualControl:
             self.reset()
             return
 
+        # Names returned by pygame.key.name()
         key_to_action = {
             "left": Actions.left,
             "right": Actions.right,
             "up": Actions.forward,
             "space": Actions.toggle,
-            "pageup": Actions.pickup,
-            "pagedown": Actions.drop,
+            "page up": Actions.pickup,
+            "page down": Actions.drop,
             "tab": Actions.pickup,
             "left shift": Actions.drop,
-            "enter": Actions.done,
+            "return": Actions.done,
+            "enter": Actions.done,  # keypad
         }
         if key in key_to_action.keys():
             action = key_to_action[key]
