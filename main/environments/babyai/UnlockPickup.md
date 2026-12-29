@@ -5,7 +5,7 @@
 |                   |                                                                                                                                                                       |
 |-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                                         |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function BabyAIMissionSpace._gen_mission at 0x7f69e10b0c20>, None))` |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function BabyAIMissionSpace._gen_mission at 0x7fe2da098cc0>, None))` |
 | Creation          | `gymnasium.make("BabyAI-UnlockPickupDist-v1")`                                                                                                                        |
 
 ## Description
