@@ -81,3 +81,17 @@ def test_unlock_pickup_max_steps(name, version, default_limit, kwargs):
             _, _, terminated, truncated, _ = env.step(env.unwrapped.actions.left)
             assert not terminated
             assert truncated == (step == expected)
+
+
+@pytest.mark.parametrize("num_rows, num_cols", [(2, 3), (3, 2)])
+def test_find_obj_non_square_room_grid(num_rows, num_cols):
+    """The target must be placed in any room, also when rows and columns differ."""
+    rooms = set()
+    with gym.make("BabyAI-FindObjS5-v0", num_rows=num_rows, num_cols=num_cols) as env:
+        level = env.unwrapped
+        for seed in range(50):
+            env.reset(seed=seed)
+            x, y = level.instrs.desc.obj_set[0].cur_pos
+            rooms.add((x // (level.room_size - 1), y // (level.room_size - 1)))
+
+    assert rooms == {(i, j) for i in range(num_cols) for j in range(num_rows)}
