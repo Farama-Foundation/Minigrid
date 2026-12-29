@@ -803,4 +803,3 @@ def test_putnear_version_registration(base_id, expected_id):
         pytest.raises(gym.error.DeprecatedEnv),
     ):
         gym.make(f"{base_id}-v0")
-
