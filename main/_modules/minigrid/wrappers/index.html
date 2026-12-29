@@ -451,6 +451,7 @@
 <span></span><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">inspect</span><span class="w"> </span><span class="kn">import</span> <span class="n">signature</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gym</span>
@@ -466,6 +467,7 @@
     <span class="n">STATE_TO_IDX</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">minigrid.core.world_object</span><span class="w"> </span><span class="kn">import</span> <span class="n">Goal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">minigrid.minigrid_env</span><span class="w"> </span><span class="kn">import</span> <span class="n">MiniGridEnv</span>
 
 
 <div class="viewcode-block" id="ReseedWrapper">
@@ -809,17 +811,50 @@
 
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_image_source</span><span class="p">(</span><span class="n">env</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Skip wrappers that forward the same image space, such as reward wrappers."""</span>
+    <span class="n">image_space</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">observation_space</span><span class="p">[</span><span class="s2">"image"</span><span class="p">]</span>
+    <span class="k">while</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="n">Wrapper</span><span class="p">):</span>
+        <span class="n">inner_space</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">env</span><span class="o">.</span><span class="n">observation_space</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inner_space</span><span class="p">,</span> <span class="n">spaces</span><span class="o">.</span><span class="n">Dict</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="n">inner_space</span><span class="o">.</span><span class="n">spaces</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"image"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">image_space</span>
+        <span class="p">):</span>
+            <span class="k">break</span>
+        <span class="n">env</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">env</span>
+    <span class="k">return</span> <span class="n">env</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_render_partial_rgb</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="n">tile_size</span><span class="p">,</span> <span class="n">agent_view_size</span><span class="p">):</span>
+    <span class="c1"># Keep the original rendering path for environments with custom renderers.</span>
+    <span class="k">if</span> <span class="n">agent_view_size</span> <span class="o">==</span> <span class="n">env</span><span class="o">.</span><span class="n">agent_view_size</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">env</span><span class="o">.</span><span class="n">get_frame</span><span class="p">(</span><span class="n">tile_size</span><span class="o">=</span><span class="n">tile_size</span><span class="p">,</span> <span class="n">agent_pov</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="n">render</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">get_pov_render</span>
+    <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">render</span><span class="p">,</span> <span class="s2">"__func__"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">MiniGridEnv</span><span class="o">.</span><span class="n">get_pov_render</span><span class="p">:</span>
+        <span class="c1"># Check compatibility before calling a custom renderer so errors inside it propagate.</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">signature</span><span class="p">(</span><span class="n">render</span><span class="p">)</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">tile_size</span><span class="p">,</span> <span class="n">agent_view_size</span><span class="o">=</span><span class="n">agent_view_size</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">MiniGridEnv</span><span class="o">.</span><span class="n">get_pov_render</span><span class="p">(</span>
+                <span class="n">env</span><span class="p">,</span> <span class="n">tile_size</span><span class="p">,</span> <span class="n">agent_view_size</span><span class="o">=</span><span class="n">agent_view_size</span>
+            <span class="p">)</span>
+    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">tile_size</span><span class="p">,</span> <span class="n">agent_view_size</span><span class="o">=</span><span class="n">agent_view_size</span><span class="p">)</span>
+
+
 <div class="viewcode-block" id="RGBImgPartialObsWrapper">
 <a class="viewcode-back" href="../../../api/wrappers/#minigrid.wrappers.RGBImgPartialObsWrapper">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RGBImgPartialObsWrapper</span><span class="p">(</span><span class="n">ObservationWrapper</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Wrapper to use partially observable RGB image as observation.</span>
 <span class="sd">    This can be used to have the agent to solve the gridworld in pixel space.</span>
+<span class="sd">    Apply ``ViewSizeWrapper`` before or after this wrapper to set the view</span>
+<span class="sd">    size in tiles. Each tile occupies ``tile_size`` pixels along each axis.</span>
 
 <span class="sd">    Example:</span>
 <span class="sd">        &gt;&gt;&gt; import gymnasium as gym</span>
 <span class="sd">        &gt;&gt;&gt; import matplotlib.pyplot as plt</span>
-<span class="sd">        &gt;&gt;&gt; from minigrid.wrappers import RGBImgObsWrapper, RGBImgPartialObsWrapper</span>
+<span class="sd">        &gt;&gt;&gt; from minigrid.wrappers import RGBImgObsWrapper, RGBImgPartialObsWrapper, ViewSizeWrapper</span>
 <span class="sd">        &gt;&gt;&gt; env = gym.make("MiniGrid-LavaCrossingS11N5-v0")</span>
 <span class="sd">        &gt;&gt;&gt; obs, _ = env.reset()</span>
 <span class="sd">        &gt;&gt;&gt; plt.imshow(obs["image"])  # doctest: +SKIP</span>
@@ -832,6 +867,10 @@
 <span class="sd">        &gt;&gt;&gt; obs, _ = env_obs.reset()</span>
 <span class="sd">        &gt;&gt;&gt; plt.imshow(obs["image"])  # doctest: +SKIP</span>
 <span class="sd">        ![RGBImgPartialObsWrapper](../figures/lavacrossing_RGBImgPartialObsWrapper.png)</span>
+<span class="sd">        &gt;&gt;&gt; env_obs = RGBImgPartialObsWrapper(ViewSizeWrapper(env, agent_view_size=5))</span>
+<span class="sd">        &gt;&gt;&gt; obs, _ = env_obs.reset()</span>
+<span class="sd">        &gt;&gt;&gt; obs["image"].shape</span>
+<span class="sd">        (40, 40, 3)</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">env</span><span class="p">,</span> <span class="n">tile_size</span><span class="o">=</span><span class="mi">8</span><span class="p">):</span>
@@ -840,11 +879,18 @@
         <span class="c1"># Rendering attributes for observations</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span> <span class="o">=</span> <span class="n">tile_size</span>
 
-        <span class="n">obs_shape</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">observation_space</span><span class="o">.</span><span class="n">spaces</span><span class="p">[</span><span class="s2">"image"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span>
+        <span class="c1"># An inner RGB image has pixel dimensions, but the view is measured in tiles.</span>
+        <span class="n">source</span> <span class="o">=</span> <span class="n">_image_source</span><span class="p">(</span><span class="n">env</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="p">(</span><span class="n">ViewSizeWrapper</span><span class="p">,</span> <span class="n">RGBImgPartialObsWrapper</span><span class="p">)):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">agent_view_size</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">agent_view_size</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">agent_view_size</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">observation_space</span><span class="p">[</span><span class="s2">"image"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+        <span class="n">side</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">agent_view_size</span> <span class="o">*</span> <span class="n">tile_size</span>
         <span class="n">new_image_space</span> <span class="o">=</span> <span class="n">spaces</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span>
             <span class="n">low</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
             <span class="n">high</span><span class="o">=</span><span class="mi">255</span><span class="p">,</span>
-            <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">obs_shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">tile_size</span><span class="p">,</span> <span class="n">obs_shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">tile_size</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+            <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">side</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
             <span class="n">dtype</span><span class="o">=</span><span class="s2">"uint8"</span><span class="p">,</span>
         <span class="p">)</span>
 
@@ -853,8 +899,8 @@
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">observation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obs</span><span class="p">):</span>
-        <span class="n">rgb_img_partial</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">unwrapped</span><span class="o">.</span><span class="n">get_frame</span><span class="p">(</span>
-            <span class="n">tile_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">,</span> <span class="n">agent_pov</span><span class="o">=</span><span class="kc">True</span>
+        <span class="n">rgb_img_partial</span> <span class="o">=</span> <span class="n">_render_partial_rgb</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">unwrapped</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">agent_view_size</span>
         <span class="p">)</span>
 
         <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">obs</span><span class="p">,</span> <span class="s2">"image"</span><span class="p">:</span> <span class="n">rgb_img_partial</span><span class="p">}</span></div>
@@ -1133,6 +1179,8 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">ViewSizeWrapper</span><span class="p">(</span><span class="n">ObservationWrapper</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Wrapper to customize the agent field of view size.</span>
+<span class="sd">    When wrapping ``RGBImgPartialObsWrapper``, the observation stays in RGB</span>
+<span class="sd">    and uses the inner wrapper's tile size.</span>
 <span class="sd">    This cannot be used with fully observable wrappers.</span>
 
 <span class="sd">    Example:</span>
@@ -1156,23 +1204,33 @@
 
         <span class="bp">self</span><span class="o">.</span><span class="n">agent_view_size</span> <span class="o">=</span> <span class="n">agent_view_size</span>
 
-        <span class="c1"># Compute observation space with specified view size</span>
-        <span class="n">new_image_space</span> <span class="o">=</span> <span class="n">gym</span><span class="o">.</span><span class="n">spaces</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span>
-            <span class="n">low</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mi">255</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">agent_view_size</span><span class="p">,</span> <span class="n">agent_view_size</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"uint8"</span>
+        <span class="n">source</span> <span class="o">=</span> <span class="n">_image_source</span><span class="p">(</span><span class="n">env</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">RGBImgPartialObsWrapper</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_rgb_tile_size</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">tile_size</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">ViewSizeWrapper</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_rgb_tile_size</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">_rgb_tile_size</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_rgb_tile_size</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">side</span> <span class="o">=</span> <span class="n">agent_view_size</span> <span class="o">*</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_rgb_tile_size</span> <span class="ow">or</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_image_shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">side</span><span class="p">,</span> <span class="n">side</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+        <span class="n">new_image_space</span> <span class="o">=</span> <span class="n">spaces</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span>
+            <span class="n">low</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mi">255</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_image_shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span>
         <span class="p">)</span>
 
-        <span class="c1"># Override the environment's observation spaceexit</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">observation_space</span> <span class="o">=</span> <span class="n">spaces</span><span class="o">.</span><span class="n">Dict</span><span class="p">(</span>
             <span class="p">{</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">observation_space</span><span class="o">.</span><span class="n">spaces</span><span class="p">,</span> <span class="s2">"image"</span><span class="p">:</span> <span class="n">new_image_space</span><span class="p">}</span>
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">observation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obs</span><span class="p">):</span>
-        <span class="n">env</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">unwrapped</span>
-
-        <span class="n">grid</span><span class="p">,</span> <span class="n">vis_mask</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">gen_obs_grid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">agent_view_size</span><span class="p">)</span>
-
-        <span class="c1"># Encode the partially observable view into a numpy array</span>
-        <span class="n">image</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">vis_mask</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rgb_tile_size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">obs</span><span class="p">[</span><span class="s2">"image"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">_image_shape</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">obs</span>
+            <span class="n">image</span> <span class="o">=</span> <span class="n">_render_partial_rgb</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">unwrapped</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rgb_tile_size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">agent_view_size</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">grid</span><span class="p">,</span> <span class="n">vis_mask</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">unwrapped</span><span class="o">.</span><span class="n">gen_obs_grid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">agent_view_size</span><span class="p">)</span>
+            <span class="n">image</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">vis_mask</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">obs</span><span class="p">,</span> <span class="s2">"image"</span><span class="p">:</span> <span class="n">image</span><span class="p">}</span></div>
 

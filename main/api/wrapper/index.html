@@ -484,6 +484,23 @@ use the <code class="docutils literal notranslate"><span class="pre">RGBImgParti
 <span class="n">obs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span> <span class="c1"># This now produces an RGB tensor only</span>
 </pre></div>
 </div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">ViewSizeWrapper</span></code> to set the field of view in tiles. You can apply it
+before or after <code class="docutils literal notranslate"><span class="pre">RGBImgPartialObsWrapper</span></code>. A five-tile view with eight pixels
+per tile produces a 40 × 40 RGB image in either order. Apply <code class="docutils literal notranslate"><span class="pre">ImgObsWrapper</span></code>
+last if you only need the image.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">minigrid.wrappers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ViewSizeWrapper</span>
+
+<span class="n">env</span> <span class="o">=</span> <span class="n">gym</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">"MiniGrid-Empty-8x8-v0"</span><span class="p">)</span>
+<span class="n">env</span> <span class="o">=</span> <span class="n">RGBImgPartialObsWrapper</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="n">tile_size</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">env</span> <span class="o">=</span> <span class="n">ViewSizeWrapper</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="n">agent_view_size</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">obs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">obs</span><span class="p">[</span><span class="s2">"image"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Custom environments can render resized views by accepting the keyword
+<code class="docutils literal notranslate"><span class="pre">agent_view_size</span></code> in <code class="docutils literal notranslate"><span class="pre">get_pov_render</span></code> and passing it to <code class="docutils literal notranslate"><span class="pre">super().get_pov_render</span></code>.
+If an override only accepts <code class="docutils literal notranslate"><span class="pre">tile_size</span></code>, the wrappers use it for the default
+view and use MiniGrid’s standard renderer for other sizes.</p>
 <div class="toctree-wrapper compound">
 </div>
 </section>

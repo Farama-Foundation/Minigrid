@@ -329,13 +329,15 @@ This can be used to have the agent to solve the gridworld in pixel space.
 
 Wrapper to use partially observable RGB image as observation.
 This can be used to have the agent to solve the gridworld in pixel space.
+Apply `ViewSizeWrapper` before or after this wrapper to set the view
+size in tiles. Each tile occupies `tile_size` pixels along each axis.
 
 ### Example
 
 ```pycon
 >>> import gymnasium as gym
 >>> import matplotlib.pyplot as plt
->>> from minigrid.wrappers import RGBImgObsWrapper, RGBImgPartialObsWrapper
+>>> from minigrid.wrappers import RGBImgObsWrapper, RGBImgPartialObsWrapper, ViewSizeWrapper
 >>> env = gym.make("MiniGrid-LavaCrossingS11N5-v0")
 >>> obs, _ = env.reset()
 >>> plt.imshow(obs["image"])
@@ -348,6 +350,10 @@ This can be used to have the agent to solve the gridworld in pixel space.
 >>> obs, _ = env_obs.reset()
 >>> plt.imshow(obs["image"])
 ![RGBImgPartialObsWrapper](../figures/lavacrossing_RGBImgPartialObsWrapper.png)
+>>> env_obs = RGBImgPartialObsWrapper(ViewSizeWrapper(env, agent_view_size=5))
+>>> obs, _ = env_obs.reset()
+>>> obs["image"].shape
+(40, 40, 3)
 ```
 
 # Position Bonus
@@ -420,6 +426,8 @@ the coordinates on the grid, and IDX is the id of the object.
 ### *class* minigrid.wrappers.ViewSizeWrapper(env, agent_view_size=7)
 
 Wrapper to customize the agent field of view size.
+When wrapping `RGBImgPartialObsWrapper`, the observation stays in RGB
+and uses the inner wrapper’s tile size.
 This cannot be used with fully observable wrappers.
 
 ### Example
