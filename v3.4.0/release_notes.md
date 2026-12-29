@@ -1,6 +1,6 @@
 # Release Notes
 
-## Minigrid 3.4.0: 3x speed up, maze environments, bug fixes
+## Minigrid 3.4.0: 3x speedup, maze environments, bug fixes
 
 *Released on 2026-12-29 - [GitHub](https://github.com/Farama-Foundation/Minigrid/releases/tag/v3.4.0) - [PyPI](https://pypi.org/project/minigrid/3.4.0/)*
 
