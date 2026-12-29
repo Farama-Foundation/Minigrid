@@ -9,6 +9,7 @@ import pytest
 from pytest_mock import MockerFixture
 
 from minigrid.benchmark import benchmark
+from minigrid.core.actions import Actions
 from minigrid.manual_control import ManualControl
 from minigrid.minigrid_env import MiniGridEnv
 
@@ -41,7 +42,7 @@ def test_benchmark():
 
 def test_manual_control(mocker: MockerFixture):
     class FakeRandomKeyboardEvent:
-        active_actions = ["left", "right", "up", " ", "pageup", "pagedown"]
+        active_actions = ["left", "right", "up", "space", "page up", "page down"]
         reset_action = "backspace"
         close_action = "escape"
 
@@ -101,3 +102,37 @@ def test_manual_control_start_exits_on_close(close_event):
 
     assert manual_control.closed
     assert env.unwrapped.step_count == 0
+
+
+@pytest.mark.parametrize(
+    "key, action",
+    [
+        (pygame.K_LEFT, Actions.left),
+        (pygame.K_RIGHT, Actions.right),
+        (pygame.K_UP, Actions.forward),
+        (pygame.K_SPACE, Actions.toggle),
+        (pygame.K_PAGEUP, Actions.pickup),
+        (pygame.K_TAB, Actions.pickup),
+        (pygame.K_PAGEDOWN, Actions.drop),
+        (pygame.K_LSHIFT, Actions.drop),
+        (pygame.K_RETURN, Actions.done),
+        (pygame.K_KP_ENTER, Actions.done),
+    ],
+)
+def test_manual_control_key_actions(key, action, mocker: MockerFixture):
+    """Each key press should reach the environment as the matching action"""
+    env = gym.make("MiniGrid-Empty-5x5-v0", render_mode="human")
+    manual_control = ManualControl(env, seed=0)
+    step = mocker.patch.object(manual_control, "step")
+
+    reset = manual_control.reset
+
+    def reset_and_press(seed=None):
+        reset(seed)
+        pygame.event.post(pygame.event.Event(pygame.KEYDOWN, key=key))
+        pygame.event.post(pygame.event.Event(pygame.QUIT))
+
+    manual_control.reset = reset_and_press
+    manual_control.start()
+
+    step.assert_called_once_with(action)
