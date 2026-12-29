@@ -1,0 +1,205 @@
+<div class="versions_menu" hidden>
+    <button class="versions_menu__header" type="button" aria-expanded="false" aria-controls="versions-list">
+        <span id="versions_menu-current-version"></span>
+        <i class="icon"><svg>
+                <use href="#svg-arrow-right"></use>
+            </svg></i>
+    </button>
+    <div class="versions_menu__content" id="versions-list" hidden>
+        <span>Versions</span>
+        <ul class="versions_menu__list">
+            <!-- Versions list -->
+        </ul>
+    </div>
+    <style>
+        .versions_menu {
+            position: fixed;
+            bottom: 0;
+            right: min(30px, 4vw);
+            width: min(200px, 60vw);
+            font-family: var(--font-stack, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji);
+            border: 1px solid var(--color-background-border, #eeebee);
+            border-radius: 8px 8px 0 0;
+            z-index: 98;
+            overflow: hidden;
+        }
+
+        .versions_menu__header {
+            display: flex;
+            align-items: center;
+            border: 0;
+            width: 100%;
+            min-height: 44px;
+            font: inherit;
+            color: inherit;
+            padding: 10px 12px;
+            font-size: 14px;
+            border-bottom: 1px solid var(--color-background-border, #eeebee);
+            background-color: var(--color-background-secondary, #f8f9fb);
+            cursor: pointer;
+        }
+
+        .versions_menu__header:focus-visible {
+            outline-offset: -3px;
+        }
+
+        .versions_menu__header:hover {
+            background-color: var(--color-background-hover, #efeff4);
+        }
+
+        .versions_menu__header span {
+            display: flex;
+            flex: 1;
+        }
+
+        .versions_menu__header svg {
+            transform: rotate(-90deg);
+        }
+
+        .versions_menu__header[aria-expanded="true"] svg {
+            transform: rotate(90deg);
+        }
+
+        .versions_menu__content {
+            max-height: min(300px, 65vh);
+            overflow: auto;
+            overscroll-behavior: contain;
+            background-color: var(--color-background-primary, #fff);
+            box-sizing: border-box;
+        }
+
+        .versions_menu__content span {
+            display: block;
+            padding: 8px 10px;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--color-foreground-muted, #646776);
+        }
+
+        .versions_menu__list {
+            list-style: none;
+            padding: 0 8px 8px;
+            margin: 0;
+        }
+
+        .versions_menu__list li {
+            border-radius: 4px;
+        }
+
+        .versions_menu__list li a {
+            display: block;
+            padding: 6px 10px;
+            font-size: 14px;
+            color: var(--color-content-foreground, #000);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .versions_menu__list a[aria-current] {
+            font-weight: bold;
+        }
+
+        .versions_menu__list li:hover {
+            background-color: var(--color-sidebar-item-background--hover, #efeff4)
+        }
+
+        @media screen and (max-width: 400px) {
+            .versions_menu {
+                width: min(160px, 80vw);
+            }
+        }
+    </style>
+    <script>
+        // This fragment is also loaded by archived builds. Keep its behavior
+        // self-contained and do not depend on the installed theme bundle.
+        (async () => {
+            const { githubUser, githubRepo } = versioningConfig;
+            if (!githubUser || !githubRepo) return;
+            const menu = document.querySelector(".versions_menu");
+            const button = menu.querySelector("button");
+            const content = menu.querySelector(".versions_menu__content");
+            const list = menu.querySelector("ul");
+            const response = await fetch(`https://api.github.com/repos/${githubUser}/${githubRepo}/git/trees/gh-pages`);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const { tree } = await response.json();
+            const folders = tree.filter(entry => entry.type === "tree").map(entry => entry.path);
+            const release = /^v?\d+(?:\.\d+)+(?:[-.]?[a-z][\w.-]*)?$/i;
+            const stable = /^v?\d+(?:\.\d+)+$/i;
+            const versions = folders.filter(name => release.test(name));
+            // Stable releases precede prereleases. Compare components numerically.
+            const collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+            versions.sort((a, b) => Number(stable.test(b)) - Number(stable.test(a))
+                || collator.compare(b.replace(/^v/i, ""), a.replace(/^v/i, "")));
+            const latest = versions[0];
+            if (folders.includes("main")) versions.unshift("main");
+            if (!versions.length) return;
+
+            const parts = location.pathname.split("/").slice(1);
+            const current = parts[0] === "main" || release.test(parts[0]) ? parts.shift() : latest;
+            if (!current) return;
+            // Stay on this origin even if the incoming path has repeated slashes.
+            const path = "/" + parts.join("/").replace(/^\/+/, "") + location.search + location.hash;
+            const label = version => version === "main" ? "main (unstable)"
+                : version === latest ? `${version} (latest)` : version;
+            for (const version of versions) {
+                const link = document.createElement("a");
+                link.textContent = label(version);
+                link.href = (version === latest ? "" : "/" + version) + path;
+                if (version === current) link.setAttribute("aria-current", "page");
+                const item = document.createElement("li");
+                item.append(link);
+                list.append(item);
+            }
+            button.querySelector("span").textContent = label(current);
+            button.setAttribute("aria-label", `Documentation version: ${label(current)}`);
+            function setOpen(open) {
+                content.hidden = !open;
+                button.setAttribute("aria-expanded", String(open));
+            }
+            button.addEventListener("click", () => setOpen(content.hidden));
+            menu.addEventListener("keydown", event => {
+                if (event.key === "Escape" && !content.hidden) {
+                    setOpen(false);
+                    button.focus();
+                }
+            });
+            document.addEventListener("click", event => {
+                if (!menu.contains(event.target)) setOpen(false);
+            });
+            document.addEventListener("focusin", event => {
+                if (!menu.contains(event.target)) setOpen(false);
+            });
+            menu.hidden = false;
+        })().catch(error => console.warn("Unable to load documentation versions", error));
+    </script>
+    <script>
+        (() => {
+            // New builds already load the script from the footer template.
+            if (document.querySelector('script[src$="/copyright-year.js"]')) return;
+
+            const script = document.createElement("script");
+            script.src = "/main/_static/farama/copyright-year.js";
+            script.onerror = () => {
+                const fallback = document.createElement("script");
+                fallback.src = "/_static/farama/copyright-year.js";
+                document.head.append(fallback);
+            };
+            document.head.append(script);
+        })();
+    </script>
+    <script>
+        (() => {
+            // Archived docs versions were built before the shared Farama header
+            // script existed, and this file is the only thing they load at view
+            // time, so load the script for them here. Header changes belong in
+            // that script (in the farama.org repository), not in this file.
+            const src = "https://farama.org/assets/docs/shared.js";
+            // Current builds already load it from the page template.
+            if (document.querySelector(`script[src="${src}"]`)) return;
+
+            const script = document.createElement("script");
+            script.src = src;
+            document.head.append(script);
+        })();
+    </script>
+</div>
