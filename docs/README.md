@@ -45,7 +45,8 @@ script from the repository root to update its previews, or run both in any order
 [`gen_random_policy_gifs.py`](_scripts/gen_random_policy_gifs.py) records an
 agent taking seeded random actions. It uses the first registered variant of
 each environment class and records a separate GIF for each registered WFC
-preset. It skips the trained previews for DoorKey, Memory, and GoToDoor.
+preset. It skips the trained previews for DoorKey, Memory, GoToDoor, and
+RedBlueDoor.
 
 ```sh
 python -m pip install -e '.[wfc]' pillow tqdm
@@ -59,8 +60,8 @@ Q-learning policy from scratch for each selected task. It records episodes
 with fixed seeds, choosing the highest-valued action at each step. It replaces
 a task's GIF only if the agent succeeds in every recorded episode.
 
-Run the script without arguments for all three tasks, or pass one of
-`DoorKeyEnv`, `MemoryEnv`, or `GoToDoorEnv` to update a single preview.
+Run the script without arguments for all tasks, or pass one of `DoorKeyEnv`,
+`MemoryEnv`, `GoToDoorEnv`, or `RedBlueDoorEnv` to update a single preview.
 
 ```sh
 python docs/_scripts/gen_policy_gifs.py

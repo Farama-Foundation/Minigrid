@@ -22,6 +22,7 @@ def test_random_policy_previews(monkeypatch):
         gym.spec("MiniGrid-DoorKey-5x5-v0"),
         gym.spec("MiniGrid-MemoryS7-v0"),
         gym.spec("MiniGrid-GoToDoor-5x5-v0"),
+        gym.spec("MiniGrid-RedBlueDoors-6x6-v0"),
         gym.spec("MiniGrid-MazeS9-v0"),
         gym.spec("MiniGrid-Empty-5x5-v0"),
         gym.spec("MiniGrid-Empty-8x8-v0"),
