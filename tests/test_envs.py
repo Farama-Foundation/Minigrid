@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import pickle
 import re
@@ -16,6 +17,7 @@ from minigrid.core.constants import OBJECT_TO_IDX
 from minigrid.core.grid import Grid
 from minigrid.core.mission import MissionSpace
 from minigrid.core.world_object import Ball, Door, Goal, Key, Wall
+from minigrid.envs import MemoryEnv
 from tests.utils import all_testing_env_specs, assert_equals
 
 CHECK_ENV_IGNORE_WARNINGS = [
@@ -122,6 +124,32 @@ def test_render_modes(spec):
             new_env.reset()
             new_env.step(new_env.action_space.sample())
             new_env.render()
+
+
+def test_pov_render_highlight():
+    frames = {}
+    for highlight in [True, False]:
+        env = gym.make(
+            "MiniGrid-Empty-8x8-v0",
+            render_mode="rgb_array",
+            agent_pov=True,
+            highlight=highlight,
+        )
+        env.reset(seed=0)
+        frames[highlight] = env.render()
+        frame = env.unwrapped.get_frame(highlight=highlight, agent_pov=True)
+        np.testing.assert_array_equal(frame, frames[highlight])
+
+    assert not np.array_equal(frames[True], frames[False])
+
+
+def test_pov_render_legacy_override(monkeypatch):
+    with gym.make("MiniGrid-Empty-8x8-v0") as env:
+        env.reset(seed=0)
+        base = env.unwrapped
+        frame = base.get_pov_render(8)
+        monkeypatch.setattr(base, "get_pov_render", lambda tile_size: frame)
+        assert base.get_frame(tile_size=8, agent_pov=True) is frame
 
 
 @pytest.mark.parametrize(
@@ -571,6 +599,36 @@ def test_hash_same_state_after_moving_back(env_id):
     assert env.hash() == start_hash
 
 
+def test_hash_unchanged_when_nothing_is_carried():
+    env = gym.make("MiniGrid-Empty-5x5-v0").unwrapped
+    env.reset(seed=0)
+
+    assert env.carrying is None
+    # An empty-handed state hashes the grid, agent position and direction only
+    expected = hashlib.sha256()
+    agent_pos = tuple(int(x) for x in env.agent_pos)
+    for item in [env.grid.encode().tolist(), agent_pos, env.agent_dir]:
+        expected.update(str(item).encode("utf8"))
+    assert env.hash() == expected.hexdigest()[:16]
+
+
+@pytest.mark.parametrize("env_id", ["MiniGrid-Empty-5x5-v0", "BabyAI-KeyInBox-v0"])
+def test_hash_differs_for_different_carried_objects(env_id):
+    env = gym.make(env_id).unwrapped
+    env.reset(seed=0)
+
+    empty_hash = env.hash()
+    env.carrying = Key("red")
+    key_hash = env.hash()
+    env.carrying = Ball("red")
+    ball_hash = env.hash()
+    env.carrying = Key("blue")
+    blue_key_hash = env.hash()
+
+    # Same grid, position and direction: only what the agent carries differs
+    assert len({empty_hash, key_hash, ball_hash, blue_key_hash}) == 4
+
+
 @pytest.mark.parametrize("goal_pos", [None, (3, 5)], ids=["random-goal", "fixed-goal"])
 def test_fourrooms_goal_position(goal_pos):
     """The goal should know where it is, also when its position is passed in"""
@@ -639,3 +697,24 @@ def test_go_to_object_version_registration(base_id):
         pytest.raises(gym.error.DeprecatedEnv),
     ):
         gym.make(f"{base_id}-v0")
+
+
+def test_memory_env_default_size():
+    """MemoryEnv() should reset, with the layout of MiniGrid-MemoryS7-v0"""
+    env = MemoryEnv()
+    obs, _ = env.reset(seed=0)
+
+    registered = gym.make("MiniGrid-MemoryS7-v0").unwrapped
+    registered_obs, _ = registered.reset(seed=0)
+
+    assert env.grid == registered.grid
+    assert_equals(obs, registered_obs)
+    env.close()
+    registered.close()
+
+
+@pytest.mark.parametrize("size", [4, 8, 10])
+def test_memory_env_even_size(size):
+    """An even size should be rejected when the environment is created"""
+    with pytest.raises(ValueError, match="odd size"):
+        MemoryEnv(size=size)

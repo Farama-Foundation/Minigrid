@@ -25,7 +25,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Operating System :: OS Independent",
 ]
-dependencies = ["numpy>=1.18.0", "gymnasium>=0.28.1", "pygame-ce>=2.4.0"]
+dependencies = ["numpy>=2.0", "gymnasium>=1.1.0", "pygame-ce>=2.4.0"]
 dynamic = ["version"]
 
 [project.optional-dependencies]
@@ -34,7 +34,7 @@ testing = [
     "pytest-xdist",
     "pytest-timeout",
     "pytest-mock",
-    "matplotlib"
+    "matplotlib>=3.8.4"
 ]
 wfc = ["networkx", "imageio>=2.31.1"]
 

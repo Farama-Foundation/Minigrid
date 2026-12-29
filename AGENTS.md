@@ -21,6 +21,7 @@
 - Reuse `MiniGridEnv` and the helpers in `minigrid/core/` when adding environments. See `docs/content/create_env_tutorial.md` for the `_gen_grid()` pattern.
 - Preserve Gymnasium's `reset()` and `step()` return signatures, and keep observations consistent with the declared observation space. Use the environment's seeded RNG (`self.np_random` or the existing `_rand_*` helpers) for environment randomness.
 - Export new environment classes from the appropriate package and register public variants in `minigrid/__init__.py`. Check versioned environment IDs when changing task semantics or seeded behavior that experiments depend on.
+- Use version tags for external actions in `uses:`. Prefer floating tags such as `actions/checkout@v7` or `pypa/cibuildwheel@v4.3`. Use a full release tag when no floating tag is available. Avoid commit SHAs and branches.
 
 ## Branch names
 

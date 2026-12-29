@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import dataclasses
+
 import numpy as np
 import pytest
 from numpy.typing import NDArray
@@ -161,3 +163,31 @@ def test_run() -> None:
             backtracking=True,
             checkFeasible=explode,
         )
+
+
+@pytest.mark.parametrize(
+    "make_heuristic, expected",
+    [
+        (wfc_solver.makeRarestPatternHeuristic, 1),
+        (wfc_solver.makeMostCommonPatternHeuristic, 0),
+    ],
+)
+def test_count_pattern_heuristics(make_heuristic, expected) -> None:
+    # Patterns 0, 1 and 2 are used 3, 2 and 4 times. The cell excludes pattern 2.
+    total_wave = (np.arange(4) < np.array([[3], [2], [4]])).reshape(3, 1, 4)
+    cell = np.array([True, True, False])
+    heu = make_heuristic(np.ones(3), np.random.default_rng(0))
+    assert heu(cell, total_wave) == expected
+
+
+def test_rarest_heuristic_generates_maze() -> None:
+    pytest.importorskip("networkx")
+    pytest.importorskip("imageio")
+    from minigrid.envs.wfc import WFCEnv
+    from minigrid.envs.wfc.config import WFC_PRESETS_ALL
+
+    config = dataclasses.replace(
+        WFC_PRESETS_ALL["MazeSimple"], choice_heuristic="rarest"
+    )
+    env = WFCEnv(wfc_config=config, size=9)
+    env.reset(seed=0)

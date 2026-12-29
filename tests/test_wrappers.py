@@ -684,7 +684,14 @@ def test_symbolic_obs_wrapper(env_id):
         == np.array([goal_pos[0], goal_pos[1], OBJECT_TO_IDX["goal"]])
     )
 
+    previous_image = obs["image"]
+    previous_image.fill(-1)
     obs, _, _, _, _ = env.step(2)
+    assert np.all(previous_image == -1)
+    x, y = np.indices((env.unwrapped.width, env.unwrapped.height))
+    assert np.array_equal(obs["image"][:, :, 0], x)
+    assert np.array_equal(obs["image"][:, :, 1], y)
+
     agent_pos = env.unwrapped.agent_pos
     goal_pos = env.unwrapped.goal_pos
 
@@ -842,6 +849,33 @@ def test_dict_observation_space_doesnt_clash_with_one_hot():
     obs, _, _, _, _ = env.step(0)
     assert obs["image"].shape == (7, 7, 20)
     assert env.observation_space["image"].shape == (7, 7, 20)
+    env.close()
+
+
+def test_dict_observation_space_wrapper_keeps_extra_keys():
+    env = DictObservationSpaceWrapper(
+        DirectionObsWrapper(gym.make("MiniGrid-Empty-5x5-v0"))
+    )
+    assert "goal_direction" in env.observation_space.spaces
+    obs, _ = env.reset(seed=0)
+    assert env.observation_space.contains(obs)
+    for action in (2, 0, 1):
+        obs, _, _, _, _ = env.step(action)
+        assert env.observation_space.contains(obs)
+    env.close()
+
+
+def test_dict_observation_space_wrapper_plain_env_space():
+    inner = gym.make("MiniGrid-Empty-5x5-v0")
+    env = DictObservationSpaceWrapper(inner)
+    expected = gym.spaces.Dict(
+        {
+            "image": inner.observation_space["image"],
+            "direction": gym.spaces.Discrete(4),
+            "mission": gym.spaces.MultiDiscrete([52] * 50),
+        }
+    )
+    assert env.observation_space == expected
     env.close()
 
 
