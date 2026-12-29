@@ -570,6 +570,25 @@ def test_pprint_grid(env_id="MiniGrid-Empty-8x8-v0"):
     assert isinstance(env.unwrapped.pprint_grid(), str)
 
 
+@pytest.mark.parametrize("custom_first", [False, True])
+def test_render_tile_distinguishes_custom_renderers(monkeypatch, custom_first):
+    class DarkGoal(Goal):
+        def render(self, img):
+            super().render(img)
+            img //= 2
+
+    monkeypatch.setattr(Grid, "tile_cache", {})
+    goal, dark_goal = Goal(), DarkGoal()
+    assert goal.encode() == dark_goal.encode()
+
+    first, second = (dark_goal, goal) if custom_first else (goal, dark_goal)
+    first_tile = Grid.render_tile(first, tile_size=8)
+    second_tile = Grid.render_tile(second, tile_size=8)
+
+    assert not np.array_equal(first_tile, second_tile)
+    np.testing.assert_array_equal(Grid.render_tile(first, tile_size=8), first_tile)
+
+
 def test_render_tile_subdivisions(monkeypatch):
     monkeypatch.setattr(Grid, "tile_cache", {})
     aliased = Grid.render_tile(None, agent_dir=0, tile_size=8, subdivs=1)
