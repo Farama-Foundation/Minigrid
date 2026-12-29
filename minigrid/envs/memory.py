@@ -13,11 +13,13 @@ class MemoryEnv(MiniGridEnv):
     """
     ## Description
 
-    This environment is a memory test. The agent starts in a small room where it
-    sees an object. It then has to go through a narrow hallway which ends in a
-    split. At each end of the split there is an object, one of which is the same
-    as the object in the starting room. The agent has to remember the initial
-    object, and go to the matching object at split.
+    The agent starts facing right, either in the room on the left or along
+    the hallway. It may need to turn around and return to the room to see
+    the cue, a green key or a green ball. The agent cannot pick up the cue.
+
+    At the right end of the hallway, one branch leads to a green key and
+    the other to a green ball. The agent must remember the cue and step
+    into the branch with the matching object.
 
     ## Mission Space
 
@@ -30,10 +32,12 @@ class MemoryEnv(MiniGridEnv):
     | 0   | left         | Turn left                 |
     | 1   | right        | Turn right                |
     | 2   | forward      | Move forward              |
-    | 3   | pickup       | Pick up an object         |
+    | 3   | pickup       | Unused                    |
     | 4   | drop         | Unused                    |
-    | 5   | toggle       | Toggle/activate an object |
+    | 5   | toggle       | Unused                    |
     | 6   | done         | Unused                    |
+
+    Unused actions still count toward the step limit.
 
     ## Observation Encoding
 
@@ -51,8 +55,8 @@ class MemoryEnv(MiniGridEnv):
 
     The episode ends if any one of the following conditions is met:
 
-    1. The agent reaches the correct matching object.
-    2. The agent reaches the wrong matching object.
+    1. The agent steps onto the square next to the matching object (success).
+    2. The agent steps onto the square next to the other object (failure).
     3. Timeout (see `max_steps`).
 
     ## Registered Configurations
@@ -63,6 +67,8 @@ class MemoryEnv(MiniGridEnv):
     - `MiniGrid-MemoryS13Random-v0`
     - `MiniGrid-MemoryS13-v0`
     - `MiniGrid-MemoryS11-v0`
+    - `MiniGrid-MemoryS9-v0`
+    - `MiniGrid-MemoryS7-v0`
 
     """
 
