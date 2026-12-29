@@ -8,7 +8,7 @@ import pygame
 import pytest
 from pytest_mock import MockerFixture
 
-from minigrid.benchmark import benchmark
+from minigrid.benchmark import benchmark, benchmark_manual_control
 from minigrid.manual_control import ManualControl
 from minigrid.minigrid_env import MiniGridEnv
 
@@ -37,6 +37,22 @@ def test_benchmark():
     "Test that the benchmark function works for a specific environment"
     env_id = "MiniGrid-Empty-16x16-v0"
     benchmark(env_id, num_resets=10, num_frames=100)
+
+
+def test_benchmark_manual_control(mocker: MockerFixture, capsys):
+    """Exercise both views without relying on the CLI's parsed arguments."""
+    reset = mocker.spy(MiniGridEnv, "reset")
+    close = mocker.spy(MiniGridEnv, "close")
+    benchmark_manual_control(
+        "MiniGrid-Empty-5x5-v0", num_resets=1, num_frames=2, tile_size=16, seed=42
+    )
+
+    assert [call.kwargs["seed"] for call in reset.call_args_list] == [42, 42]
+    full, agent = (call.args[0] for call in close.call_args_list)
+    assert full.render_size == (5 * 16, 5 * 16)
+    assert agent.render_size == (7 * 16, 7 * 16)
+    assert agent.step_count == 2
+    assert "Agent view FPS:" in capsys.readouterr().out
 
 
 def test_manual_control(mocker: MockerFixture):
