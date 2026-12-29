@@ -5,8 +5,8 @@
 |                   |                                                                                                                                                                                                                                            |
 |-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Action Space      | `Discrete(7)`                                                                                                                                                                                                                              |
-| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function GoToObjectEnv._gen_mission at 0x7fb2c174dee0>, [['blue', 'green', 'grey', 'purple', 'red', 'yellow'], ['key', 'ball', 'box']]))` |
-| Creation          | `gymnasium.make("MiniGrid-GoToObject-8x8-N2-v0")`                                                                                                                                                                                          |
+| Observation Space | `Dict('direction': Discrete(4), 'image': Box(0, 255, (7, 7, 3), uint8), 'mission': MissionSpace(<function GoToObjectEnv._gen_mission at 0x7f3721cd1ee0>, [['blue', 'green', 'grey', 'purple', 'red', 'yellow'], ['key', 'ball', 'box']]))` |
+| Creation          | `gymnasium.make("MiniGrid-GoToObject-8x8-N2-v1")`                                                                                                                                                                                          |
 
 ## Description
 
@@ -57,5 +57,12 @@ The episode ends if any one of the following conditions is met:
 
 ## Registered Configurations
 
-- `MiniGrid-GoToObject-6x6-N2-v0`
-- `MiniGrid-GoToObject-8x8-N2-v0`
+- `MiniGrid-GoToObject-6x6-N2-v1`
+- `MiniGrid-GoToObject-8x8-N2-v1`
+
+## Version History
+
+- v1: The `done` action is rewarded next to where the target object is now,
+  not next to the cell it was placed in at reset, which the agent can empty
+  by picking the target up. Retired `MiniGrid-GoToObject-6x6-N2-v0` and
+  `MiniGrid-GoToObject-8x8-N2-v0`.

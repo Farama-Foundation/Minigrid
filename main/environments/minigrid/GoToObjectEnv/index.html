@@ -467,10 +467,10 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">Discrete(7)</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Observation Space</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Dict('direction':</span> <span class="pre">Discrete(4),</span> <span class="pre">'image':</span> <span class="pre">Box(0,</span> <span class="pre">255,</span> <span class="pre">(7,</span> <span class="pre">7,</span> <span class="pre">3),</span> <span class="pre">uint8),</span> <span class="pre">'mission':</span> <span class="pre">MissionSpace(&lt;function</span> <span class="pre">GoToObjectEnv._gen_mission</span> <span class="pre">at</span> <span class="pre">0x7fb2c174dee0&gt;,</span> <span class="pre">[['blue',</span> <span class="pre">'green',</span> <span class="pre">'grey',</span> <span class="pre">'purple',</span> <span class="pre">'red',</span> <span class="pre">'yellow'],</span> <span class="pre">['key',</span> <span class="pre">'ball',</span> <span class="pre">'box']]))</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Dict('direction':</span> <span class="pre">Discrete(4),</span> <span class="pre">'image':</span> <span class="pre">Box(0,</span> <span class="pre">255,</span> <span class="pre">(7,</span> <span class="pre">7,</span> <span class="pre">3),</span> <span class="pre">uint8),</span> <span class="pre">'mission':</span> <span class="pre">MissionSpace(&lt;function</span> <span class="pre">GoToObjectEnv._gen_mission</span> <span class="pre">at</span> <span class="pre">0x7f3721cd1ee0&gt;,</span> <span class="pre">[['blue',</span> <span class="pre">'green',</span> <span class="pre">'grey',</span> <span class="pre">'purple',</span> <span class="pre">'red',</span> <span class="pre">'yellow'],</span> <span class="pre">['key',</span> <span class="pre">'ball',</span> <span class="pre">'box']]))</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Creation</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">gymnasium.make(&quot;MiniGrid-GoToObject-8x8-N2-v0&quot;)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gymnasium.make(&quot;MiniGrid-GoToObject-8x8-N2-v1&quot;)</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -558,8 +558,17 @@ string.</p>
 <section id="registered-configurations">
 <h2>Registered Configurations<a class="headerlink" href="#registered-configurations" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-GoToObject-6x6-N2-v0</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-GoToObject-8x8-N2-v0</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-GoToObject-6x6-N2-v1</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MiniGrid-GoToObject-8x8-N2-v1</span></code></p></li>
+</ul>
+</section>
+<section id="version-history">
+<h2>Version History<a class="headerlink" href="#version-history" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>v1: The <code class="docutils literal notranslate"><span class="pre">done</span></code> action is rewarded next to where the target object is now,
+not next to the cell it was placed in at reset, which the agent can empty
+by picking the target up. Retired <code class="docutils literal notranslate"><span class="pre">MiniGrid-GoToObject-6x6-N2-v0</span></code> and
+<code class="docutils literal notranslate"><span class="pre">MiniGrid-GoToObject-8x8-N2-v0</span></code>.</p></li>
 </ul>
 </section>
 </section>
@@ -643,6 +652,7 @@ string.</p>
 <li><a class="reference internal" href="#rewards">Rewards</a></li>
 <li><a class="reference internal" href="#termination">Termination</a></li>
 <li><a class="reference internal" href="#registered-configurations">Registered Configurations</a></li>
+<li><a class="reference internal" href="#version-history">Version History</a></li>
 </ul>
 </li>
 </ul>
