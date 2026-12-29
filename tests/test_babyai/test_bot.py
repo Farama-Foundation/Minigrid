@@ -21,38 +21,27 @@ for k_i in gym.envs.registry.keys():
             babyai_envs.append(k_i)
 
 
+# A single replan can get stuck before the step limit is reached.
+@pytest.mark.timeout(10)
 @pytest.mark.parametrize("env_id", babyai_envs)
-def test_bot(env_id):
+@pytest.mark.parametrize("seed", range(5))
+def test_bot(env_id, seed):
     """
     The BabyAI Bot should be able to solve all BabyAI environments,
     allowing us therefore to generate demonstrations.
     """
-    # Use the parameter env_id to make the environment
-    env = gym.make(env_id)
-    # env = gym.make(env_id, render_mode="human") # for visual debugging
-
-    # reset env
-    curr_seed = 0
-
     num_steps = 240
-    terminated = False
-    while not terminated:
-        env.reset(seed=curr_seed)
-
-        # create expert bot
+    with gym.make(env_id) as env:
+        env.reset(seed=seed)
         expert = BabyAIBot(env)
-
         last_action = None
-        for _step in range(num_steps):
-            action = expert.replan(last_action)
-            obs, reward, terminated, truncated, info = env.step(action)
-            last_action = action
-            env.render()
+        for _ in range(num_steps):
+            last_action = expert.replan(last_action)
+            _, reward, terminated, truncated, _ = env.step(last_action)
+            if terminated or truncated:
+                assert terminated and reward > 0, env.unwrapped.mission
+                return
 
-            if terminated:
-                break
-
-        # try again with a different seed
-        curr_seed += 1
-
-    env.close()
+        pytest.fail(
+            f"Bot did not solve {env.unwrapped.mission!r} within {num_steps} steps"
+        )
