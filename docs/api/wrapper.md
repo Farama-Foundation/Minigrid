@@ -35,20 +35,24 @@ env = ImgObsWrapper(env) # Get rid of the 'mission' field
 obs, _ = env.reset() # This now produces an RGB tensor only
 ```
 
-Use `ViewSizeWrapper` to set the field of view in tiles. You can apply it
-before or after `RGBImgPartialObsWrapper`. A five-tile view with eight pixels
-per tile produces a 40 × 40 RGB image in either order. Apply `ImgObsWrapper`
+For a custom RGB view, apply `ViewSizeWrapper` first to set the field of view
+in tiles, then apply `RGBImgPartialObsWrapper` to render it. A five-tile view
+with eight pixels per tile produces a 40 × 40 RGB image. Apply `ImgObsWrapper`
 last if you only need the image.
 
 ```python
 from minigrid.wrappers import ViewSizeWrapper
 
 env = gym.make("MiniGrid-Empty-8x8-v0")
-env = RGBImgPartialObsWrapper(env, tile_size=8)
 env = ViewSizeWrapper(env, agent_view_size=5)
+env = RGBImgPartialObsWrapper(env, tile_size=8)
 obs, _ = env.reset(seed=10)
 assert obs["image"].shape == (40, 40, 3)
 ```
+
+Reversing the order makes `ViewSizeWrapper` replace the RGB image with a
+5 × 5 grid of object, color and state codes. For this compact encoding,
+use `ViewSizeWrapper` alone to avoid rendering an unused image.
 
 Custom environments can render resized views by accepting the keyword
 `agent_view_size` in `get_pov_render` and passing it to `super().get_pov_render`.
