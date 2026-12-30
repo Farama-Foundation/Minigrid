@@ -3,6 +3,7 @@ from __future__ import annotations
 from minigrid.core.constants import COLOR_NAMES
 from minigrid.core.mission import MissionSpace
 from minigrid.core.roomgrid import RoomGrid
+from minigrid.core.world_object import SealedBox
 
 
 class UnlockPickupEnv(RoomGrid):
@@ -83,7 +84,7 @@ class UnlockPickupEnv(RoomGrid):
         super()._gen_grid(width, height)
 
         # Add a box to the room on the right
-        obj, _ = self.add_object(1, 0, kind="box")
+        obj, _ = self.place_in_room(1, 0, SealedBox(self._rand_color()))
         # Make sure the two rooms are directly connected by a locked door
         door, _ = self.add_door(0, 0, 0, locked=True)
         # Add a key to unlock the door

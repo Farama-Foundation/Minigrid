@@ -1,69 +1,54 @@
-"""Regression tests for https://github.com/Farama-Foundation/Minigrid/issues/447."""
+"""Regression tests for https://github.com/Farama-Foundation/Minigrid/pull/447."""
 
 from __future__ import annotations
 
-import types
+import gymnasium as gym
+import pytest
 
 from minigrid.core.actions import Actions
-from minigrid.core.grid import Grid
-from minigrid.core.world_object import Box, Key
-from minigrid.envs import BlockedUnlockPickupEnv
+from minigrid.core.constants import DIR_TO_VEC
+from minigrid.core.world_object import Box
 
 
-def _env_with_grid(grid):
-    return types.SimpleNamespace(grid=grid, carrying=None)
-
-
-def test_toggle_empty_box_keeps_box():
-    """Toggling an empty box must not delete it (issue #447)."""
-    grid = Grid(5, 5)
-    box = Box("purple")
-    grid.set(2, 2, box)
-
-    toggled = box.toggle(_env_with_grid(grid), (2, 2))
-
-    assert toggled is False
-    assert grid.get(2, 2) is box
-
-
-def test_toggle_box_with_contents_reveals_them():
-    """Toggling a box with contents still opens it (BabyAI KeyInBox)."""
-    grid = Grid(5, 5)
-    box = Box("red", Key("yellow"))
-    grid.set(2, 2, box)
-
-    toggled = box.toggle(_env_with_grid(grid), (2, 2))
-
-    assert toggled is True
-    contents = grid.get(2, 2)
-    assert isinstance(contents, Key)
-    assert contents.color == "yellow"
-
-
-def test_blocked_unlock_pickup_toggle_does_not_delete_goal_box():
-    """Env-level regression: the mission box survives a toggle action."""
-    env = BlockedUnlockPickupEnv()
+@pytest.mark.parametrize(
+    "env_id",
+    [
+        "MiniGrid-BlockedUnlockPickup-v0",
+        "MiniGrid-UnlockPickup-v0",
+        "BabyAI-BlockedUnlockPickup-v0",
+        "BabyAI-UnlockPickup-v0",
+        "BabyAI-UnlockPickupDist-v0",
+    ],
+)
+def test_toggle_does_not_delete_mission_box(env_id):
+    env = gym.make(env_id)
     env.reset(seed=1)
+    env = env.unwrapped
 
+    # the mission is "pick up the [color] box"
+    words = env.mission.split()
+    color = words[-2] if words[-2] != "the" else None
     box_pos = next(
         (x, y)
         for x in range(env.grid.width)
         for y in range(env.grid.height)
         if isinstance(env.grid.get(x, y), Box)
+        and color in (None, env.grid.get(x, y).color)
     )
+    box = env.grid.get(*box_pos)
+
     # stand the agent next to the box, facing it
-    for dx, dy, direction in ((1, 0, 0), (0, 1, 1), (-1, 0, 2), (0, -1, 3)):
-        x, y = box_pos[0] + dx, box_pos[1] + dy
-        if env.grid.get(x, y) is None:
-            env.agent_pos = (x, y)
-            env.agent_dir = (direction + 2) % 4
+    for direction, (dx, dy) in enumerate(DIR_TO_VEC):
+        pos = (box_pos[0] - dx, box_pos[1] - dy)
+        if env.grid.get(*pos) is None:
+            env.agent_pos = pos
+            env.agent_dir = direction
             break
-    else:  # pragma: no cover - layout always leaves a free side
-        raise AssertionError("no free cell next to the box")
 
-    assert isinstance(env.grid.get(*env.front_pos), Box)
-
+    assert env.grid.get(*env.front_pos) is box
     env.step(Actions.toggle)
+    assert env.grid.get(*box_pos) is box
 
-    assert isinstance(env.grid.get(*box_pos), Box)
-    assert env.carrying is None
+    env.step(Actions.pickup)
+    assert env.carrying is box
+    env.close()
