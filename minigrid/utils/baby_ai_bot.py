@@ -571,9 +571,6 @@ class BabyAIBot:
     * The bot can solve all BabyAI levels from the original paper. It can also solve
     most of the bonus levels from the original BabyAI repository, but fails to solve the
     following:
-      - "BabyAI-PutNextS5N2Carrying-v1",
-      - "BabyAI-PutNextS6N3Carrying-v1",
-      - "BabyAI-PutNextS7N4Carrying-v1",
       - "BabyAI-KeyInBox-v0".
 
     Args:
@@ -1004,6 +1001,10 @@ class BabyAIBot:
         if isinstance(instr, PutNextInstr):
             self.stack.append(DropSubgoal(self))
             self.stack.append(GoNextToSubgoal(self, instr.desc_fixed, reason="PutNext"))
+            # In PutNext carrying levels the target starts in the agent's hands,
+            # so searching for it on the grid would exhaust all exploration.
+            if self.mission.unwrapped.carrying in instr.desc_move.obj_set:
+                return
             self.stack.append(PickupSubgoal(self))
             self.stack.append(GoNextToSubgoal(self, instr.desc_move))
             return
