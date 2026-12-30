@@ -12,6 +12,7 @@ from minigrid.core.constants import (
     OBJECT_TO_IDX,
 )
 from minigrid.utils.rendering import (
+    draw_agent,
     fill_coords,
     point_in_circle,
     point_in_line,
@@ -73,8 +74,10 @@ class WorldObj:
         obj_type = IDX_TO_OBJECT[type_idx]
         color = IDX_TO_COLOR[color_idx]
 
-        if obj_type == "empty" or obj_type == "unseen" or obj_type == "agent":
+        if obj_type == "empty" or obj_type == "unseen":
             return None
+        if obj_type == "agent":
+            return Agent(color, state)
 
         # State, 0: open, 1: closed, 2: locked
         is_open = state == 0
@@ -104,6 +107,22 @@ class WorldObj:
     def render(self, r: np.ndarray) -> np.ndarray:
         """Draw this object with the given renderer"""
         raise NotImplementedError
+
+
+class Agent(WorldObj):
+    """An agent marker in a decoded observation, without the underlying cell."""
+
+    def __init__(self, color: str, direction: int):
+        super().__init__("agent", color)
+        if direction not in range(4):
+            raise ValueError("Agent direction must be between 0 and 3")
+        self.direction = int(direction)
+
+    def encode(self):
+        return (OBJECT_TO_IDX[self.type], COLOR_TO_IDX[self.color], self.direction)
+
+    def render(self, img):
+        draw_agent(img, self.direction, COLORS[self.color])
 
 
 class Goal(WorldObj):

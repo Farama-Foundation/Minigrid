@@ -10,7 +10,7 @@ import pytest
 from minigrid.core.actions import Actions
 from minigrid.core.constants import OBJECT_TO_IDX
 from minigrid.core.grid import Grid
-from minigrid.core.world_object import Goal
+from minigrid.core.world_object import Goal, WorldObj
 from minigrid.envs import EmptyEnv
 from minigrid.minigrid_env import MiniGridEnv
 from minigrid.wrappers import (
@@ -441,6 +441,61 @@ def test_agent_sees_method(wrapper):
     assert (obs1["size"] == [5, 5]).all()
     for key in obs2:
         assert np.array_equal(obs1[key], obs2[key])
+
+
+def test_fully_obs_decode_and_render():
+    """The original #422 call must draw the agent at its encoded position."""
+    with FullyObsWrapper(gym.make("MiniGrid-Empty-5x5-v0", tile_size=16)) as env:
+        obs, _ = env.reset(seed=0)
+        actual = env.grid.decode(obs["image"])[0].render(env.tile_size, [0, 0])
+        expected = env.unwrapped.get_frame(highlight=False, tile_size=16)
+        np.testing.assert_array_equal(actual, expected)
+
+
+def test_fully_obs_forwards_grid_and_tile_size():
+    with FullyObsWrapper(gym.make("MiniGrid-Empty-5x5-v0")) as env:
+        env.reset(seed=0)
+        replacement = env.grid.copy()
+        env.set_wrapper_attr("grid", replacement)
+        env.set_wrapper_attr("tile_size", 12)
+        assert env.grid is env.unwrapped.grid is replacement
+        assert env.tile_size == env.unwrapped.tile_size == 12
+
+
+@pytest.mark.parametrize("turns", range(4))
+def test_fully_obs_saved_agent(turns):
+    with FullyObsWrapper(gym.make("MiniGrid-Empty-5x5-v0")) as env:
+        env.reset(seed=0)
+        obs, *_ = env.step(Actions.forward)
+        for _ in range(turns):
+            obs, *_ = env.step(Actions.right)
+        expected = env.unwrapped.get_frame(highlight=False, tile_size=16)
+
+    image = obs["image"]
+    image.setflags(write=False)
+    grid, visible = Grid.decode(image)
+    np.testing.assert_array_equal(grid.encode(visible), image)
+    np.testing.assert_array_equal(grid.render(16), expected)
+
+
+def test_fully_obs_saved_goal():
+    with FullyObsWrapper(gym.make("MiniGrid-Empty-5x5-v0")) as env:
+        env.reset(seed=0)
+        forward = Actions.forward
+        for action in (forward, forward, Actions.right, forward, forward):
+            obs, *_ = env.step(action)
+        pos = tuple(env.unwrapped.agent_pos)
+        tile = env.unwrapped.grid.get(*pos)
+        assert isinstance(tile, Goal)
+        encoded = tile.encode()
+        expected = env.unwrapped.get_frame(highlight=False, tile_size=16)
+
+    # The marker replaced the goal. Restore the separately recorded tile.
+    image = obs["image"]
+    grid, _ = Grid.decode(image)
+    assert not np.array_equal(grid.render(16), expected)
+    grid.set(*pos, WorldObj.decode(*encoded))
+    np.testing.assert_array_equal(grid.render(16, pos, int(image[pos][2])), expected)
 
 
 @pytest.mark.parametrize("wrapper", [None, FullyObsWrapper, ViewSizeWrapper])

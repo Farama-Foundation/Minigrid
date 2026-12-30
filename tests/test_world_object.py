@@ -3,7 +3,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from minigrid.core.constants import COLOR_NAMES
+from minigrid.core.constants import COLOR_NAMES, COLOR_TO_IDX, OBJECT_TO_IDX
 from minigrid.core.grid import Grid
 from minigrid.core.world_object import Goal, Wall, WorldObj
 
@@ -77,6 +77,61 @@ def test_goal_encode_decode_preserves_color(color):
     assert isinstance(decoded, Goal)
     assert decoded.color == color
     assert decoded.encode() == goal.encode()
+
+
+@pytest.mark.parametrize("direction", range(4))
+def test_decode_agent_marker(direction):
+    marker = (OBJECT_TO_IDX["agent"], COLOR_TO_IDX["red"], direction)
+    decoded = WorldObj.decode(*marker)
+    assert decoded is not None and decoded.type == "agent"
+    assert decoded.encode() == marker
+    np.testing.assert_array_equal(
+        Grid.render_tile(decoded), Grid.render_tile(None, agent_dir=direction)
+    )
+    np.testing.assert_array_equal(
+        Grid.render_tile(decoded, agent_dir=0), Grid.render_tile(None, agent_dir=0)
+    )
+
+
+@pytest.mark.parametrize("direction", [-1, 4, 1.5])
+def test_decode_invalid_agent_direction(direction):
+    with pytest.raises(ValueError, match="direction"):
+        WorldObj.decode(OBJECT_TO_IDX["agent"], COLOR_TO_IDX["red"], direction)
+
+
+def test_agent_pose_requires_position():
+    with pytest.raises(ValueError, match="agent_pos"):
+        Grid(5, 4).render(8, agent_dir=1)
+
+
+def test_decoded_agent_can_be_overridden():
+    grid = Grid(6, 4)
+    encoded = grid.encode()
+    encoded[4, 1] = (OBJECT_TO_IDX["agent"], COLOR_TO_IDX["red"], 2)
+    encoded[0, 1] = (OBJECT_TO_IDX["unseen"], 0, 0)
+    decoded, visible = Grid.decode(encoded)
+    assert not visible[0, 1] and visible[4, 1]
+    np.testing.assert_array_equal(decoded.encode(visible), encoded)
+    for pos in ((4, 1), (2, 1)):
+        np.testing.assert_array_equal(
+            decoded.render(8, pos, agent_dir=1, highlight_mask=visible),
+            grid.render(8, pos, agent_dir=1, highlight_mask=visible),
+        )
+    np.testing.assert_array_equal(decoded.render(8), grid.render(8, (4, 1), 2))
+
+
+def test_rotate_decoded_agent_without_changing_the_original():
+    image = Grid(6, 4).encode()
+    image[4, 1] = (OBJECT_TO_IDX["agent"], COLOR_TO_IDX["blue"], 0)
+    grid, _ = Grid.decode(image)
+    rotated = grid.slice(1, 0, 5, 4).rotate_left()
+    marker = rotated.get(1, 1)
+    assert marker is not None
+    assert marker.encode() == (OBJECT_TO_IDX["agent"], COLOR_TO_IDX["blue"], 3)
+    np.testing.assert_array_equal(grid.encode(), image)
+    for _ in range(3):
+        rotated = rotated.rotate_left()
+    np.testing.assert_array_equal(rotated.encode(), image[1:])
 
 
 @pytest.mark.parametrize("color", COLOR_NAMES)

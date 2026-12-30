@@ -351,6 +351,16 @@ def old_run_test(env_spec):
     env.close()
 
 
+def test_wfc_start_is_not_a_grid_object():
+    pytest.importorskip("networkx")
+    pytest.importorskip("imageio")
+    with gym.make("MiniGrid-WFC-MazeSimple-v0") as env:
+        env.reset(seed=0)
+        grid = env.unwrapped.grid
+        assert grid.get(*env.unwrapped.agent_pos) is None
+        assert (None, "agent") not in grid
+
+
 @pytest.mark.parametrize("env_id", ["MiniGrid-Empty-8x8-v0"])
 def test_interactive_mode(env_id):
     env = gym.make(env_id)
