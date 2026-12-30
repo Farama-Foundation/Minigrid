@@ -287,15 +287,9 @@ class OneHotPartialObsWrapper(ObservationWrapper):
         img = obs["image"]
         out = np.zeros(self.observation_space.spaces["image"].shape, dtype="uint8")
 
-        for i in range(img.shape[0]):
-            for j in range(img.shape[1]):
-                type = img[i, j, 0]
-                color = img[i, j, 1]
-                state = img[i, j, 2]
-
-                out[i, j, type] = 1
-                out[i, j, len(OBJECT_TO_IDX) + color] = 1
-                out[i, j, len(OBJECT_TO_IDX) + len(COLOR_TO_IDX) + state] = 1
+        # Offset each cell's object, color and state into distinct channel groups.
+        offsets = [0, len(OBJECT_TO_IDX), len(OBJECT_TO_IDX) + len(COLOR_TO_IDX)]
+        np.put_along_axis(out, img + offsets, 1, axis=-1)
 
         return {**obs, "image": out}
 
