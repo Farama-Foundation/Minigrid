@@ -221,6 +221,8 @@ class WFCEnv(MiniGridEnv):
         self.agent_pos = next(
             zip(*np.nonzero(grid_array[:, :, 0] == OBJECT_TO_IDX["agent"]))
         )
+        # The marker only identifies the start. The live agent moves independently.
+        grid_array[self.agent_pos] = (OBJECT_TO_IDX["empty"], 0, 0)
         self.grid, _vismask = Grid.decode(grid_array)
         self.mission = self._gen_mission()
 

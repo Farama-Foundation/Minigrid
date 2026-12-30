@@ -16,6 +16,7 @@ from minigrid.core.constants import (
     OBJECT_TO_IDX,
     STATE_TO_IDX,
 )
+from minigrid.core.grid import Grid
 from minigrid.core.world_object import Goal
 from minigrid.minigrid_env import MiniGridEnv
 
@@ -444,11 +445,10 @@ class FullyObsWrapper(ObservationWrapper):
     """
     Fully observable gridworld using a compact grid encoding instead of the agent view.
 
-    The agent is encoded in place of the cell it occupies. Agent-encoded
-    observations therefore cannot be passed to ``Grid.decode`` to recover
-    the underlying cell or rendered as ordinary grid objects. Use
-    ``MiniGridEnv.get_frame`` when an RGB image is required, or retain the
-    original grid and agent state for exact replay.
+    The agent replaces its cell in the encoding. ``Grid.decode`` preserves
+    the agent's position and direction, but cannot recover the underlying
+    cell. For exact replay, save that cell separately or record RGB frames
+    with ``MiniGridEnv.get_frame``.
 
     Example:
         >>> import gymnasium as gym
@@ -481,6 +481,24 @@ class FullyObsWrapper(ObservationWrapper):
         self.observation_space = spaces.Dict(
             {**self.observation_space.spaces, "image": new_image_space}
         )
+
+    @property
+    def grid(self) -> Grid:
+        """The grid exposed by the wrapped environment."""
+        return self.env.get_wrapper_attr("grid")
+
+    @grid.setter
+    def grid(self, value: Grid):
+        self.env.set_wrapper_attr("grid", value)
+
+    @property
+    def tile_size(self) -> int:
+        """The tile size exposed by the wrapped environment."""
+        return self.env.get_wrapper_attr("tile_size")
+
+    @tile_size.setter
+    def tile_size(self, value: int):
+        self.env.set_wrapper_attr("tile_size", value)
 
     def observation(self, obs):
         env = self.unwrapped

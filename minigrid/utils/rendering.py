@@ -123,6 +123,13 @@ def point_in_triangle(a, b, c):
     return fn
 
 
+def draw_agent(img, direction, color=(255, 0, 0)):
+    """Draw the same oriented triangle for live and decoded agents."""
+    triangle = point_in_triangle((0.12, 0.19), (0.87, 0.50), (0.12, 0.81))
+    triangle = rotate_fn(triangle, cx=0.5, cy=0.5, theta=0.5 * math.pi * direction)
+    fill_coords(img, triangle, color)
+
+
 def highlight_img(img, color=(255, 255, 255), alpha=0.30):
     """
     Add highlighting to an image

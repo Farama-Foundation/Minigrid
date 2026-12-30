@@ -1,19 +1,17 @@
 from __future__ import annotations
 
-import math
 from typing import Any, Callable
 
 import numpy as np
 
 from minigrid.core.constants import OBJECT_TO_IDX, TILE_PIXELS
-from minigrid.core.world_object import Wall, WorldObj
+from minigrid.core.world_object import Agent, Wall, WorldObj
 from minigrid.utils.rendering import (
     downsample,
+    draw_agent,
     fill_coords,
     highlight_img,
     point_in_rect,
-    point_in_triangle,
-    rotate_fn,
 )
 
 
@@ -24,6 +22,10 @@ class Grid:
 
     # Static cache of pre-renderer tiles
     tile_cache: dict[tuple[Any, ...], Any] = {}
+
+    # A conservative hint keeps bulk rotations fast for ordinary grids.
+    # Removing a marker can leave this true without affecting correctness.
+    _may_have_agent = False
 
     def __init__(self, width: int, height: int):
         assert width >= 3
@@ -70,6 +72,8 @@ class Grid:
             0 <= j < self.height
         ), f"row index {j} outside of grid of height {self.height}"
         self.grid[j * self.width + i] = v
+        if isinstance(v, Agent):
+            self._may_have_agent = True
 
     def get(self, i: int, j: int) -> WorldObj | None:
         assert 0 <= i < self.width
@@ -114,10 +118,13 @@ class Grid:
 
         grid = Grid(self.height, self.width)
 
-        if not can_access_cells_directly(self):
+        if self._may_have_agent or not can_access_cells_directly(self):
             for x in range(self.width):
                 for y in range(self.height):
-                    grid.set(y, self.width - 1 - x, self.get(x, y))
+                    cell = self.get(x, y)
+                    if isinstance(cell, Agent):
+                        cell = Agent(cell.color, (cell.direction - 1) % 4)
+                    grid.set(y, self.width - 1 - x, cell)
             return grid
 
         # Read columns from right to left to form the rows of the rotated grid.
@@ -134,7 +141,7 @@ class Grid:
         """
 
         grid = Grid(width, height)
-        if not can_access_cells_directly(self):
+        if self._may_have_agent or not can_access_cells_directly(self):
             for j in range(height):
                 for i in range(width):
                     x, y = topX + i, topY + j
@@ -195,20 +202,12 @@ class Grid:
         fill_coords(img, point_in_rect(0, 0.031, 0, 1), (100, 100, 100))
         fill_coords(img, point_in_rect(0, 1, 0, 0.031), (100, 100, 100))
 
-        if obj is not None:
+        if obj is not None and (agent_dir is None or not isinstance(obj, Agent)):
             obj.render(img)
 
         # Overlay the agent on top
         if agent_dir is not None:
-            tri_fn = point_in_triangle(
-                (0.12, 0.19),
-                (0.87, 0.50),
-                (0.12, 0.81),
-            )
-
-            # Rotate the agent based on its direction
-            tri_fn = rotate_fn(tri_fn, cx=0.5, cy=0.5, theta=0.5 * math.pi * agent_dir)
-            fill_coords(img, tri_fn, (255, 0, 0))
+            draw_agent(img, agent_dir)
 
         # Highlight the cell if needed
         if highlight:
@@ -225,15 +224,18 @@ class Grid:
     def render(
         self,
         tile_size: int,
-        agent_pos: tuple[int, int],
+        agent_pos: tuple[int, int] | None = None,
         agent_dir: int | None = None,
         highlight_mask: np.ndarray | None = None,
     ) -> np.ndarray:
         """
-        Render this grid at a given scale
-        :param r: target renderer object
-        :param tile_size: tile size in pixels
+        Render this grid with tiles of the given size in pixels.
+
+        By default, render agent markers decoded from a full observation.
+        Pass both an agent position and direction to override those markers.
         """
+        if agent_dir is not None and agent_pos is None:
+            raise ValueError("agent_pos is required when specifying agent_dir")
 
         if highlight_mask is None:
             highlight_mask = np.zeros(shape=(self.width, self.height), dtype=bool)
@@ -249,7 +251,10 @@ class Grid:
             for i in range(0, self.width):
                 cell = self.get(i, j)
 
-                agent_here = np.array_equal(agent_pos, (i, j))
+                # An explicit pose replaces the recorded agent instead of drawing two.
+                if agent_dir is not None and isinstance(cell, Agent):
+                    cell = None
+                agent_here = agent_dir is not None and np.array_equal(agent_pos, (i, j))
                 assert highlight_mask is not None
                 tile_img = Grid.render_tile(
                     cell,
@@ -298,7 +303,8 @@ class Grid:
     @staticmethod
     def decode(array: np.ndarray) -> tuple[Grid, np.ndarray]:
         """
-        Decode an array grid encoding back into a grid
+        Decode a grid and its visibility mask. Agent markers retain their
+        direction but contain no information about the cell underneath.
         """
 
         width, height, channels = array.shape
