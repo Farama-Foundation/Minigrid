@@ -6,7 +6,7 @@ Levels described in the Baby AI ICLR 2019 submission, with the `Unlock` instruct
 from __future__ import annotations
 
 from minigrid.core.constants import COLOR_NAMES
-from minigrid.core.world_object import Ball, Box, Key
+from minigrid.core.world_object import Ball, Box, Key, SealedBox
 from minigrid.envs.babyai.core.roomgrid_level import RoomGridLevel
 from minigrid.envs.babyai.core.verifier import ObjDesc, OpenInstr, PickupInstr
 
@@ -308,7 +308,7 @@ class UnlockPickup(RoomGridLevel):
 
     def gen_mission(self):
         # Add a random object to the room on the right
-        obj, _ = self.add_object(1, 0, kind="box")
+        obj, _ = self.place_in_room(1, 0, SealedBox(self._rand_color()))
         # Make sure the two rooms are directly connected by a locked door
         door, _ = self.add_door(0, 0, 0, locked=True)
         # Add a key to unlock the door
@@ -381,7 +381,7 @@ class BlockedUnlockPickup(RoomGridLevel):
 
     def gen_mission(self):
         # Add a box to the room on the right
-        obj, _ = self.add_object(1, 0, kind="box")
+        obj, _ = self.place_in_room(1, 0, SealedBox(self._rand_color()))
         # Make sure the two rooms are directly connected by a locked door
         door, pos = self.add_door(0, 0, 0, locked=True)
         # Block the door with a ball

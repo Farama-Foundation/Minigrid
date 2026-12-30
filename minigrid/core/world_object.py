@@ -291,3 +291,14 @@ class Box(WorldObj):
         # Replace the box by its contents
         env.grid.set(pos[0], pos[1], self.contains)
         return True
+
+
+class SealedBox(Box):
+    """A box that cannot be opened.
+
+    Toggling an empty ``Box`` removes it from the grid. Use this where the box
+    must survive a toggle, for example when picking it up is the mission.
+    """
+
+    def toggle(self, env, pos):
+        return False
