@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 from minigrid.core.actions import Actions
-from minigrid.core.constants import OBJECT_TO_IDX
+from minigrid.core.constants import COLOR_TO_IDX, OBJECT_TO_IDX
 from minigrid.core.grid import Grid
 from minigrid.core.world_object import Goal
 from minigrid.envs import EmptyEnv
@@ -851,6 +851,24 @@ def test_move_action_wrapper_movement_only():
         assert obs["direction"] == 2
         assert reward == -1 and terminated and not truncated
         assert env.unwrapped.step_count == 1
+
+
+@pytest.mark.parametrize("view_size", [7, 11])
+def test_one_hot_partial_obs_channel_groups(view_size):
+    """Each channel group encodes exactly one value from the compact image."""
+    base = gym.make("MiniGrid-DoorKey-8x8-v0", agent_view_size=view_size)
+    with OneHotPartialObsWrapper(base) as env:
+        obs, _ = env.reset(seed=42)
+        compact = env.unwrapped.gen_obs()["image"]
+        assert obs in env.observation_space
+        groups = np.split(
+            obs["image"],
+            [len(OBJECT_TO_IDX), len(OBJECT_TO_IDX) + len(COLOR_TO_IDX)],
+            axis=-1,
+        )
+        for i, group in enumerate(groups):
+            np.testing.assert_array_equal(group.sum(axis=-1), 1)
+            np.testing.assert_array_equal(group.argmax(axis=-1), compact[..., i])
 
 
 def test_dict_observation_space_doesnt_clash_with_one_hot():
