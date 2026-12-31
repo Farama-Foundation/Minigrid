@@ -244,12 +244,16 @@ class Grid:
 
         img = np.zeros(shape=(height_px, width_px, 3), dtype=np.uint8)
 
+        # Compare positions as tuples, which is much cheaper than an array
+        # comparison for every cell
+        agent_cell = None if agent_pos is None else tuple(agent_pos)
+
         # Render the grid
         for j in range(0, self.height):
             for i in range(0, self.width):
                 cell = self.get(i, j)
 
-                agent_here = np.array_equal(agent_pos, (i, j))
+                agent_here = agent_cell == (i, j)
                 assert highlight_mask is not None
                 tile_img = Grid.render_tile(
                     cell,

@@ -570,6 +570,37 @@ def test_pprint_grid(env_id="MiniGrid-Empty-8x8-v0"):
     assert isinstance(env.unwrapped.pprint_grid(), str)
 
 
+@pytest.mark.parametrize("highlight", [True, False])
+@pytest.mark.parametrize("agent_dir", range(4))
+def test_full_render_tiles(agent_dir, highlight):
+    tile_size = 8
+    # The grid is not square and has doors that block the view.
+    with gym.make("MiniGrid-RedBlueDoors-6x6-v0") as env:
+        env = env.unwrapped
+        env.reset(seed=0)
+        env.agent_dir = agent_dir
+        _, vis_mask = env.gen_obs_grid()
+        img = env.get_full_render(highlight, tile_size)
+        assert img.shape == (env.height * tile_size, env.width * tile_size, 3)
+
+        for x in range(env.width):
+            for y in range(env.height):
+                view_pos = env.relative_coords(x, y)
+                expected = Grid.render_tile(
+                    env.grid.get(x, y),
+                    agent_dir=agent_dir if (x, y) == tuple(env.agent_pos) else None,
+                    highlight=bool(
+                        highlight and view_pos is not None and vis_mask[view_pos]
+                    ),
+                    tile_size=tile_size,
+                )
+                tile = img[
+                    y * tile_size : (y + 1) * tile_size,
+                    x * tile_size : (x + 1) * tile_size,
+                ]
+                np.testing.assert_array_equal(tile, expected.astype(np.uint8))
+
+
 def test_render_tile_subdivisions(monkeypatch):
     monkeypatch.setattr(Grid, "tile_cache", {})
     aliased = Grid.render_tile(None, agent_dir=0, tile_size=8, subdivs=1)
