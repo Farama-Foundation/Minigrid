@@ -7,7 +7,7 @@ from minigrid.core import roomgrid
 from minigrid.core.world_object import Wall
 from minigrid.envs.wfc.config import WFC_PRESETS, register_wfc_presets
 
-__version__ = "3.3.0"
+__version__ = "3.4.0"
 
 
 def register_minigrid_envs():
@@ -248,12 +248,12 @@ def register_minigrid_envs():
     # ----------------------------------------
 
     register(
-        id="MiniGrid-GoToObject-6x6-N2-v0",
+        id="MiniGrid-GoToObject-6x6-N2-v1",
         entry_point="minigrid.envs:GoToObjectEnv",
     )
 
     register(
-        id="MiniGrid-GoToObject-8x8-N2-v0",
+        id="MiniGrid-GoToObject-8x8-N2-v1",
         entry_point="minigrid.envs:GoToObjectEnv",
         kwargs={"size": 8, "numObjs": 2},
     )
@@ -546,12 +546,12 @@ def register_minigrid_envs():
     # ----------------------------------------
 
     register(
-        id="MiniGrid-PutNear-6x6-N2-v0",
+        id="MiniGrid-PutNear-6x6-N2-v1",
         entry_point="minigrid.envs:PutNearEnv",
     )
 
     register(
-        id="MiniGrid-PutNear-8x8-N3-v0",
+        id="MiniGrid-PutNear-8x8-N3-v1",
         entry_point="minigrid.envs:PutNearEnv",
         kwargs={"size": 8, "numObjs": 3},
     )

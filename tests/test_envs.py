@@ -17,6 +17,8 @@ from minigrid.core.constants import OBJECT_TO_IDX
 from minigrid.core.grid import Grid
 from minigrid.core.mission import MissionSpace
 from minigrid.core.world_object import Ball, Door, Goal, Key, Wall
+from minigrid.envs import MemoryEnv
+from minigrid.minigrid_env import MiniGridEnv
 from tests.utils import all_testing_env_specs, assert_equals
 
 CHECK_ENV_IGNORE_WARNINGS = [
@@ -123,6 +125,46 @@ def test_render_modes(spec):
             new_env.reset()
             new_env.step(new_env.action_space.sample())
             new_env.render()
+
+
+def test_pov_render_highlight():
+    frames = {}
+    for highlight in [True, False]:
+        env = gym.make(
+            "MiniGrid-Empty-8x8-v0",
+            render_mode="rgb_array",
+            agent_pov=True,
+            highlight=highlight,
+        )
+        env.reset(seed=0)
+        frames[highlight] = env.render()
+        frame = env.unwrapped.get_frame(highlight=highlight, agent_pov=True)
+        np.testing.assert_array_equal(frame, frames[highlight])
+
+    assert not np.array_equal(frames[True], frames[False])
+
+
+def test_pov_render_resized_without_highlight():
+    with gym.make("MiniGrid-Empty-8x8-v0") as env:
+        env.reset(seed=0)
+        base = env.unwrapped
+        assert isinstance(base, MiniGridEnv)
+        grid, _ = base.gen_obs_grid(5)
+        expected = grid.render(8, agent_pos=(2, 4), agent_dir=3)
+
+        # The second positional argument still controls highlighting.
+        frame = base.get_pov_render(8, False, agent_view_size=5)
+        np.testing.assert_array_equal(frame, expected)
+        assert base.agent_view_size == 7
+
+
+def test_pov_render_legacy_override(monkeypatch):
+    with gym.make("MiniGrid-Empty-8x8-v0") as env:
+        env.reset(seed=0)
+        base = env.unwrapped
+        frame = base.get_pov_render(8)
+        monkeypatch.setattr(base, "get_pov_render", lambda tile_size: frame)
+        assert base.get_frame(tile_size=8, agent_pov=True) is frame
 
 
 @pytest.mark.parametrize(
@@ -633,3 +675,192 @@ def test_fourrooms_agent_does_not_start_on_fixed_goal():
         env.reset(seed=seed)
         assert env.grid.get(*env.agent_pos) is None, f"seed {seed}"
         assert env.grid.get(*goal_pos).type == "goal"
+
+
+def test_go_to_object_reward_follows_the_moved_target():
+    # The agent can pick the target up and drop it elsewhere: "done" must be
+    # rewarded next to where the target is now, not where it was placed.
+    env = gym.make("MiniGrid-GoToObject-8x8-N2-v1").unwrapped
+    env.reset(seed=1)
+    old = tuple(env.target_pos)
+    target = env.grid.get(*old)
+
+    def empty_neighbours(x, y):
+        cells = [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+        return [c for c in cells if env.grid.get(*c) is None]
+
+    # an empty cell at least 3 steps from the old position, as if dropped there
+    new = next(
+        (x, y)
+        for x in range(1, env.width - 1)
+        for y in range(1, env.height - 1)
+        if env.grid.get(x, y) is None
+        and abs(x - old[0]) + abs(y - old[1]) >= 3
+        and empty_neighbours(x, y)
+    )
+    env.grid.set(*old, None)
+    env.grid.set(*new, target)
+    target.cur_pos = np.array(new)
+
+    def done_reward(agent_pos):
+        env.agent_pos = np.array(agent_pos)
+        return env.step(env.actions.done)[1]
+
+    assert done_reward(empty_neighbours(*new)[0]) > 0
+    assert done_reward(empty_neighbours(*old)[0]) == 0
+
+
+@pytest.mark.parametrize(
+    "base_id", ["MiniGrid-GoToObject-6x6-N2", "MiniGrid-GoToObject-8x8-N2"]
+)
+def test_go_to_object_version_registration(base_id):
+    with pytest.warns(UserWarning, match=re.escape(f"{base_id}-v1")):
+        env = gym.make(base_id)
+    assert env.spec.id == f"{base_id}-v1"
+    env.close()
+
+    with (
+        pytest.warns(DeprecationWarning, match=re.escape(f"{base_id}-v0")),
+        pytest.raises(gym.error.DeprecatedEnv),
+    ):
+        gym.make(f"{base_id}-v0")
+
+
+def test_memory_env_default_size():
+    """MemoryEnv() should reset, with the layout of MiniGrid-MemoryS7-v0"""
+    env = MemoryEnv()
+    obs, _ = env.reset(seed=0)
+
+    registered = gym.make("MiniGrid-MemoryS7-v0").unwrapped
+    registered_obs, _ = registered.reset(seed=0)
+
+    assert env.grid == registered.grid
+    assert_equals(obs, registered_obs)
+    env.close()
+    registered.close()
+
+
+@pytest.mark.parametrize("size", [4, 8, 10])
+def test_memory_env_even_size(size):
+    """An even size should be rejected when the environment is created"""
+    with pytest.raises(ValueError, match="odd size"):
+        MemoryEnv(size=size)
+
+
+def test_putnear_toggled_target_box_gives_no_reward():
+    env = gym.make("MiniGrid-PutNear-6x6-N2-v1")
+    env.reset(seed=0)
+
+    # Pick up the blue key, toggle away the purple target box, and drop the key
+    # on the vacated target cell.
+    actions = [
+        Actions.left,
+        Actions.forward,
+        Actions.forward,
+        Actions.left,
+        Actions.pickup,
+        Actions.left,
+        Actions.forward,
+        Actions.forward,
+        Actions.left,
+        Actions.forward,
+        Actions.toggle,
+        Actions.drop,
+    ]
+    for action in actions:
+        _, reward, terminated, truncated, _ = env.step(action)
+
+    assert reward == 0
+    assert terminated is True
+    assert truncated is False
+    assert env.unwrapped.carrying is None
+    dropped = env.unwrapped.grid.get(*env.unwrapped.target_pos)
+    assert dropped is not None and dropped.type == env.unwrapped.move_type
+    env.close()
+
+
+def test_putnear_toggled_target_box_adjacent_drop_gives_no_reward():
+    env = gym.make("MiniGrid-PutNear-6x6-N2-v1")
+    env.reset(seed=0)
+
+    # Pick up the blue key, toggle away the purple target box, then turn and
+    # drop the key on a cell adjacent to the vacated target position.
+    actions = [
+        Actions.left,
+        Actions.forward,
+        Actions.forward,
+        Actions.left,
+        Actions.pickup,
+        Actions.left,
+        Actions.forward,
+        Actions.forward,
+        Actions.left,
+        Actions.forward,
+        Actions.toggle,
+        Actions.left,
+        Actions.drop,
+    ]
+    for action in actions:
+        _, reward, terminated, truncated, _ = env.step(action)
+
+    assert reward == 0
+    assert terminated is True
+    assert truncated is False
+    assert env.unwrapped.carrying is None
+    assert env.unwrapped.grid.get(*env.unwrapped.target_pos) is None
+    env.close()
+
+
+def test_putnear_intact_target_box_adjacent_drop_gives_reward():
+    env = gym.make("MiniGrid-PutNear-6x6-N2-v1")
+    env.reset(seed=0)
+
+    # Pick up the blue key and drop it adjacent to the intact purple target box.
+    actions = [
+        Actions.left,
+        Actions.forward,
+        Actions.forward,
+        Actions.left,
+        Actions.pickup,
+        Actions.left,
+        Actions.forward,
+        Actions.forward,
+        Actions.left,
+        Actions.forward,
+        Actions.left,
+        Actions.drop,
+    ]
+    for action in actions:
+        _, reward, terminated, truncated, _ = env.step(action)
+
+    assert reward > 0
+    assert terminated is True
+    assert truncated is False
+    assert env.unwrapped.carrying is None
+    target = env.unwrapped.grid.get(*env.unwrapped.target_pos)
+    assert (
+        target is not None
+        and target.type == env.unwrapped.target_type
+        and target.color == env.unwrapped.target_color
+    )
+    env.close()
+
+
+@pytest.mark.parametrize(
+    ("base_id", "expected_id"),
+    [
+        ("MiniGrid-PutNear-6x6-N2", "MiniGrid-PutNear-6x6-N2-v1"),
+        ("MiniGrid-PutNear-8x8-N3", "MiniGrid-PutNear-8x8-N3-v1"),
+    ],
+)
+def test_putnear_version_registration(base_id, expected_id):
+    with pytest.warns(UserWarning, match=re.escape(expected_id)):
+        env = gym.make(base_id)
+    assert env.spec.id == expected_id
+    env.close()
+
+    with (
+        pytest.warns(DeprecationWarning, match=re.escape(f"{base_id}-v0")),
+        pytest.raises(gym.error.DeprecatedEnv),
+    ):
+        gym.make(f"{base_id}-v0")
