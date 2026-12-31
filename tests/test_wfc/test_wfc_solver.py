@@ -165,6 +165,51 @@ def test_run() -> None:
         )
 
 
+def test_backtrack_propagates_last_remaining_pattern() -> None:
+    # On a one-cell ring neither pattern can differ from its own neighbour.
+    with pytest.raises(wfc_solver.Contradiction):
+        wfc_solver.run(
+            wfc_solver.makeWave(2, 1, 1),
+            wfc_solver.makeAdj({(0, 1): [[1], [0]]}),
+            locationHeuristic=wfc_solver.lexicalLocationHeuristic,
+            patternHeuristic=wfc_solver.lexicalPatternHeuristic,
+            periodic=True,
+            backtracking=True,
+        )
+
+
+@pytest.mark.parametrize("backtracking", [False, True])
+def test_all_patterns_rejects_infeasible_final_choice(backtracking: bool) -> None:
+    # Either choice resolves the only cell but leaves a pattern unused.
+    with pytest.raises(wfc_solver.Contradiction):
+        wfc_solver.run(
+            wfc_solver.makeWave(2, 1, 1),
+            {},
+            locationHeuristic=wfc_solver.lexicalLocationHeuristic,
+            patternHeuristic=wfc_solver.lexicalPatternHeuristic,
+            checkFeasible=wfc_solver.make_global_use_all_patterns(),
+            backtracking=backtracking,
+        )
+
+
+def test_all_patterns_backtracks_past_exhausted_choice() -> None:
+    # Domains are {0, 1}, {1, 2}, {0}. Both choices at the second cell
+    # fail after choosing 0 at the first, so we must revisit the first.
+    wave = wfc_solver.makeWave(3, 1, 3)
+    wave[2, 0, 0] = False
+    wave[0, 0, 1] = False
+    wave[1:, 0, 2] = False
+    result = wfc_solver.run(
+        wave,
+        {},
+        locationHeuristic=wfc_solver.lexicalLocationHeuristic,
+        patternHeuristic=wfc_solver.lexicalPatternHeuristic,
+        checkFeasible=wfc_solver.make_global_use_all_patterns(),
+        backtracking=True,
+    )
+    np.testing.assert_array_equal(result, [[1, 2, 0]])
+
+
 @pytest.mark.parametrize(
     "make_heuristic, expected",
     [

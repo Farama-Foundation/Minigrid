@@ -76,18 +76,29 @@ class Solver:
         pattern_heuristic: Callable[[NDArray[np.bool_], NDArray[np.bool_]], int],
     ) -> bool:
         """Attempt to collapse one wave.  Returns True if no more steps remain."""
-        if self.is_solved:
-            return True
-        if self.check_feasible and not self.check_feasible(self.wave):
-            raise Contradiction("Not feasible.")
-        if self.backtracking:
-            self.history.append(self.wave.copy())
-        propagate(
-            self.wave, self.adj, periodic=self.periodic, onPropagate=self.on_propagate
-        )
-        pattern, i, j = None, None, None
         try:
+            # A backtrack can leave one pattern per cell without propagating
+            # the exclusion. Validate it before accepting the restored wave.
+            solved = self.is_solved
+            if not solved or self.backtracking:
+                propagate(
+                    self.wave,
+                    self.adj,
+                    periodic=self.periodic,
+                    onPropagate=self.on_propagate,
+                )
+            if self.check_feasible and not self.check_feasible(self.wave):
+                raise Contradiction("Not feasible.")
+            if solved:
+                return True
+
             pattern, i, j = observe(self.wave, location_heuristic, pattern_heuristic)
+            if self.backtracking:
+                # Save the untried branch so a later contradiction can undo
+                # this choice even after several more cells have collapsed.
+                alternative = self.wave.copy()
+                alternative[pattern, i, j] = False
+                self.history.append(alternative)
             if self.on_choice:
                 self.on_choice(pattern, i, j)
             self.wave[:, i, j] = False
@@ -109,7 +120,6 @@ class Solver:
             if self.on_backtrack:
                 self.on_backtrack()
             self.wave = self.history.pop()
-            self.wave[pattern, i, j] = False
             return False
 
     def solve(
