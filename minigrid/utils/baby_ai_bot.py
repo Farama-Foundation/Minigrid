@@ -262,6 +262,21 @@ class OpenSubgoal(Subgoal):
             self._plan_undo_action(action_taken)
 
 
+class OpenBoxSubgoal(Subgoal):
+    """Subgoal for opening the box in front of the agent, to get at its contents."""
+
+    def replan_before_action(self):
+        assert self.fwd_cell is not None, "Forward cell is empty"
+        assert self.fwd_cell.type == "box", "Forward cell has to be a box"
+        return self.actions.toggle
+
+    def replan_after_action(self, action_taken):
+        if action_taken is None or action_taken == self.actions.toggle:
+            self.bot.stack.pop()
+        else:
+            self._plan_undo_action(action_taken)
+
+
 class DropSubgoal(Subgoal):
     def replan_before_action(self):
         assert self.bot.mission.unwrapped.carrying
@@ -309,6 +324,16 @@ class GoNextToSubgoal(Subgoal):
     def replan_before_action(self):
         target_obj = None
         if isinstance(self.datum, ObjDesc):
+            if self.datum.type == "key" and not self.datum.obj_set:
+                # Opening a box may have put the key on the grid
+                self.datum.find_matching_objs(self.bot.mission)
+                if not self.datum.obj_set:
+                    # There is no such key on the grid -> look inside a box
+                    box_desc = ObjDesc("box")
+                    box_desc.find_matching_objs(self.bot.mission)
+                    self.bot.stack.append(OpenBoxSubgoal(self.bot))
+                    self.bot.stack.append(GoNextToSubgoal(self.bot, box_desc))
+                    return
             target_obj, target_pos = self.bot._find_obj_pos(
                 self.datum, self.reason == "PutNext"
             )
@@ -573,8 +598,7 @@ class BabyAIBot:
     following:
       - "BabyAI-PutNextS5N2Carrying-v1",
       - "BabyAI-PutNextS6N3Carrying-v1",
-      - "BabyAI-PutNextS7N4Carrying-v1",
-      - "BabyAI-KeyInBox-v0".
+      - "BabyAI-PutNextS7N4Carrying-v1".
 
     Args:
         mission: a freshly created BabyAI environment
@@ -623,7 +647,7 @@ class BabyAIBot:
         """
         self._process_obs()
 
-        # Check that no box has been opened
+        # Check that no box has been opened, unless the bot planned it
         self._check_erroneous_box_opening(action_taken)
 
         # TODO: instead of updating all subgoals, just add a couple
@@ -1025,6 +1049,8 @@ class BabyAIBot:
         When the agent opens a box, we raise an error and mark the task unsolvable.
         This is a tad conservative, because maybe the box is irrelevant to the mission.unwrapped.
         """
+        if self.stack and isinstance(self.stack[-1], OpenBoxSubgoal):
+            return
         if (
             action == self.mission.unwrapped.actions.toggle
             and self.prev_fwd_cell is not None
