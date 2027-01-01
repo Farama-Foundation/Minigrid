@@ -10,7 +10,6 @@ broken_bonus_envs = {
     "BabyAI-PutNextS5N2Carrying-v1",
     "BabyAI-PutNextS6N3Carrying-v1",
     "BabyAI-PutNextS7N4Carrying-v1",
-    "BabyAI-KeyInBox-v0",
 }
 
 # get all babyai envs (except the broken ones)
